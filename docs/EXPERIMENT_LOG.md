@@ -255,3 +255,40 @@ are retained; the aggregate snapshot now contains 102 artifacts.
 Evidence: [follow-up report](../reports/depth_regularization_findings.md),
 [configuration summary](../results/aws_mert_regularization_v1/configuration_summary.csv),
 [paired comparisons](../results/aws_mert_regularization_v1/paired_bootstrap.json).
+
+## 16. Artist-grouped data-size study — November 6
+
+Completed and verified18 fits using one fixed, label-independent nested component
+draw: 13,399 / 26,495 / 53,626 training tracks, with validation held fixed at
+11,316 tracks. Refit metadata/content preprocessing and target/MERT statistics
+on each training subset. Metadata dimensions735/1080/1374 reflect vocabulary
+growth. Compared metadata and combined MERT pipelines at each size, seeds230/231/232.
+Combined mean validation MAE9.013/8.674/8.361; metadata9.308/9.008/8.825. Full-size
+seed-230 predictions reproduced originals exactly. Validation metrics, memberships
+and all18 checkpoint structures were independently verified; training metrics
+are reported by the worker. One group draw limits generalization of the scaling trend.
+AWS billed801 seconds (~$0.1638); completed-job compute total ~$4.0290, excluding
+credits/ancillary costs and the not-yet-verified next job. Test remains untouched.
+
+## 17. Lyric audit and encoder pilot — November 6
+
+Audited55,339 present development texts, without target-based rules. Training-only
+review found clear lyric/title mismatches among heuristic risk flags. Froze a
+conservative availability rule using Unicode letter/character counts, training
+title diversity, chapter-like titles and corruption/markup flags;34,468 training
+and7,773 validation texts meet it. No tracks removed. Broad-text ablation and
+matched availability controls remain planned; flags are not ground-truth errors.
+Pinned multilingual MiniLM revision e8f8c211226b894fcb81acc59f3b34ba3efd5f42 and
+verified weights. Eight-training-excerpt CPU pilot produced384-dimensional vectors
+with117,653,760 frozen parameters, no trainable parameters, and zero batch-padding
+difference. Whole-lyric throughput/predictive performance is not established by it.
+
+## 18. Semantic extraction submitted — November 6
+
+Job `encore-mert-benchmark-semantic-lyrics-v1` submitted using existing scoped
+permissions and a one-hour limit. Inputs contain development texts/IDs/quality
+flags, not popularity targets or test tracks. Tokenizer-defined128-token chunks,
+max16 uniformly selected chunks, length-weighted pooled normalized vectors; caps
+are recorded. Results have not been imported/verified at this progress snapshot.
+Semantic predictors, within-artist pairwise-loss models and structured fusion
+comparisons are still pending; no predictive gains are claimed for these parts.

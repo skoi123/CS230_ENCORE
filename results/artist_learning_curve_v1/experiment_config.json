@@ -1,0 +1,61 @@
+{
+  "seed": 230,
+  "training_data_sha256": "252bd7a08bce91bca90d1819717732bb1ec576d02dad13ddb29303e17260478c",
+  "cache_summary_sha256": "ee425f50dbe7f260761165277ac46075cc44d423c314f16121727fbea1875da1",
+  "extraction_input_manifest_sha256": "f9d753e2fbe2f6203e340b98fa318ba200f9c36b6836fbc2a56832455a3f7335",
+  "split_manifest_sha256": "144941b6886cec603ba76304aeafa44b8467931cc8604262c298487e3db394a3",
+  "model_revision": "12af15fef9d0ac838c3f475bfbbf26d2060dd4f5",
+  "worker_seconds": 3000,
+  "training_tracks": 53626,
+  "validation_tracks": 11316,
+  "metadata_dimensions": 1374,
+  "summary_dimensions": 1602,
+  "preprocessing": "Reuse frozen original training-only metadata/content encoders; MERT normalization fitted on observed training windows only.",
+  "training": "Fixed128/64 dropout0.2 AdamW lr0.0003 wd0.001 MSE batch512 max60 patience8/min_delta0.005; all preprocessing and target/MERT statistics refit per training fraction.",
+  "selection": "Checkpoint selection on validation; no test evaluation. Exploratory comparisons, not capacity matched.",
+  "metadata_encoder_sha256": "275317fb385cdbe5f7d0254649d8fdb3f2735ad6b951c29da5a8e14e27cf6ada",
+  "content_encoder_sha256": "dc40b31a04775bdd7eb5e797a7b350cc4d6f5f8aaf3d11a8d44985a6cdebffd9",
+  "experiment": "artist_grouped_learning_curve_v1",
+  "seeds": [
+    230,
+    231,
+    232
+  ],
+  "group_order_seed": 230,
+  "fractions": [
+    {
+      "tag": "f025",
+      "fraction": 0.25,
+      "n_training_tracks": 13399,
+      "n_training_artists": 5881,
+      "n_training_components": 5876,
+      "metadata_dim": 735,
+      "summary_dim": 963,
+      "npz_sha256": "0f1f190d4951c9ad4cb7d6f64f8143125ebf0e17c2a3f66dcec960dfe40fbc0e",
+      "membership_sha256": "2565d22bc0e6bb6ad2f96e83b1a2cc5fbfece3965504fc1e29751f1239a3e44b"
+    },
+    {
+      "tag": "f050",
+      "fraction": 0.5,
+      "n_training_tracks": 26495,
+      "n_training_artists": 11760,
+      "n_training_components": 11752,
+      "metadata_dim": 1080,
+      "summary_dim": 1308,
+      "npz_sha256": "f785365ea1a0ca589f289afbcc709b257f27607fa6229fb6ef36ce5b0b85f6d5",
+      "membership_sha256": "395710570eef847f141f993428e6ffe301ac24022fb72b5d92c5295c310cb740"
+    },
+    {
+      "tag": "f100",
+      "fraction": 1.0,
+      "n_training_tracks": 53626,
+      "n_training_artists": 23517,
+      "n_training_components": 23504,
+      "metadata_dim": 1374,
+      "summary_dim": 1602,
+      "npz_sha256": "66c7850eab13bc4ac6240afad6ee8b396f840425b88ef51d8242a0c31dea31cd",
+      "membership_sha256": "6d6f3cfd610d34eabd822e0431d92804ef319a67aabdf9a0f3f553dad1536ce0"
+    }
+  ],
+  "interpretation": "One fixed nested component draw; repeats vary model initialization/shuffle, not subset draw. Model selection uses fixed validation artists; no test."
+}

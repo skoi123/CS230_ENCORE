@@ -33,9 +33,16 @@
       "fits": 39,
       "billable_seconds": 2476,
       "estimated_compute_usd": 0.5062044444444445
+    },
+    {
+      "run": "artist_learning_curve_v1",
+      "development_tracks": 64942,
+      "fits": 18,
+      "billable_seconds": 801,
+      "estimated_compute_usd": 0.16376
     }
   ],
-  "total_billable_seconds": 18906,
-  "total_compute_estimate_usd": 3.8652266666666666,
+  "total_billable_seconds": 19707,
+  "total_compute_estimate_usd": 4.0289866666666665,
   "scope": "Measured completed-job compute estimate before credits; excludes S3, logs and requests. Not an AWS billing statement."
 }

@@ -1,0 +1,110 @@
+[
+  {
+    "run_id": "f025_metadata_seed_230",
+    "best_epoch": 33,
+    "epochs_run": 37,
+    "trainable_parameters": 102529
+  },
+  {
+    "run_id": "f025_combined_mert_seed_230",
+    "best_epoch": 12,
+    "epochs_run": 20,
+    "trainable_parameters": 328719
+  },
+  {
+    "run_id": "f025_metadata_seed_231",
+    "best_epoch": 34,
+    "epochs_run": 37,
+    "trainable_parameters": 102529
+  },
+  {
+    "run_id": "f025_combined_mert_seed_231",
+    "best_epoch": 15,
+    "epochs_run": 23,
+    "trainable_parameters": 328719
+  },
+  {
+    "run_id": "f025_metadata_seed_232",
+    "best_epoch": 30,
+    "epochs_run": 33,
+    "trainable_parameters": 102529
+  },
+  {
+    "run_id": "f025_combined_mert_seed_232",
+    "best_epoch": 13,
+    "epochs_run": 21,
+    "trainable_parameters": 328719
+  },
+  {
+    "run_id": "f050_metadata_seed_230",
+    "best_epoch": 22,
+    "epochs_run": 30,
+    "trainable_parameters": 146689
+  },
+  {
+    "run_id": "f050_combined_mert_seed_230",
+    "best_epoch": 10,
+    "epochs_run": 18,
+    "trainable_parameters": 372879
+  },
+  {
+    "run_id": "f050_metadata_seed_231",
+    "best_epoch": 16,
+    "epochs_run": 24,
+    "trainable_parameters": 146689
+  },
+  {
+    "run_id": "f050_combined_mert_seed_231",
+    "best_epoch": 11,
+    "epochs_run": 19,
+    "trainable_parameters": 372879
+  },
+  {
+    "run_id": "f050_metadata_seed_232",
+    "best_epoch": 18,
+    "epochs_run": 26,
+    "trainable_parameters": 146689
+  },
+  {
+    "run_id": "f050_combined_mert_seed_232",
+    "best_epoch": 15,
+    "epochs_run": 23,
+    "trainable_parameters": 372879
+  },
+  {
+    "run_id": "f100_metadata_seed_230",
+    "best_epoch": 12,
+    "epochs_run": 18,
+    "trainable_parameters": 184321
+  },
+  {
+    "run_id": "f100_combined_mert_seed_230",
+    "best_epoch": 9,
+    "epochs_run": 15,
+    "trainable_parameters": 410511
+  },
+  {
+    "run_id": "f100_metadata_seed_231",
+    "best_epoch": 10,
+    "epochs_run": 18,
+    "trainable_parameters": 184321
+  },
+  {
+    "run_id": "f100_combined_mert_seed_231",
+    "best_epoch": 10,
+    "epochs_run": 18,
+    "trainable_parameters": 410511
+  },
+  {
+    "run_id": "f100_metadata_seed_232",
+    "best_epoch": 11,
+    "epochs_run": 19,
+    "trainable_parameters": 184321
+  },
+  {
+    "run_id": "f100_combined_mert_seed_232",
+    "best_epoch": 8,
+    "epochs_run": 16,
+    "trainable_parameters": 410511
+  }
+]

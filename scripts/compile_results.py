@@ -42,6 +42,13 @@ def main():
         files['aws_mert_regularization_v1']=['verified_metrics.csv','configuration_summary.csv','experiment_config.json',
             'paired_bootstrap.json','selection.json','sensitivity.csv','within_artist_ranking.csv','within_artist_bootstrap.json',
             'learning_curves.json','completed_runs.json','reference_check.json','cache_validation.json','run_summary.json','verified_summary.json']
+    learning=ROOT/'runs/artist_learning_curve_v1'
+    if (learning/'verified_summary.json').exists():
+        files['artist_learning_curve_v1']=['size_summary.csv','verified_validation_metrics.csv','train_validation_metrics.csv',
+            'paired_size_bootstrap.json','completed_runs.json','run_summary.json','experiment_config.json',
+            'verified_summary.json','learning_curves.json','cache_validation.json']
+    if (ROOT/'runs/semantic_lyric_pilot_v1/summary.json').exists():
+        files['semantic_lyric_pilot_v1']=['summary.json']
     for run,names in files.items():
         names=names+[p.name for p in sorted((ROOT/'runs'/run).glob('*learning_curve.csv'))]
         hashes_path=ROOT/'runs'/run/'artifact_hashes.json'
@@ -58,6 +65,10 @@ def main():
         source=ROOT/'reports'/name;target=DEST/'quality'/name
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
         provenance[str(target.relative_to(DEST))]={'source':str(source.relative_to(ROOT)),'sha256':sha(target)}
+    semantic_audit=ROOT/'reports/semantic_lyrics_audit/summary.json'
+    if semantic_audit.exists():
+        target=DEST/'quality/semantic_lyrics_audit.json';shutil.copyfile(semantic_audit,target)
+        provenance[str(target.relative_to(DEST))]={'source':str(semantic_audit.relative_to(ROOT)),'sha256':sha(target)}
     prep=json.loads((ROOT/'data/processed/preparation_metadata.json').read_text())
     audit=json.loads((ROOT/'reports/preparation_audit.json').read_text())
     raw=json.loads((ROOT/'reports/data_audit.json').read_text())
@@ -84,6 +95,10 @@ def main():
         job_rows.append({'run':'aws_mert_regularization_v1','development_tracks':64942,
             'fits':regularized['completed_runs'],'billable_seconds':regularized['billable_seconds'],
             'estimated_compute_usd':regularized['estimated_compute_usd']})
+    if (learning/'verified_summary.json').exists():
+        learned=json.loads((learning/'verified_summary.json').read_text())
+        job_rows.append({'run':'artist_learning_curve_v1','development_tracks':64942,'fits':18,
+            'billable_seconds':learned['billable_seconds'],'estimated_compute_usd':learned['estimated_compute_usd']})
     write_json(DEST/'aws_compute_log.json',{'region':'us-west-2','instance_type':'ml.g4dn.xlarge',
         'rate_usd_per_hour_used':.736,'jobs':job_rows,
         'total_billable_seconds':sum(j['billable_seconds'] for j in job_rows),
@@ -99,6 +114,9 @@ def main():
     if (regularization/'verified_summary.json').exists():
         with (regularization/'verified_metrics.csv').open() as f:
             for row in csv.DictReader(f):rows.append(dict(experiment='aws_mert_regularization_v1',model=row['run_id'],**row))
+    if (learning/'verified_summary.json').exists():
+        with (learning/'verified_validation_metrics.csv').open() as f:
+            for row in csv.DictReader(f):rows.append(dict(experiment='artist_learning_curve_v1',model=row['run_id'],**row))
     columns=['experiment','model','split','mae','rmse','spearman','artist_macro_mae','n_tracks','n_artists','train_mae']
     columns+=sorted(set().union(*(row.keys() for row in rows))-set(columns))
     with (DEST/'all_model_metrics.csv').open('w',newline='') as f:

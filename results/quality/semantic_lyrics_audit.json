@@ -1,0 +1,44 @@
+{
+  "scope": "Development texts only; no targets; training-defined title-diversity flag; no changes to locked cohort.",
+  "split_manifest_sha256": "144941b6886cec603ba76304aeafa44b8467931cc8604262c298487e3db394a3",
+  "text_manifest_sha256": "a5e923b6524717812a602f6505fb0fa2a0a6fdac07c2843b066dad18d5d0fece",
+  "available": 55339,
+  "unique_available_normalized_texts": 30471,
+  "by_split": {
+    "train": {
+      "tracks": 53626,
+      "available": 45838,
+      "low_risk": 34468,
+      "shared_with_training": null,
+      "flags": {
+        "many_training_titles_flag": 11198,
+        "very_short_character_flag": 579,
+        "very_long_character_flag": 176,
+        "replacement_character_flag": 36,
+        "chapter_title_flag": 877,
+        "markup_or_url_flag": 4
+      }
+    },
+    "validation": {
+      "tracks": 11316,
+      "available": 9501,
+      "low_risk": 7773,
+      "shared_with_training": 4942,
+      "flags": {
+        "many_training_titles_flag": 1693,
+        "very_short_character_flag": 97,
+        "very_long_character_flag": 25,
+        "replacement_character_flag": 3,
+        "chapter_title_flag": 67,
+        "markup_or_url_flag": 0
+      }
+    }
+  },
+  "policy": "Encode every existing usable nonblank raw text. Risk flags define prespecified sensitivity subsets, not certified errors or automatic cohort deletion.",
+  "low_risk_rule": "Available, >=80 Unicode letters and <=40000 characters, no replacement/URL/HTML, no chapter-like title, no hash mapping to >=5 distinct training titles. Whitespace word counts are diagnostic only, to avoid treating unspaced languages as missing.",
+  "private_review_sample_tracks": 60,
+  "language": "Multilingual population; prior 150-text training detector sample is heuristic. No language filter.",
+  "main_feature_policy": "Conservative branch masks flagged text as unavailable without removing tracks. Broad-text ablation encodes every present text. Controls receive both availability flags; rules fixed before predictive results.",
+  "manual_review": "Training-only review confirmed obvious lyric/title mismatches among flags. Flags also cover legitimate texts; low-risk is not certified alignment.",
+  "test_scored": false
+}

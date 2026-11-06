@@ -13,6 +13,36 @@ individual stages and may contain plans that have since been completed. Use the
 [experiment log](docs/EXPERIMENT_LOG.md) for their order and the
 [aggregate results](results/) for exact saved numbers.
 
+## Current work — November 6 progress snapshot
+
+**The next research phase is underway; the full project is not finished.**
+
+| New work | Status |
+|---|---|
+| Artist-grouped data-size study | **Complete and verified: 18 fits** |
+| Development lyric audit and conservative availability rule | **Complete; risk flags are heuristic** |
+| Frozen multilingual lyric encoder smoke test | **Passed** |
+| Full semantic lyric extraction | **Submitted to AWS; results not yet imported/verified at this snapshot** |
+| Semantic lyric predictors, pairwise training and structured fusion | **Pending** |
+| Final test evaluation | **Not run** |
+
+| Training songs | Metadata validation MAE | Combined MERT validation MAE |
+|---|---:|---:|
+| 13,399 | 9.308 | 9.013 |
+| 26,495 | 9.008 | 8.674 |
+| 53,626 | 8.825 | 8.361 |
+
+Values average three model seeds on the same validation artists. Each nested
+training subset has its own fitted preprocessing. The combined pipeline still
+improves from half to full data; that suggests more labelled artists can help
+within the tested range, without establishing data quantity as the only bottleneck.
+The training-group draw is fixed and the genre vocabulary grows with data size.
+
+[Current progress and pending work](reports/research_progress.md) ·
+[Data-size findings and curve](reports/artist_learning_curve_findings.md) ·
+[Exact size-study results](results/artist_learning_curve_v1/size_summary.csv) ·
+[Lyric audit](reports/semantic_lyrics_audit/summary.json)
+
 ## Current findings
 
 - Metadata is a strong benchmark: the original metadata MLP has validation MAE
@@ -176,7 +206,9 @@ Do not silently regenerate a different cohort or mix its results with this one.
 The supplied audio features are **not MERT embeddings**. The six lyric features
 are **not semantic sentence embeddings**. A lyric feature named sentence similarity
 does not make the six-number vector a modern semantic language representation.
-No sentence-transformer/semantic lyric encoder has been run.
+These original results do not use semantic lyric embeddings. A later multilingual
+encoder smoke test has passed; full extraction and predictive comparisons are not
+yet verified at this progress snapshot.
 
 Metadata medians, scaling and genre vocabulary are fitted on training only.
 Original content values use signed `log1p`, training-only median imputation and
@@ -452,7 +484,7 @@ Coverage below describes the complete locked cohort, including reserved test
 | Genre tags | 61,220 / 76,298 | Empty lists retained with a flag |
 | Supplied low-level audio row | 76,274 / 76,298 | Train-fitted imputation and availability flag |
 | Usable supplied lyric statistics | 60,320 / 76,298 | Mask sentinel values; train-fitted imputation and flag |
-| Raw usable lyric text | 65,066 / 76,298 | No semantic embedding yet |
+| Raw usable lyric text | 65,066 / 76,298 | Semantic extraction submitted; no verified predictive result yet |
 | MERT, development only | 64,662 / 64,942 | Masked zero vector + extraction-success flag |
 
 Full MERT failures: **273 outside the current six-full-window/30-second policy,
@@ -490,11 +522,13 @@ associated image/log access. No credentials are needed to review this repository
 | Full development extraction | 64,942; 64,662 successful | 14,921 | 3.0505 |
 | Cache validation + eight head families | 64,942 development rows | 570 | 0.1165 |
 | Regularization/depth study | 39 fits, same development inputs | 2,476 | 0.5062 |
-| **Total** | | **18,906** | **3.8652** |
+| Artist-grouped data-size study | 18 fits, nested training sets | 801 | 0.1638 |
+| **Completed-job total** | | **19,707** | **4.0290** |
 
 Estimates use the recorded **$0.736/hour** rate, before credits, excluding S3,
 requests and logs. They are not an AWS billing statement or current price quote.
-The authorized allowance was $10. Compute has ended automatically; private cached
+The authorized allowance was $10. These totals exclude the submitted semantic job
+until its receipt is verified. Completed jobs stopped automatically; private cached
 inputs/results/logs still persist and can incur storage charges.
 
 Full extraction worker time was **4.018 hours**, completing at **9:27 PM Pacific
@@ -604,7 +638,9 @@ Git and what must be obtained separately.
 | Complete | Binary-cache validation, result import, paired uncertainty and sensitivities |
 | Complete | Depth/regularization comparison on combined MERT inputs: 39 fits, three seeds |
 | Open | Repeat matched MERT vs non-MERT ablation controls across seeds |
-| Open | Verify lyric alignment/language policy and train semantic lyric branch |
+| Complete | Artist-grouped data-size study; development lyric audit and encoder pilot |
+| Submitted / not yet verified | Full semantic lyric extraction |
+| Open | Semantic lyric prediction branch and quality-policy comparisons |
 | Open | Train same-artist pairwise objective; same-album sensitivity |
 | Open | Artist-grouped out-of-fold metadata residual experiment |
 | Open | Gated residual fusion / optional follower adversary, if justified by priorities |

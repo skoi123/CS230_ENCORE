@@ -198,3 +198,11 @@ reduces the average gap without improving mean validation. No deeper head improv
 mean validation MAE in this grid. Test remains untouched. Job billed 2,476 seconds
 (~$0.5062); five-job compute total ~$3.8652 before credits/ancillary costs. Compute
 has stopped. See `reports/depth_regularization_findings.md` for full results.
+
+November6 progress snapshot: the18-fit artist-grouped learning-curve study has
+completed and been verified; combined MAE9.013/8.674/8.361 at quarter/half/full
+training size. The six completed jobs total ~$4.0290 compute before credits and
+ancillary costs. Development lyric audit and frozen multilingual encoder pilot
+passed. Semantic extraction was submitted; results are not yet imported/verified.
+Semantic prediction, pairwise-loss training and structured fusion are pending.
+See `reports/research_progress.md` for current statuses. Test remains untouched.

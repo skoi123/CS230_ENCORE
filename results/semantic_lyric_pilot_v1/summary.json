@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "sample_tracks": 8,
+  "chunks": 15,
+  "dimension": 384,
+  "frozen_parameters": 117653760,
+  "trainable_parameters": 0,
+  "model_load_seconds": 2.2652977919999997,
+  "inference_seconds": 1.1508910829999994,
+  "batch_padding_max_abs_difference": 0.0,
+  "scope": "Eight training-only 500-character excerpts; smoke test, not whole-lyric throughput estimate.",
+  "model_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "test_scored": false
+}

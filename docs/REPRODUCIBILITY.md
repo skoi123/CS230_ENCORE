@@ -214,7 +214,7 @@ PY
 
 Include `README.md`, `docs/`, `results/`, `scripts/`, `tests/`, the small notebooks,
 selected reports/figures, dependency files and `.gitignore`. `results/` includes
-102 aggregate artifacts at this snapshot, with exact source paths and hashes.
+114 aggregate artifacts at this snapshot, with exact source paths and hashes.
 Keep the experiment identifier when comparing rows: model names and availability
 flags have different meanings across original versus refitted MERT experiments.
 
@@ -274,3 +274,40 @@ builder reads verified results and updates the follow-up section in README; it d
 not train models. Configuration selection uses seed-230 validation MAE; repeats
 assess stability. No deeper head clearly improves validation, and a smaller gap
 alone is not treated as success. No test scores were produced.
+
+## New research-phase progress snapshot
+
+`artist_learning_curve_v1` has completed 18 fits: nested training components at
+25/50/100%, metadata and combined MERT pipelines, three model seeds. Metadata and
+content preprocessing, MERT normalization and target scaling are refitted per
+fraction. `scripts/research_data.py` defines label-independent nested membership;
+`scripts/aws/build_learning_curve_job.py` packages the inputs; the matching worker
+and importer record/verify identities. The full-size seed-230 predictions exactly
+reproduce both original references. Validation metrics were independently recomputed;
+training metrics are worker-reported because training predictions were not exported.
+
+Aggregate results are in `results/artist_learning_curve_v1/`. Original private inputs
+and fraction encoders are under `output/aws_learning_curve/`; model archives and
+membership records are under `runs/artist_learning_curve_v1/`. One fixed group draw
+is used; the three repeats vary initialization/shuffle rather than group composition.
+
+Semantic preparation is separate. `scripts/audit_semantic_lyrics.py` reads development
+text without popularity targets, defines training-only diversity flags, and writes
+private raw texts/review samples under `data/processed/semantic_lyrics_v1/`. Only
+the aggregate audit is shared. The conservative availability rule uses Unicode
+letter counts rather than whitespace-word minima. It does not remove songs or
+certify lyric alignment; broad-text ablation and availability controls are planned.
+
+`scripts/download_lyric_model.py` downloads the pinned public multilingual MiniLM
+checkpoint, verifying model hashes. `scripts/semantic_lyric_encoder.py` implements
+128-token chunks and masked pooling; the frozen eight-excerpt pilot passed.
+The cloud extraction entry pins Transformers4.38.2, tokenizers0.15.2 and NumPy1.26.4
+inside the original PyTorch2.8 GPU image. Local smoke testing reused `.venv-mert`.
+The model download folder contains large weights and is ignored by Git.
+
+`scripts/aws/build_semantic_lyrics_job.py` packages a label-free, development-only
+manifest; `extract_semantic_lyrics_worker.py` encodes it in our AWS job. Texts are
+not sent to a remote inference API. The job was submitted, but its outputs have
+not yet been imported/verified at this snapshot. Semantic prediction, pairwise-loss
+and structured fusion training have not been completed or claimed. See
+`reports/research_progress.md` for the explicit status of each part.

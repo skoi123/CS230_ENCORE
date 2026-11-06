@@ -1,0 +1,78 @@
+[
+  {
+    "family": "metadata",
+    "reference": "f025",
+    "candidate": "f050",
+    "seed": 230,
+    "mae_improvement": 0.28059569699640363,
+    "mae_improvement_95pct": [
+      0.13544834591445892,
+      0.4310323228152257
+    ],
+    "macro_mae_improvement": 0.283299811252906,
+    "macro_mae_improvement_95pct": [
+      0.19243038194506418,
+      0.3745691726752249
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "family": "metadata",
+    "reference": "f050",
+    "candidate": "f100",
+    "seed": 230,
+    "mae_improvement": 0.17531578175884205,
+    "mae_improvement_95pct": [
+      0.0036419300108441644,
+      0.3599376368097925
+    ],
+    "macro_mae_improvement": 0.3345897374603228,
+    "macro_mae_improvement_95pct": [
+      0.257982341225101,
+      0.4181108946430737
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "family": "combined_mert",
+    "reference": "f025",
+    "candidate": "f050",
+    "seed": 230,
+    "mae_improvement": 0.3132549587936105,
+    "mae_improvement_95pct": [
+      0.1644627021767815,
+      0.4641645383564432
+    ],
+    "macro_mae_improvement": 0.24066418002587958,
+    "macro_mae_improvement_95pct": [
+      0.1464376828418323,
+      0.3341192503755741
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "family": "combined_mert",
+    "reference": "f050",
+    "candidate": "f100",
+    "seed": 230,
+    "mae_improvement": 0.3156883523589775,
+    "mae_improvement_95pct": [
+      0.19734670883654024,
+      0.45273302563523987
+    ],
+    "macro_mae_improvement": 0.32865225339928894,
+    "macro_mae_improvement_95pct": [
+      0.2380406964212023,
+      0.4178466440175929
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  }
+]

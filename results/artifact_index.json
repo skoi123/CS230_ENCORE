@@ -5,11 +5,51 @@
   "files": {
     "all_model_metrics.csv": {
       "source": "Derived by scripts/compile_results.py",
-      "sha256": "92d626cb8103928af9b2668c031bbe9f03a514a679caba3a5430b1e2a6573f15"
+      "sha256": "28fdcd75087819d1514733fd7ddb37f5d64d27d558dfe5a1398cea2d99307b91"
+    },
+    "artist_learning_curve_v1/cache_validation.json": {
+      "source": "runs/artist_learning_curve_v1/cache_validation.json",
+      "sha256": "dc39c6abc3f7b89a18349995a2c295cdc8efdd8dc2bb60ed33b75a08dc0eed55"
+    },
+    "artist_learning_curve_v1/completed_runs.json": {
+      "source": "runs/artist_learning_curve_v1/completed_runs.json",
+      "sha256": "6c9d010837f8c98c2e0379c3958b2e16d2b4b0428772a4a2409e7d78bc9d6257"
+    },
+    "artist_learning_curve_v1/experiment_config.json": {
+      "source": "runs/artist_learning_curve_v1/experiment_config.json",
+      "sha256": "841ea58184da2d7f9a729ab62c61e0b93612d18ea60dd5e2a30e5dda629ad23b"
+    },
+    "artist_learning_curve_v1/learning_curves.json": {
+      "source": "runs/artist_learning_curve_v1/learning_curves.json",
+      "sha256": "fbfd5f5b39f0fc84b184e56ff649a634bbad839b141cb946d4608785e8190c4b"
+    },
+    "artist_learning_curve_v1/paired_size_bootstrap.json": {
+      "source": "runs/artist_learning_curve_v1/paired_size_bootstrap.json",
+      "sha256": "af0c74186d2fc1c2fc36698f4d1e64246f738c416837817059cbcd7f91d78210"
+    },
+    "artist_learning_curve_v1/run_summary.json": {
+      "source": "runs/artist_learning_curve_v1/run_summary.json",
+      "sha256": "83aa95ca6b3649ed7e21674c7d6cea0e501d7d884f38cb615f463a7b8e2e996b"
+    },
+    "artist_learning_curve_v1/size_summary.csv": {
+      "source": "runs/artist_learning_curve_v1/size_summary.csv",
+      "sha256": "8cc4edb6f234cbbdb89f645e14d4e75a48ba188a8438d92fca2d44b1ed607a17"
+    },
+    "artist_learning_curve_v1/train_validation_metrics.csv": {
+      "source": "runs/artist_learning_curve_v1/train_validation_metrics.csv",
+      "sha256": "e573f7b8ef115ff81238ec61309d3171441dfd45c58b9a1f8b3b363bda34a2ad"
+    },
+    "artist_learning_curve_v1/verified_summary.json": {
+      "source": "runs/artist_learning_curve_v1/verified_summary.json",
+      "sha256": "28d934f5dd504a97a7e5777c7d08c13ba0ed30fc8b2866b0f1d4f1c2e6201e9a"
+    },
+    "artist_learning_curve_v1/verified_validation_metrics.csv": {
+      "source": "runs/artist_learning_curve_v1/verified_validation_metrics.csv",
+      "sha256": "a9490d0c80f86186aa9e73025a1d087b238fcc7fa494414dc4b24ecaaf8d8527"
     },
     "aws_compute_log.json": {
       "source": "Derived by scripts/compile_results.py",
-      "sha256": "80654c7d1e12e8a5e361ac170803471fe0a0765f62deb02b3d127e90464a59dc"
+      "sha256": "d8d00aa69fe07f453b60a04bf2a166c78606667a962c09fdd59b692060a3c819"
     },
     "aws_mert_heads_v1/cache_validation.json": {
       "source": "runs/aws_mert_heads_v1/cache_validation.json",
@@ -410,6 +450,14 @@
     "quality/content_shared_lyric_sensitivity.csv": {
       "source": "reports/content_shared_lyric_sensitivity.csv",
       "sha256": "2af4c8ab88195a6928201968022eb71561c987ba5327ecb4a5870bd6ac983e2b"
+    },
+    "quality/semantic_lyrics_audit.json": {
+      "source": "reports/semantic_lyrics_audit/summary.json",
+      "sha256": "f180d5a67556e1e51f3bdf78bc2a06f133f8af1783704e23ec057fead8306391"
+    },
+    "semantic_lyric_pilot_v1/summary.json": {
+      "source": "runs/semantic_lyric_pilot_v1/summary.json",
+      "sha256": "1651af829b080ba7fc14986cfa3f76ea49bf12b804146f97d8d759cc0adaa267"
     }
   }
 }

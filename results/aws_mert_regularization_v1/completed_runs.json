@@ -1,0 +1,353 @@
+[
+  {
+    "run_id": "shallow_base_seed_230",
+    "configuration": "shallow_base",
+    "seed": 230,
+    "best_epoch": 9,
+    "epochs_run": 15,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 44.514853940999956
+  },
+  {
+    "run_id": "shallow_dropout40_seed_230",
+    "configuration": "shallow_dropout40",
+    "seed": 230,
+    "best_epoch": 8,
+    "epochs_run": 16,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 44.806483447000005
+  },
+  {
+    "run_id": "shallow_decay01_seed_230",
+    "configuration": "shallow_decay01",
+    "seed": 230,
+    "best_epoch": 9,
+    "epochs_run": 17,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 47.61517886299998
+  },
+  {
+    "run_id": "shallow_both_seed_230",
+    "configuration": "shallow_both",
+    "seed": 230,
+    "best_epoch": 16,
+    "epochs_run": 24,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 68.22795066600008
+  },
+  {
+    "run_id": "shallow_small_seed_230",
+    "configuration": "shallow_small",
+    "seed": 230,
+    "best_epoch": 8,
+    "epochs_run": 16,
+    "trainable_parameters": 252495,
+    "elapsed_seconds": 45.97197077399994
+  },
+  {
+    "run_id": "shallow_wide_seed_230",
+    "configuration": "shallow_wide",
+    "seed": 230,
+    "best_epoch": 9,
+    "epochs_run": 17,
+    "trainable_parameters": 738831,
+    "elapsed_seconds": 48.42548445099999
+  },
+  {
+    "run_id": "shallow_wide_regularized_seed_230",
+    "configuration": "shallow_wide_regularized",
+    "seed": 230,
+    "best_epoch": 13,
+    "epochs_run": 21,
+    "trainable_parameters": 738831,
+    "elapsed_seconds": 58.720872719
+  },
+  {
+    "run_id": "deep_near_matched_seed_230",
+    "configuration": "deep_near_matched",
+    "seed": 230,
+    "best_epoch": 9,
+    "epochs_run": 17,
+    "trainable_parameters": 427023,
+    "elapsed_seconds": 48.147063848000016
+  },
+  {
+    "run_id": "deep_near_matched_regularized_seed_230",
+    "configuration": "deep_near_matched_regularized",
+    "seed": 230,
+    "best_epoch": 13,
+    "epochs_run": 21,
+    "trainable_parameters": 427023,
+    "elapsed_seconds": 59.07239281300008
+  },
+  {
+    "run_id": "deep_wide_seed_230",
+    "configuration": "deep_wide",
+    "seed": 230,
+    "best_epoch": 7,
+    "epochs_run": 15,
+    "trainable_parameters": 747023,
+    "elapsed_seconds": 42.87721276000002
+  },
+  {
+    "run_id": "deep_wide_regularized_seed_230",
+    "configuration": "deep_wide_regularized",
+    "seed": 230,
+    "best_epoch": 8,
+    "epochs_run": 16,
+    "trainable_parameters": 747023,
+    "elapsed_seconds": 45.59105574400007
+  },
+  {
+    "run_id": "residual128_seed_230",
+    "configuration": "residual128",
+    "seed": 230,
+    "best_epoch": 8,
+    "epochs_run": 15,
+    "trainable_parameters": 468879,
+    "elapsed_seconds": 43.948188974999994
+  },
+  {
+    "run_id": "residual128_regularized_seed_230",
+    "configuration": "residual128_regularized",
+    "seed": 230,
+    "best_epoch": 7,
+    "epochs_run": 15,
+    "trainable_parameters": 468879,
+    "elapsed_seconds": 43.96056686300017
+  },
+  {
+    "run_id": "shallow_base_seed_231",
+    "configuration": "shallow_base",
+    "seed": 231,
+    "best_epoch": 10,
+    "epochs_run": 18,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 50.43372149400011
+  },
+  {
+    "run_id": "shallow_dropout40_seed_231",
+    "configuration": "shallow_dropout40",
+    "seed": 231,
+    "best_epoch": 10,
+    "epochs_run": 18,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 50.49378041399996
+  },
+  {
+    "run_id": "shallow_decay01_seed_231",
+    "configuration": "shallow_decay01",
+    "seed": 231,
+    "best_epoch": 10,
+    "epochs_run": 18,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 50.29633592799996
+  },
+  {
+    "run_id": "shallow_both_seed_231",
+    "configuration": "shallow_both",
+    "seed": 231,
+    "best_epoch": 10,
+    "epochs_run": 18,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 50.31717437599991
+  },
+  {
+    "run_id": "shallow_small_seed_231",
+    "configuration": "shallow_small",
+    "seed": 231,
+    "best_epoch": 12,
+    "epochs_run": 16,
+    "trainable_parameters": 252495,
+    "elapsed_seconds": 44.77258623700004
+  },
+  {
+    "run_id": "shallow_wide_seed_231",
+    "configuration": "shallow_wide",
+    "seed": 231,
+    "best_epoch": 10,
+    "epochs_run": 12,
+    "trainable_parameters": 738831,
+    "elapsed_seconds": 34.278434782999966
+  },
+  {
+    "run_id": "shallow_wide_regularized_seed_231",
+    "configuration": "shallow_wide_regularized",
+    "seed": 231,
+    "best_epoch": 12,
+    "epochs_run": 20,
+    "trainable_parameters": 738831,
+    "elapsed_seconds": 56.11332111899992
+  },
+  {
+    "run_id": "deep_near_matched_seed_231",
+    "configuration": "deep_near_matched",
+    "seed": 231,
+    "best_epoch": 10,
+    "epochs_run": 18,
+    "trainable_parameters": 427023,
+    "elapsed_seconds": 50.82624520599984
+  },
+  {
+    "run_id": "deep_near_matched_regularized_seed_231",
+    "configuration": "deep_near_matched_regularized",
+    "seed": 231,
+    "best_epoch": 18,
+    "epochs_run": 18,
+    "trainable_parameters": 427023,
+    "elapsed_seconds": 50.86271000900001
+  },
+  {
+    "run_id": "deep_wide_seed_231",
+    "configuration": "deep_wide",
+    "seed": 231,
+    "best_epoch": 11,
+    "epochs_run": 19,
+    "trainable_parameters": 747023,
+    "elapsed_seconds": 53.98575915099991
+  },
+  {
+    "run_id": "deep_wide_regularized_seed_231",
+    "configuration": "deep_wide_regularized",
+    "seed": 231,
+    "best_epoch": 12,
+    "epochs_run": 20,
+    "trainable_parameters": 747023,
+    "elapsed_seconds": 56.71411900299995
+  },
+  {
+    "run_id": "residual128_seed_231",
+    "configuration": "residual128",
+    "seed": 231,
+    "best_epoch": 7,
+    "epochs_run": 15,
+    "trainable_parameters": 468879,
+    "elapsed_seconds": 44.01806802600004
+  },
+  {
+    "run_id": "residual128_regularized_seed_231",
+    "configuration": "residual128_regularized",
+    "seed": 231,
+    "best_epoch": 10,
+    "epochs_run": 18,
+    "trainable_parameters": 468879,
+    "elapsed_seconds": 52.62436535699999
+  },
+  {
+    "run_id": "shallow_base_seed_232",
+    "configuration": "shallow_base",
+    "seed": 232,
+    "best_epoch": 8,
+    "epochs_run": 16,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 44.88004836799996
+  },
+  {
+    "run_id": "shallow_dropout40_seed_232",
+    "configuration": "shallow_dropout40",
+    "seed": 232,
+    "best_epoch": 16,
+    "epochs_run": 24,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 66.55372491999992
+  },
+  {
+    "run_id": "shallow_decay01_seed_232",
+    "configuration": "shallow_decay01",
+    "seed": 232,
+    "best_epoch": 8,
+    "epochs_run": 16,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 44.85954438500016
+  },
+  {
+    "run_id": "shallow_both_seed_232",
+    "configuration": "shallow_both",
+    "seed": 232,
+    "best_epoch": 13,
+    "epochs_run": 21,
+    "trainable_parameters": 410511,
+    "elapsed_seconds": 58.40254971600007
+  },
+  {
+    "run_id": "shallow_small_seed_232",
+    "configuration": "shallow_small",
+    "seed": 232,
+    "best_epoch": 9,
+    "epochs_run": 17,
+    "trainable_parameters": 252495,
+    "elapsed_seconds": 47.53500351200023
+  },
+  {
+    "run_id": "shallow_wide_seed_232",
+    "configuration": "shallow_wide",
+    "seed": 232,
+    "best_epoch": 6,
+    "epochs_run": 14,
+    "trainable_parameters": 738831,
+    "elapsed_seconds": 39.810387708000235
+  },
+  {
+    "run_id": "shallow_wide_regularized_seed_232",
+    "configuration": "shallow_wide_regularized",
+    "seed": 232,
+    "best_epoch": 11,
+    "epochs_run": 19,
+    "trainable_parameters": 738831,
+    "elapsed_seconds": 53.642475172000104
+  },
+  {
+    "run_id": "deep_near_matched_seed_232",
+    "configuration": "deep_near_matched",
+    "seed": 232,
+    "best_epoch": 6,
+    "epochs_run": 14,
+    "trainable_parameters": 427023,
+    "elapsed_seconds": 40.10278386899972
+  },
+  {
+    "run_id": "deep_near_matched_regularized_seed_232",
+    "configuration": "deep_near_matched_regularized",
+    "seed": 232,
+    "best_epoch": 13,
+    "epochs_run": 21,
+    "trainable_parameters": 427023,
+    "elapsed_seconds": 59.5453943550001
+  },
+  {
+    "run_id": "deep_wide_seed_232",
+    "configuration": "deep_wide",
+    "seed": 232,
+    "best_epoch": 6,
+    "epochs_run": 14,
+    "trainable_parameters": 747023,
+    "elapsed_seconds": 40.33632231999991
+  },
+  {
+    "run_id": "deep_wide_regularized_seed_232",
+    "configuration": "deep_wide_regularized",
+    "seed": 232,
+    "best_epoch": 11,
+    "epochs_run": 19,
+    "trainable_parameters": 747023,
+    "elapsed_seconds": 54.10384703700038
+  },
+  {
+    "run_id": "residual128_seed_232",
+    "configuration": "residual128",
+    "seed": 232,
+    "best_epoch": 6,
+    "epochs_run": 14,
+    "trainable_parameters": 468879,
+    "elapsed_seconds": 41.39798922299997
+  },
+  {
+    "run_id": "residual128_regularized_seed_232",
+    "configuration": "residual128_regularized",
+    "seed": 232,
+    "best_epoch": 14,
+    "epochs_run": 22,
+    "trainable_parameters": 468879,
+    "elapsed_seconds": 63.84864229799996
+  }
+]

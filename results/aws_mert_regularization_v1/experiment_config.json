@@ -1,0 +1,178 @@
+{
+  "seed": 230,
+  "training_data_sha256": "252bd7a08bce91bca90d1819717732bb1ec576d02dad13ddb29303e17260478c",
+  "cache_summary_sha256": "ee425f50dbe7f260761165277ac46075cc44d423c314f16121727fbea1875da1",
+  "extraction_input_manifest_sha256": "f9d753e2fbe2f6203e340b98fa318ba200f9c36b6836fbc2a56832455a3f7335",
+  "split_manifest_sha256": "144941b6886cec603ba76304aeafa44b8467931cc8604262c298487e3db394a3",
+  "model_revision": "12af15fef9d0ac838c3f475bfbbf26d2060dd4f5",
+  "worker_seconds": 3000,
+  "training_tracks": 53626,
+  "validation_tracks": 11316,
+  "metadata_dimensions": 1374,
+  "summary_dimensions": 1602,
+  "preprocessing": "Reuse frozen original training-only metadata/content encoders; MERT normalization fitted on observed training windows only.",
+  "training": "13 prespecified head/regularization settings x 3 seeds; original normalized inputs, fixed AdamW lr0.0003/MSE/batch512/max60/patience8/min_delta0.005; MERT frozen.",
+  "selection": "Primary configuration selected on seed230 validation MAE; repeat seeds231/232 for stability. No test evaluation; not selection-adjusted uncertainty.",
+  "metadata_encoder_sha256": "275317fb385cdbe5f7d0254649d8fdb3f2735ad6b951c29da5a8e14e27cf6ada",
+  "content_encoder_sha256": "dc40b31a04775bdd7eb5e797a7b350cc4d6f5f8aaf3d11a8d44985a6cdebffd9",
+  "experiment": "mert_depth_regularization_v1",
+  "seeds": [
+    230,
+    231,
+    232
+  ],
+  "experiments": [
+    {
+      "name": "shallow_base",
+      "kind": "mlp",
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "weight_decay": 0.001,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "shallow_dropout40",
+      "kind": "mlp",
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.4,
+      "weight_decay": 0.001,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "shallow_decay01",
+      "kind": "mlp",
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "shallow_both",
+      "kind": "mlp",
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.4,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "shallow_small",
+      "kind": "mlp",
+      "hidden": [
+        64,
+        32
+      ],
+      "dropout": 0.2,
+      "weight_decay": 0.001,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "shallow_wide",
+      "kind": "mlp",
+      "hidden": [
+        256,
+        128
+      ],
+      "dropout": 0.2,
+      "weight_decay": 0.001,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "shallow_wide_regularized",
+      "kind": "mlp",
+      "hidden": [
+        256,
+        128
+      ],
+      "dropout": 0.4,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "deep_near_matched",
+      "kind": "mlp",
+      "hidden": [
+        128,
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "weight_decay": 0.001,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "deep_near_matched_regularized",
+      "kind": "mlp",
+      "hidden": [
+        128,
+        128,
+        64
+      ],
+      "dropout": 0.4,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "deep_wide",
+      "kind": "mlp",
+      "hidden": [
+        256,
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "weight_decay": 0.001,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "deep_wide_regularized",
+      "kind": "mlp",
+      "hidden": [
+        256,
+        128,
+        64
+      ],
+      "dropout": 0.4,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "residual128",
+      "kind": "residual",
+      "hidden": [
+        128,
+        128
+      ],
+      "dropout": 0.2,
+      "weight_decay": 0.001,
+      "learning_rate": 0.0003
+    },
+    {
+      "name": "residual128_regularized",
+      "kind": "residual",
+      "hidden": [
+        128,
+        128
+      ],
+      "dropout": 0.4,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0003
+    }
+  ],
+  "reference_sha256": {
+    "mert_normalizer.npz": "a2ddd448159526b2ca82b8d3da0ca163f4058a928e36c2af37ec3df5524a3361",
+    "summaries_mert_learned.pt": "e4ff3693d13b439c6b4dda8d87a7a4d950c857f6dadd2b595e6f0e4952d6345b",
+    "predictions.npz": "990b6775b71063cc69a8daf9eb1e811562f8576ca6cf62f3231f30c6c5365f3e"
+  }
+}

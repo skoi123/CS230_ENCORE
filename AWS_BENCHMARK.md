@@ -219,3 +219,13 @@ improve over fixed pooling in this run. AWS billed 570 seconds (~$0.1165);
 cumulative GPU compute is ~$3.359 before credits/ancillary costs. Test remains
 unscored. See `reports/mert_full_extraction_findings.md` and
 `runs/aws_mert_heads_v1/verified_metrics.csv`. Compute has stopped automatically.
+
+November 6 depth/regularization update: all 39 fits (13 configurations, three seeds)
+completed with the exact original combined-input cache and normalization. Baseline
+predictions reproduced exactly; all 4,059 shards and all new saved results verified.
+Stronger weight decay yields primary validation MAE 8.3329 versus 8.3608, but its
+paired gain interval includes zero; three-seed means are 8.3558/8.3613. Dropout
+reduces the average gap without improving mean validation. No deeper head improves
+mean validation MAE in this grid. Test remains untouched. Job billed 2,476 seconds
+(~$0.5062); five-job compute total ~$3.8652 before credits/ancillary costs. Compute
+has stopped. See `reports/depth_regularization_findings.md` for full results.

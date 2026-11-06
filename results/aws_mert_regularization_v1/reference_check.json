@@ -1,0 +1,6 @@
+{
+  "original_checkpoint_max_abs_difference": 0.0,
+  "reference_validation_mae": 8.36084270477295,
+  "input_and_mask_membership_identical": true,
+  "normalizer_reused_unchanged": true
+}

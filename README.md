@@ -28,12 +28,39 @@ individual stages and may contain plans that have since been completed. Use the
 - Learned MERT layer/window pooling did not improve over fixed averaging in this
   initial run. Global error gains have not established better within-artist ranking.
 - **The test partition is unscored.** Every predictive result below is development
-  performance selected/evaluated using validation data. MERT heads have one seed;
+  performance selected/evaluated using validation data. The initial The initial MERT heads have one seed; the depth/regularization follow-up has three; the depth/regularization follow-up has three;
   selected earlier baselines have three-seed checks.
 
-Latest best combined model: train MAE **6.833**, validation MAE **8.361**, validation
+Initial MERT combined model: train MAE **6.833**, validation MAE **8.361**, validation
 RMSE **10.577**, Spearman **0.732**, artist-macro MAE **8.315**. It is a preliminary
 candidate, not a final test-validated model.
+
+<!-- BEGIN DEPTH_REGULARIZATION -->
+## Depth and regularization follow-up — November 6
+
+**All 39 fits are complete:** 13 prespecified configurations × seeds 230/231/232,
+with the exact same combined inputs and frozen MERT representations. The test remains unscored.
+
+| Configuration | Seed230 train MAE | Seed230 val MAE | Gap | Three-seed val mean ± SD |
+|---|---:|---:|---:|---:|
+| `shallow_base` | 6.833 | 8.361 | 1.528 | 8.361 ± 0.008 |
+| `shallow_decay01` | 6.842 | 8.333 | 1.491 | 8.356 ± 0.023 |
+| `shallow_dropout40` | 7.401 | 8.380 | 0.979 | 8.363 ± 0.024 |
+| `shallow_wide_regularized` | 6.509 | 8.344 | 1.834 | 8.362 ± 0.021 |
+| `residual128_regularized` | 7.347 | 8.364 | 1.017 | 8.367 ± 0.022 |
+
+Primary selection by seed-230 validation MAE: **`shallow_decay01`**.
+Its improvement over the baseline is **0.0280 points**, paired 95% interval **[-0.0081, 0.0715]**.
+A smaller train/validation gap alone is not an improvement criterion. Seed repeats,
+matched-size depth comparisons and all trial results are retained. This study
+holds features fixed; it does not isolate MERT utility after tuning non-MERT controls.
+All uncertainty remains exploratory after validation selection.
+
+[Full follow-up findings and curves](reports/depth_regularization_findings.md) ·
+[All 39 fits](results/aws_mert_regularization_v1/verified_metrics.csv) ·
+[Three-seed summary](results/aws_mert_regularization_v1/configuration_summary.csv)
+
+<!-- END DEPTH_REGULARIZATION -->
 
 ## Start here
 
@@ -42,10 +69,11 @@ candidate, not a final test-validated model.
 | Understand the project and current results | This README |
 | See everything completed, in order | [Experiment log](docs/EXPERIMENT_LOG.md) |
 | Inspect exact metrics across runs | [All model metrics](results/all_model_metrics.csv) |
-| Review latest MERT results and uncertainty | [MERT metrics](results/aws_mert_heads_v1/verified_metrics.csv), [paired bootstrap](results/aws_mert_heads_v1/paired_bootstrap.json) |
+| Review initial MERT results and uncertainty | [MERT metrics](results/aws_mert_heads_v1/verified_metrics.csv), [paired bootstrap](results/aws_mert_heads_v1/paired_bootstrap.json) |
 | Understand cohort, splits and source hashes | [Cohort record](results/cohort.json) |
 | Reproduce or obtain private artifacts | [Reproducibility and sharing](docs/REPRODUCIBILITY.md) |
 | Review original baseline analysis | [Metadata](reports/metadata_baseline_findings.md), [content](reports/content_baseline_findings.md), [followers](reports/follower_ablation_findings.md) |
+| Review depth/regularization | [Follow-up findings](reports/depth_regularization_findings.md), [39-fit summary](results/aws_mert_regularization_v1/configuration_summary.csv) |
 | Review MERT implementation and extraction | [MERT findings](reports/mert_full_extraction_findings.md), [pooling code](scripts/mert_models.py), [training worker](scripts/aws/train_mert_heads_worker.py) |
 | Prepare the course milestone | [Working draft](reports/milestone_draft.md), [submission notes](reports/milestone_submission_notes.md) |
 
@@ -342,7 +370,8 @@ and final held-out testing remain open.
 Full seed tables, including follower variants and content-only repeats, are in
 [metadata](results/metadata_baselines_v1/mlp_seed_metrics.csv),
 [content](results/content_baselines_v1/seed_metrics.csv) and
-[follower](results/follower_ablation_v1/seed_metrics.csv). MERT heads have only seed 230.
+[follower](results/follower_ablation_v1/seed_metrics.csv). The original eight-family MERT experiment used only seed 230; the combined-head
+depth/regularization follow-up above uses all three seeds.
 
 ### Common subsets, metadata sparsity and repeated lyrics
 
@@ -460,7 +489,8 @@ associated image/log access. No credentials are needed to review this repository
 | Streaming coverage pilot | 1,000; 994 successful | 569 | 0.1163 |
 | Full development extraction | 64,942; 64,662 successful | 14,921 | 3.0505 |
 | Cache validation + eight head families | 64,942 development rows | 570 | 0.1165 |
-| **Total** | | **16,430** | **3.3590** |
+| Regularization/depth study | 39 fits, same development inputs | 2,476 | 0.5062 |
+| **Total** | | **18,906** | **3.8652** |
 
 Estimates use the recorded **$0.736/hour** rate, before credits, excluding S3,
 requests and logs. They are not an AWS billing statement or current price quote.
@@ -572,7 +602,8 @@ Git and what must be obtained separately.
 | Complete | Development diagnostics, selected baseline seeds, lyric/audio feasibility |
 | Complete | Local/GPU MERT pilots, full development extraction, eight head families |
 | Complete | Binary-cache validation, result import, paired uncertainty and sensitivities |
-| Open | Repeat selected MERT comparisons across seeds; assess small incremental gains |
+| Complete | Depth/regularization comparison on combined MERT inputs: 39 fits, three seeds |
+| Open | Repeat matched MERT vs non-MERT ablation controls across seeds |
 | Open | Verify lyric alignment/language policy and train semantic lyric branch |
 | Open | Train same-artist pairwise objective; same-album sensitivity |
 | Open | Artist-grouped out-of-fold metadata residual experiment |

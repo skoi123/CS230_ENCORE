@@ -214,7 +214,7 @@ PY
 
 Include `README.md`, `docs/`, `results/`, `scripts/`, `tests/`, the small notebooks,
 selected reports/figures, dependency files and `.gitignore`. `results/` includes
-88 aggregate artifacts at this snapshot, with exact source paths and hashes.
+102 aggregate artifacts at this snapshot, with exact source paths and hashes.
 Keep the experiment identifier when comparing rows: model names and availability
 flags have different meanings across original versus refitted MERT experiments.
 
@@ -239,3 +239,38 @@ Historical reports are retained as stage records. The README and experiment log
 identify later completed work so partners do not mistake an old “next step” for
 current status. The course draft still needs team verification, authors,
 contributions and formatting in the required template.
+
+## Completed depth and regularization follow-up
+
+The follow-up trained 13 configurations across seeds 230/231/232 (39 fits) using
+identical combined context/MERT features. Aggregate settings, chosen epochs, full
+train/validation metrics, epoch logs and uncertainty are under
+`results/aws_mert_regularization_v1/`. The original seed-230 baseline predictions
+reproduced exactly (maximum difference 0). Nine focused MERT/cache/model tests passed.
+
+New implementation: `scripts/regularized_mert_models.py` and
+`scripts/aws/train_regularized_heads_worker.py`; packaging:
+`scripts/aws/build_regularized_heads_job.py`; independent import:
+`scripts/aws/import_regularized_heads.py`. The original encoders, input NPZ,
+normalizer and all 4,059 shards were reused; the new job did not re-extract audio.
+Before fitting, the worker reproduced the original checkpoint and verified exact
+reference hashes and cache identities. It saved/reloaded every new checkpoint.
+
+Private `runs/aws_mert_regularization_v1/` holds the 39 checkpoint files, per-track
+predictions, receipt and normalization/reference checks. The corresponding reviewed
+cloud package is `output/aws_mert_regularization/`. The existing role was reused,
+with reference artifacts staged into its already approved input prefix. No new
+account access was granted to teammates. A result bundle with `model.tar.gz` plus
+`job_description.json` can be imported with:
+
+```bash
+python scripts/aws/import_regularized_heads.py /path/to/encore_regularization_results.tar.gz
+python scripts/compile_results.py
+python scripts/build_regularization_report.py
+```
+
+These commands require the original private artifacts described above. The report
+builder reads verified results and updates the follow-up section in README; it does
+not train models. Configuration selection uses seed-230 validation MAE; repeats
+assess stability. No deeper head clearly improves validation, and a smaller gap
+alone is not treated as success. No test scores were produced.

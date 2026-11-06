@@ -5,11 +5,11 @@
   "files": {
     "all_model_metrics.csv": {
       "source": "Derived by scripts/compile_results.py",
-      "sha256": "94c1a14a89cd649fd69820bf60a4f426d01c03e1907e3aea31f56880bd086860"
+      "sha256": "92d626cb8103928af9b2668c031bbe9f03a514a679caba3a5430b1e2a6573f15"
     },
     "aws_compute_log.json": {
       "source": "Derived by scripts/compile_results.py",
-      "sha256": "7562c4230947fe9e270832abc93d2569af393292457a8e4185ac565389f4c13c"
+      "sha256": "80654c7d1e12e8a5e361ac170803471fe0a0765f62deb02b3d127e90464a59dc"
     },
     "aws_mert_heads_v1/cache_validation.json": {
       "source": "runs/aws_mert_heads_v1/cache_validation.json",
@@ -46,6 +46,62 @@
     "aws_mert_heads_v1/within_artist_ranking.csv": {
       "source": "runs/aws_mert_heads_v1/within_artist_ranking.csv",
       "sha256": "4e9f7c218ae4622cebc013d96d436e97d8a9900ad85417386f808c4361a918af"
+    },
+    "aws_mert_regularization_v1/cache_validation.json": {
+      "source": "runs/aws_mert_regularization_v1/cache_validation.json",
+      "sha256": "dc39c6abc3f7b89a18349995a2c295cdc8efdd8dc2bb60ed33b75a08dc0eed55"
+    },
+    "aws_mert_regularization_v1/completed_runs.json": {
+      "source": "runs/aws_mert_regularization_v1/completed_runs.json",
+      "sha256": "e9b3b9ee67eeb5df73a1e5031d89b540e116b3fb39dd9f2be86247e8d70265bf"
+    },
+    "aws_mert_regularization_v1/configuration_summary.csv": {
+      "source": "runs/aws_mert_regularization_v1/configuration_summary.csv",
+      "sha256": "19ae1d38fb943054eb83aed5ab66cfd0a99142adfed1f5d7c0a7fe2dee710908"
+    },
+    "aws_mert_regularization_v1/experiment_config.json": {
+      "source": "runs/aws_mert_regularization_v1/experiment_config.json",
+      "sha256": "4bc15cc62f5c9341757d92786ecd008771d0fb32e95bd8606d6e6c2a432fa464"
+    },
+    "aws_mert_regularization_v1/learning_curves.json": {
+      "source": "runs/aws_mert_regularization_v1/learning_curves.json",
+      "sha256": "0ba3e293ea18c84f127a30b9d4aab84718e168b51556a390809b9823537b8fd7"
+    },
+    "aws_mert_regularization_v1/paired_bootstrap.json": {
+      "source": "runs/aws_mert_regularization_v1/paired_bootstrap.json",
+      "sha256": "07470ef0ea24633ddba024d440be79c5921bd7338e1884377eda76fc503590ef"
+    },
+    "aws_mert_regularization_v1/reference_check.json": {
+      "source": "runs/aws_mert_regularization_v1/reference_check.json",
+      "sha256": "c0feb72fcd9bd3ce9239eee2ceebc625d07e249cb6e1b23404568787117ae28b"
+    },
+    "aws_mert_regularization_v1/run_summary.json": {
+      "source": "runs/aws_mert_regularization_v1/run_summary.json",
+      "sha256": "e3fcf694f37dd49bb710403560363e17943fd9de5a19ff594a3d4a0ec8987596"
+    },
+    "aws_mert_regularization_v1/selection.json": {
+      "source": "runs/aws_mert_regularization_v1/selection.json",
+      "sha256": "401b17dee7f90a5c59e3d96aff98abd6813dd7cea87c290ec05fd6517d7bd8e7"
+    },
+    "aws_mert_regularization_v1/sensitivity.csv": {
+      "source": "runs/aws_mert_regularization_v1/sensitivity.csv",
+      "sha256": "99324ed2f33f731e251a42c03798e37479198cd64edee87a4e0c2422bf9ff6b0"
+    },
+    "aws_mert_regularization_v1/verified_metrics.csv": {
+      "source": "runs/aws_mert_regularization_v1/verified_metrics.csv",
+      "sha256": "19d46998f74b1379f68b1ea745c262077ca3c433f92fa08ac8c24c03764ff2f8"
+    },
+    "aws_mert_regularization_v1/verified_summary.json": {
+      "source": "runs/aws_mert_regularization_v1/verified_summary.json",
+      "sha256": "84f8a9c5291a9f207cad74ab1c0e387c555ec79ef673cdb959da0ff23c387b97"
+    },
+    "aws_mert_regularization_v1/within_artist_bootstrap.json": {
+      "source": "runs/aws_mert_regularization_v1/within_artist_bootstrap.json",
+      "sha256": "802cea5294a0f92ccbe5c598fc7b01b3f56516236782dbe7db55b906961d2492"
+    },
+    "aws_mert_regularization_v1/within_artist_ranking.csv": {
+      "source": "runs/aws_mert_regularization_v1/within_artist_ranking.csv",
+      "sha256": "6aea724c52184eada4c1c730531c79c25cfc2c246a2e9b1c0641acf521878df4"
     },
     "cohort.json": {
       "source": "Derived by scripts/compile_results.py",

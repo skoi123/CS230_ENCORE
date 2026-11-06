@@ -206,10 +206,52 @@ Evidence: [MERT metrics and diagnostics](../results/aws_mert_heads_v1/),
 ## Still proposed or incomplete
 
 Semantic lyric encoding; certified lyric alignment/language rules; multi-seed
-MERT confirmation; explicit same-artist pairwise-loss training; grouped out-of-fold
+matched MERT/non-MERT confirmation; explicit same-artist pairwise-loss training; grouped out-of-fold
 metadata residual learning; gated residual fusion; follower adversary; collaboration
 analysis; comprehensive recording fingerprinting; final model lock/test feature
 acquisition/test evaluation; team-reviewed milestone/final report and poster.
 None of these should be presented as completed just because it appeared in the
 proposal or an earlier plan. All documented intervals remain exploratory validation
 comparisons, not causal effects or final held-out test evidence.
+
+## 14. GitHub publication — November 6
+
+Published code, notebooks, tests, reports and aggregate results to
+[skoi123/CS230_ENCORE](https://github.com/skoi123/CS230_ENCORE), initial project
+upload commit `e7ceaa9`. Raw datasets, audio, weights, private run archives and
+credentials remain excluded. Local workspace is linked to the repository.
+
+## 15. Depth and regularization follow-up — November 6
+
+Prespecified 13 combined-input head configurations × seeds 230/231/232: original
+128/64; stronger dropout, stronger weight decay and both; smaller 64/32; wider
+256/128; three-layer 128/128/64 and 256/128/64; five-hidden-layer residual width128,
+with stronger-regularization versions of the larger/deeper heads. Inputs, cache,
+MERT pooling, normalization and baseline optimizer/loss/stopping protocol are held
+fixed. Wider shallow/deep heads are within 1.1% of total parameter count; narrow
+shallow/deep within 4%. Residual normalization/initialization also vary.
+
+Nine focused tests passed. The worker verified all 4,059 original binary shards,
+original reference identities and checkpoint predictions. The retrained seed-230
+baseline reproduced original predictions exactly. All 39 fits completed, each
+saved/reloaded with matching validation predictions. Independent import checked
+all checkpoint identities/structures, memberships and four metrics. It recomputed
+paired artist uncertainty, common-subset sensitivities and within-artist ranking.
+
+Stronger weight decay had the lowest seed-230 validation MAE, 8.3329 versus
+8.3608, but the gain interval [-0.0081, 0.0715] includes zero. Three-seed mean
+MAE is 8.3558 versus baseline 8.3613, a gain of only 0.0055. Higher dropout reduced
+the average gap from 1.4616 to 1.2640 without improving mean validation MAE
+(8.3625). All deeper models had higher average validation MAE in this grid.
+Keep the original two-layer head as reference; stronger weight decay remains an
+exploratory candidate. No final-test or new incremental-MERT claim is established.
+
+Job `encore-mert-benchmark-regularization-v1` completed at 12:02 PM Pacific,
+November 6. Worker elapsed 2,141.7 seconds; AWS billed 2,476 seconds, estimated
+compute $0.5062. Five-job cumulative compute is $3.8652 before credits/ancillary
+costs. Compute ended automatically. All trial configurations, curves and metrics
+are retained; the aggregate snapshot now contains 102 artifacts.
+
+Evidence: [follow-up report](../reports/depth_regularization_findings.md),
+[configuration summary](../results/aws_mert_regularization_v1/configuration_summary.csv),
+[paired comparisons](../results/aws_mert_regularization_v1/paired_bootstrap.json).

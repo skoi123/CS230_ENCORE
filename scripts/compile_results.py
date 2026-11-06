@@ -36,7 +36,13 @@ def write_json(path,value):
 
 def main():
     provenance={}
-    for run,names in FILES.items():
+    files=dict(FILES)
+    regularization=ROOT/'runs/aws_mert_regularization_v1'
+    if (regularization/'verified_summary.json').exists():
+        files['aws_mert_regularization_v1']=['verified_metrics.csv','configuration_summary.csv','experiment_config.json',
+            'paired_bootstrap.json','selection.json','sensitivity.csv','within_artist_ranking.csv','within_artist_bootstrap.json',
+            'learning_curves.json','completed_runs.json','reference_check.json','cache_validation.json','run_summary.json','verified_summary.json']
+    for run,names in files.items():
         names=names+[p.name for p in sorted((ROOT/'runs'/run).glob('*learning_curve.csv'))]
         hashes_path=ROOT/'runs'/run/'artifact_hashes.json'
         hashes=json.loads(hashes_path.read_text()) if hashes_path.exists() else {}
@@ -73,6 +79,11 @@ def main():
                      'estimated_compute_usd':14921/3600*.736})
     job_rows.append({'run':'aws_mert_heads_v1','development_tracks':64942,'billable_seconds':570,
                      'estimated_compute_usd':570/3600*.736})
+    if (regularization/'verified_summary.json').exists():
+        regularized=json.loads((regularization/'verified_summary.json').read_text())
+        job_rows.append({'run':'aws_mert_regularization_v1','development_tracks':64942,
+            'fits':regularized['completed_runs'],'billable_seconds':regularized['billable_seconds'],
+            'estimated_compute_usd':regularized['estimated_compute_usd']})
     write_json(DEST/'aws_compute_log.json',{'region':'us-west-2','instance_type':'ml.g4dn.xlarge',
         'rate_usd_per_hour_used':.736,'jobs':job_rows,
         'total_billable_seconds':sum(j['billable_seconds'] for j in job_rows),
@@ -85,6 +96,9 @@ def main():
             for row in csv.DictReader(f):rows.append(dict(experiment=run,split='validation',**row))
     with (DEST/'aws_mert_heads_v1/verified_metrics.csv').open() as f:
         for row in csv.DictReader(f):rows.append(dict(experiment='aws_mert_heads_v1',**row))
+    if (regularization/'verified_summary.json').exists():
+        with (regularization/'verified_metrics.csv').open() as f:
+            for row in csv.DictReader(f):rows.append(dict(experiment='aws_mert_regularization_v1',model=row['run_id'],**row))
     columns=['experiment','model','split','mae','rmse','spearman','artist_macro_mae','n_tracks','n_artists','train_mae']
     columns+=sorted(set().union(*(row.keys() for row in rows))-set(columns))
     with (DEST/'all_model_metrics.csv').open('w',newline='') as f:

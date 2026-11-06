@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "completed_runs": 39,
+  "expected_runs": 39,
+  "elapsed_seconds": 2141.694198909,
+  "gpu": "Tesla T4",
+  "peak_cuda_allocated_gib": 8.418795108795166,
+  "torch_version": "2.8.0+cu129",
+  "seeds": [
+    230,
+    231,
+    232
+  ],
+  "test_scored": false,
+  "selection": "Configuration selected by seed-230 validation MAE; seeds231/232 assess stability, not replace the primary seed."
+}

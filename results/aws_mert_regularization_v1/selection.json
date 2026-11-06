@@ -1,0 +1,12 @@
+{
+  "configuration": "shallow_decay01",
+  "selection": "Lowest seed230 validation MAE; other seeds retained as stability checks.",
+  "primary_seed": 230,
+  "seeds": [
+    230,
+    231,
+    232
+  ],
+  "test_scored": false,
+  "warning": "All comparisons exploratory after repeated validation use; smaller training gap alone is not a success criterion."
+}

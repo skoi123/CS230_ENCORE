@@ -1,0 +1,290 @@
+[
+  {
+    "reference": "shallow_base",
+    "candidate": "shallow_dropout40",
+    "seed": 230,
+    "mae_improvement": -0.019350380727283185,
+    "mae_improvement_95pct": [
+      -0.10531285919878046,
+      0.0820705041380376
+    ],
+    "macro_mae_improvement": -0.08293667488563163,
+    "macro_mae_improvement_95pct": [
+      -0.143869523885907,
+      -0.019866873286410444
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "shallow_decay01",
+    "seed": 230,
+    "mae_improvement": 0.027971305624677673,
+    "mae_improvement_95pct": [
+      -0.008093462939493328,
+      0.07147244150884606
+    ],
+    "macro_mae_improvement": -0.004216768826540415,
+    "macro_mae_improvement_95pct": [
+      -0.02718829833005149,
+      0.01839204244550484
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "shallow_both",
+    "seed": 230,
+    "mae_improvement": 0.0009109403354702757,
+    "mae_improvement_95pct": [
+      -0.05732624828254681,
+      0.059030256493286234
+    ],
+    "macro_mae_improvement": -0.01007888904469292,
+    "macro_mae_improvement_95pct": [
+      -0.06939702778283004,
+      0.05077653891912832
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "shallow_small",
+    "seed": 230,
+    "mae_improvement": -0.017317683421162255,
+    "mae_improvement_95pct": [
+      -0.08775043337895619,
+      0.05804677655965946
+    ],
+    "macro_mae_improvement": -0.058109802069813435,
+    "macro_mae_improvement_95pct": [
+      -0.1229825713096119,
+      0.005604035872397216
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "shallow_wide",
+    "seed": 230,
+    "mae_improvement": -0.04791275053405222,
+    "mae_improvement_95pct": [
+      -0.1367945469674605,
+      0.02819328488424148
+    ],
+    "macro_mae_improvement": -0.008990753684492727,
+    "macro_mae_improvement_95pct": [
+      -0.06375610493684528,
+      0.046730444615455086
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "shallow_wide_regularized",
+    "seed": 230,
+    "mae_improvement": 0.017310539291451953,
+    "mae_improvement_95pct": [
+      -0.06084536543995229,
+      0.09743026563821183
+    ],
+    "macro_mae_improvement": 0.023911817072277408,
+    "macro_mae_improvement_95pct": [
+      -0.0406482734292903,
+      0.08889903978274187
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "deep_near_matched",
+    "seed": 230,
+    "mae_improvement": -0.03718231406132633,
+    "mae_improvement_95pct": [
+      -0.08783922098552205,
+      0.013935804161207089
+    ],
+    "macro_mae_improvement": -0.02714550064667883,
+    "macro_mae_improvement_95pct": [
+      -0.08242870123091399,
+      0.026203185651757107
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "deep_near_matched_regularized",
+    "seed": 230,
+    "mae_improvement": -0.03310734730973687,
+    "mae_improvement_95pct": [
+      -0.10578203726514106,
+      0.03469905413101127
+    ],
+    "macro_mae_improvement": -0.036542968412447085,
+    "macro_mae_improvement_95pct": [
+      -0.09964636967107145,
+      0.02780488608388542
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "deep_wide",
+    "seed": 230,
+    "mae_improvement": -0.014054070011218472,
+    "mae_improvement_95pct": [
+      -0.07699796635895424,
+      0.04428785382518305
+    ],
+    "macro_mae_improvement": -0.04290196924093088,
+    "macro_mae_improvement_95pct": [
+      -0.10553995099578552,
+      0.017444352850542817
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "deep_wide_regularized",
+    "seed": 230,
+    "mae_improvement": -0.023267483365708504,
+    "mae_improvement_95pct": [
+      -0.1078125549600379,
+      0.06531117148805766
+    ],
+    "macro_mae_improvement": -0.07872783828597708,
+    "macro_mae_improvement_95pct": [
+      -0.14306582296585676,
+      -0.01507292378930777
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "residual128",
+    "seed": 230,
+    "mae_improvement": -0.03913276007589244,
+    "mae_improvement_95pct": [
+      -0.13530465368979425,
+      0.051011487671897074
+    ],
+    "macro_mae_improvement": -0.10718734315309479,
+    "macro_mae_improvement_95pct": [
+      -0.18607018349419135,
+      -0.0277460932028282
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "residual128_regularized",
+    "seed": 230,
+    "mae_improvement": -0.003313401007492157,
+    "mae_improvement_95pct": [
+      -0.09086129359034005,
+      0.08474053036694884
+    ],
+    "macro_mae_improvement": -0.09131758209809257,
+    "macro_mae_improvement_95pct": [
+      -0.16483300259591502,
+      -0.02034210633298518
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_wide",
+    "candidate": "deep_wide",
+    "seed": 230,
+    "mae_improvement": 0.03385868052283375,
+    "mae_improvement_95pct": [
+      -0.04357175431641418,
+      0.11606273232375516
+    ],
+    "macro_mae_improvement": -0.03391121555643815,
+    "macro_mae_improvement_95pct": [
+      -0.10266546100639237,
+      0.0313372099895433
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_wide_regularized",
+    "candidate": "deep_wide_regularized",
+    "seed": 230,
+    "mae_improvement": -0.040578022657160456,
+    "mae_improvement_95pct": [
+      -0.12311163368769877,
+      0.04528999763908671
+    ],
+    "macro_mae_improvement": -0.10263965535825449,
+    "macro_mae_improvement_95pct": [
+      -0.1694519698700413,
+      -0.03256251614163501
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "shallow_decay01",
+    "seed": 231,
+    "mae_improvement": -0.009733793886359313,
+    "mae_improvement_95pct": [
+      -0.029844155598417438,
+      0.008992543377653834
+    ],
+    "macro_mae_improvement": -0.01783612025577144,
+    "macro_mae_improvement_95pct": [
+      -0.03920393295867195,
+      0.0027471386527325777
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  },
+  {
+    "reference": "shallow_base",
+    "candidate": "shallow_decay01",
+    "seed": 232,
+    "mae_improvement": -0.0017922156351789986,
+    "mae_improvement_95pct": [
+      -0.021976232100707517,
+      0.018395117566249904
+    ],
+    "macro_mae_improvement": 0.002302262797795238,
+    "macro_mae_improvement_95pct": [
+      -0.017314257635926627,
+      0.021935225790199527
+    ],
+    "replicates": 2000,
+    "unit": "validation artist",
+    "limitation": "Exploratory validation comparisons; intervals do not account for model selection."
+  }
+]

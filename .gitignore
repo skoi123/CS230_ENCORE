@@ -1,0 +1,36 @@
+# Bulk/private research artifacts; keep aggregate results/ in Git.
+/SpotGenTrack/
+/data/
+/runs/
+/output/
+/tmp/
+/encore_mert_results/
+# Raw audit includes example lyric strings; aggregate counts are in results/cohort.json.
+/reports/data_audit.json
+# Local environments and caches
+.venv*/
+.runtime_deps/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+# Large weights, embeddings, audio and transfer packages
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.joblib
+*.npz
+*.npy
+*.mp3
+*.wav
+*.flac
+*.tar.gz
+*.zip

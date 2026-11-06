@@ -1,0 +1,62 @@
+{
+  "metadata_content_vs_metadata_mlp": {
+    "delta_mae": 0.40830090729412405,
+    "delta_mae_95pct": [
+      0.20367373885947138,
+      0.624803235594318
+    ],
+    "delta_artist_macro_mae": 0.4206364065714371,
+    "delta_artist_macro_mae_95pct": [
+      0.302154003690399,
+      0.5478593673176753
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  },
+  "metadata_audio_vs_metadata_mlp": {
+    "delta_mae": 0.37760464518935744,
+    "delta_mae_95pct": [
+      0.16148647352623266,
+      0.6020583847027167
+    ],
+    "delta_artist_macro_mae": 0.39033287102249176,
+    "delta_artist_macro_mae_95pct": [
+      0.27094936920626755,
+      0.5157745211630883
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  },
+  "metadata_content_vs_metadata_availability": {
+    "delta_mae": 0.31205410011752666,
+    "delta_mae_95pct": [
+      0.1498296657558093,
+      0.47122413328174767
+    ],
+    "delta_artist_macro_mae": 0.4481394024332651,
+    "delta_artist_macro_mae_95pct": [
+      0.3284441442626907,
+      0.5726900292318802
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  },
+  "metadata_content_vs_metadata_audio": {
+    "delta_mae": 0.030696262104766617,
+    "delta_mae_95pct": [
+      -0.029870088694663594,
+      0.0928268764659922
+    ],
+    "delta_artist_macro_mae": 0.030303535548945316,
+    "delta_artist_macro_mae_95pct": [
+      -0.012394093676890974,
+      0.07425460028391088
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  }
+}

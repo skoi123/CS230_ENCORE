@@ -1,0 +1,62 @@
+{
+  "metadata_ridge_vs_training_median": {
+    "delta_mae": 3.5371316245353106,
+    "delta_mae_95pct": [
+      2.6956977185010635,
+      4.552841488163372
+    ],
+    "delta_artist_macro_mae": 2.807002939558823,
+    "delta_artist_macro_mae_95pct": [
+      2.5938208146075006,
+      3.0293677059139403
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  },
+  "metadata_tree_vs_training_median": {
+    "delta_mae": 4.0092492946363585,
+    "delta_mae_95pct": [
+      3.214433945715837,
+      5.009425731971064
+    ],
+    "delta_artist_macro_mae": 2.8582674207821466,
+    "delta_artist_macro_mae_95pct": [
+      2.651107969443873,
+      3.066565436856938
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  },
+  "metadata_mlp_vs_training_median": {
+    "delta_mae": 4.201908481041,
+    "delta_mae_95pct": [
+      3.404412352210567,
+      5.164167032171977
+    ],
+    "delta_artist_macro_mae": 3.21226024576076,
+    "delta_artist_macro_mae_95pct": [
+      2.999643444083597,
+      3.4268074176895884
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  },
+  "metadata_mlp_vs_metadata_tree": {
+    "delta_mae": 0.19265918640464114,
+    "delta_mae_95pct": [
+      0.07567003826279028,
+      0.31230677565923665
+    ],
+    "delta_artist_macro_mae": 0.35399282497861323,
+    "delta_artist_macro_mae_95pct": [
+      0.25547532002949874,
+      0.4536392159249114
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  }
+}

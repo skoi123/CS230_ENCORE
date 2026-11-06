@@ -1,0 +1,10 @@
+# Core versions recorded by the original baseline experiments.
+# Recorded Python: 3.13.11. Not a cross-platform lockfile; see docs/REPRODUCIBILITY.md.
+numpy==2.2.4
+pandas==2.3.3
+scipy==1.17.0
+scikit-learn==1.8.0
+torch==2.10.0
+# Supporting versions observed in the documentation workspace:
+joblib==1.5.3
+threadpoolctl==3.6.0

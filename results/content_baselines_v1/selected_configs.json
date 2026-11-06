@@ -1,0 +1,122 @@
+{
+  "audio_only": {
+    "checkpoint": "models/audio_only_config_2_seed_230.pt",
+    "config_index": 2,
+    "input_dim": 221,
+    "config": {
+      "hidden": [
+        256,
+        128
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 9,
+    "epochs_run": 16,
+    "trainable_parameters": 89857
+  },
+  "lyrics_only": {
+    "checkpoint": "models/lyrics_only_config_2_seed_230.pt",
+    "config_index": 2,
+    "input_dim": 7,
+    "config": {
+      "hidden": [
+        256,
+        128
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 47,
+    "epochs_run": 55,
+    "trainable_parameters": 35073
+  },
+  "content_only": {
+    "checkpoint": "models/content_only_config_0_seed_230.pt",
+    "config_index": 0,
+    "input_dim": 228,
+    "config": {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 9,
+    "epochs_run": 17,
+    "trainable_parameters": 37633
+  },
+  "metadata_availability": {
+    "checkpoint": "models/metadata_availability_config_1_seed_230.pt",
+    "config_index": 1,
+    "input_dim": 1376,
+    "config": {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 18,
+    "epochs_run": 26,
+    "trainable_parameters": 184577
+  },
+  "metadata_audio": {
+    "checkpoint": "models/metadata_audio_config_1_seed_230.pt",
+    "config_index": 1,
+    "input_dim": 1595,
+    "config": {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 7,
+    "epochs_run": 15,
+    "trainable_parameters": 212609
+  },
+  "metadata_content": {
+    "checkpoint": "models/metadata_content_config_1_seed_230.pt",
+    "config_index": 1,
+    "input_dim": 1602,
+    "config": {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 7,
+    "epochs_run": 15,
+    "trainable_parameters": 213505
+  }
+}

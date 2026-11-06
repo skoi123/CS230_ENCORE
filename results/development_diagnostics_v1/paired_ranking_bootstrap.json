@@ -1,0 +1,36 @@
+{
+  "same_artist": {
+    "reference": "metadata_mlp",
+    "candidate": "metadata_content",
+    "pair_accuracy_improvement": -0.00434718658582425,
+    "pair_accuracy_improvement_95pct": [
+      -0.08951715333357115,
+      0.07196695055231996
+    ],
+    "artist_macro_accuracy_improvement": 0.006935443999840753,
+    "artist_macro_accuracy_improvement_95pct": [
+      -0.014513179383225687,
+      0.02962383979980858
+    ],
+    "replicates": 2000,
+    "unit": "Eligible validation artist; all eligible pairs retained together",
+    "interpretation": "Exploratory evaluation of validation-selected absolute-score models, not a separately trained pairwise model or causal identification."
+  },
+  "same_artist_album": {
+    "reference": "metadata_mlp",
+    "candidate": "metadata_content",
+    "pair_accuracy_improvement": 0.021379364953678044,
+    "pair_accuracy_improvement_95pct": [
+      -0.0007741119861446964,
+      0.053623424367386104
+    ],
+    "artist_macro_accuracy_improvement": 0.030255227617289368,
+    "artist_macro_accuracy_improvement_95pct": [
+      -0.0016390943700156666,
+      0.06025934595533463
+    ],
+    "replicates": 2000,
+    "unit": "Eligible validation artist; all eligible pairs retained together",
+    "interpretation": "Exploratory evaluation of validation-selected absolute-score models, not a separately trained pairwise model or causal identification."
+  }
+}

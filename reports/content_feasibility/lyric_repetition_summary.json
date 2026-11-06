@@ -1,0 +1,12 @@
+{
+  "scope": "Training and validation text only; at least 20 whitespace-delimited words; no test rows or popularity targets.",
+  "normalized_text_rule": "Casefold and collapse whitespace; preserve words and section labels.",
+  "repeated_text_groups": 8834,
+  "tracks_in_repeated_groups": 33107,
+  "cross_artist_repeated_text_groups": 7409,
+  "groups_with_at_least_five_distinct_titles": 1245,
+  "groups_shared_between_training_and_validation": 2901,
+  "validation_tracks_with_text_also_in_training": 4858,
+  "warning": "Repeated text can reflect covers, alternate releases, common lyrics, or incorrect lyric assignment. It does not establish identical recordings or target leakage. Review before interpreting semantic embeddings; consider a sensitivity evaluation excluding shared text.",
+  "cohort_changed": false
+}

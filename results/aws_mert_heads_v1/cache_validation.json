@@ -1,0 +1,10 @@
+{
+  "status": "all_shards_verified",
+  "shards": 4059,
+  "tracks": 64942,
+  "successful": 64662,
+  "missing": 280,
+  "cross_split_identical_audio_groups": 0,
+  "split_manifest_sha256": "144941b6886cec603ba76304aeafa44b8467931cc8604262c298487e3db394a3",
+  "extraction_input_manifest_sha256": "f9d753e2fbe2f6203e340b98fa318ba200f9c36b6836fbc2a56832455a3f7335"
+}

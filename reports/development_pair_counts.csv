@@ -1,0 +1,5 @@
+split,comparison,eligible_groups,covered_tracks,all_possible_pairs,tied_label_pairs,tie_fraction
+train,same_artist,8666,38775,331527,28967,0.0873744823196904
+train,same_artist_album,5514,18847,61930,15338,0.2476667204908768
+validation,same_artist,1903,8183,70200,9011,0.12836182336182336
+validation,same_artist_album,1139,3908,18081,5452,0.30153199491178584

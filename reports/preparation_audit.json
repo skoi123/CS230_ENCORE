@@ -1,0 +1,82 @@
+{
+  "cohort_version": "single_artist_v1",
+  "raw_tracks": 101939,
+  "collaborations_excluded": 24094,
+  "single_artist_before_deduplication": 77845,
+  "duplicate_releases_removed_by_operational_rule": 1547,
+  "retained_tracks": 76298,
+  "retained_artists": 33591,
+  "independent_split_components": 33578,
+  "shared_preview_groups_before_deduplication": 1511,
+  "cross_artist_shared_preview_groups": 13,
+  "retained_tracks_with_shared_preview": 166,
+  "lyric_status_counts": {
+    "text_present": 65066,
+    "sentinel_minus_99": 10459,
+    "blank": 582,
+    "instrumental_marker": 191
+  },
+  "modality_counts": {
+    "has_lyric_text": 65066,
+    "has_lyric_features": 60320,
+    "has_audio_features": 76274,
+    "has_preview_url": 76298,
+    "has_spotify_descriptors": 76298
+  },
+  "quality_flags": {
+    "genres_missing": 15078,
+    "short_lyric_text_flag": 44,
+    "duration_over_10_minutes_flag": 1454,
+    "release_year_missing": 0,
+    "release_after_publication_year": 0
+  },
+  "split_counts": [
+    {
+      "split": "train",
+      "tracks": 53626,
+      "artists": 23517,
+      "components": 23504,
+      "track_fraction": 0.7028493538493801,
+      "artist_fraction": 0.7000982406001608
+    },
+    {
+      "split": "validation",
+      "tracks": 11316,
+      "artists": 5036,
+      "components": 5036,
+      "track_fraction": 0.14831319300636975,
+      "artist_fraction": 0.14992110982108303
+    },
+    {
+      "split": "test",
+      "tracks": 11356,
+      "artists": 5038,
+      "components": 5038,
+      "track_fraction": 0.14883745314425018,
+      "artist_fraction": 0.1499806495787562
+    }
+  ],
+  "checks_before_deduplication": {
+    "track_id_cross_split_violations": 0,
+    "artist_id_cross_split_violations": 0,
+    "split_group_id_cross_split_violations": 0,
+    "preview_asset_cross_split_violations": 0,
+    "representative_track_id_cross_split_violations": 0
+  },
+  "checks_after_deduplication": {
+    "track_id_cross_split_violations": 0,
+    "artist_id_cross_split_violations": 0,
+    "split_group_id_cross_split_violations": 0,
+    "preview_asset_cross_split_violations": 0,
+    "representative_track_id_cross_split_violations": 0
+  },
+  "limitations": [
+    "No audio fetched or fingerprinted; matching metadata is an operational deduplication rule, not proof of full-recording identity.",
+    "All known shared preview assets are confined to one split; unobserved duplicate recordings may remain.",
+    "No language filter or general lyric boilerplate removal yet.",
+    "Preview URL presence is not live audio availability.",
+    "Shared titles alone do not cause deletion.",
+    "Release year used; collection date and true release age unknown.",
+    "No model training or test target summaries produced."
+  ]
+}

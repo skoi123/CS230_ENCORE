@@ -1,0 +1,62 @@
+{
+  "followers_only": {
+    "checkpoint": "models/followers_only_config_1_seed_230.pt",
+    "config_index": 1,
+    "input_dim": 1,
+    "config": {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 9,
+    "epochs_run": 17,
+    "trainable_parameters": 8577
+  },
+  "followers_release_year": {
+    "checkpoint": "models/followers_release_year_config_0_seed_230.pt",
+    "config_index": 0,
+    "input_dim": 2,
+    "config": {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 13,
+    "epochs_run": 18,
+    "trainable_parameters": 8705
+  },
+  "metadata_without_followers": {
+    "checkpoint": "models/metadata_without_followers_config_0_seed_230.pt",
+    "config_index": 0,
+    "input_dim": 1372,
+    "config": {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 12,
+    "epochs_run": 20,
+    "trainable_parameters": 184065
+  }
+}

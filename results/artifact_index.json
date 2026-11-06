@@ -1,0 +1,359 @@
+{
+  "as_of": "2026-11-06",
+  "test_scored": false,
+  "description": "Aggregate review snapshot; checkpoints, per-track predictions and cached embeddings remain in private run archives.",
+  "files": {
+    "all_model_metrics.csv": {
+      "source": "Derived by scripts/compile_results.py",
+      "sha256": "94c1a14a89cd649fd69820bf60a4f426d01c03e1907e3aea31f56880bd086860"
+    },
+    "aws_compute_log.json": {
+      "source": "Derived by scripts/compile_results.py",
+      "sha256": "7562c4230947fe9e270832abc93d2569af393292457a8e4185ac565389f4c13c"
+    },
+    "aws_mert_heads_v1/cache_validation.json": {
+      "source": "runs/aws_mert_heads_v1/cache_validation.json",
+      "sha256": "dc39c6abc3f7b89a18349995a2c295cdc8efdd8dc2bb60ed33b75a08dc0eed55"
+    },
+    "aws_mert_heads_v1/learning_curves.json": {
+      "source": "runs/aws_mert_heads_v1/learning_curves.json",
+      "sha256": "e0df57d856ac8fa3f2b96ee13154691c60f94a28060321a092fbff9de66a35cf"
+    },
+    "aws_mert_heads_v1/paired_bootstrap.json": {
+      "source": "runs/aws_mert_heads_v1/paired_bootstrap.json",
+      "sha256": "3578813bc474eeddaf626303659d1c54683dd343de065e5798c3ab88aabb51e8"
+    },
+    "aws_mert_heads_v1/run_summary.json": {
+      "source": "runs/aws_mert_heads_v1/run_summary.json",
+      "sha256": "0a37c90247a4bd0a5ebf3beb74c1e82a3225ab21d72b0c1200e07b210e0e31ed"
+    },
+    "aws_mert_heads_v1/validation_sensitivity.csv": {
+      "source": "runs/aws_mert_heads_v1/validation_sensitivity.csv",
+      "sha256": "76f30099142f81ec47e4125ac79c4278f105c69186849dcfc950155fc67a9a69"
+    },
+    "aws_mert_heads_v1/verified_metrics.csv": {
+      "source": "runs/aws_mert_heads_v1/verified_metrics.csv",
+      "sha256": "ec6034196218661ad0b705fb7d709a0fed16c8e90026eeb2024b4275f6eeaa1c"
+    },
+    "aws_mert_heads_v1/verified_summary.json": {
+      "source": "runs/aws_mert_heads_v1/verified_summary.json",
+      "sha256": "05531d9fa31fbe73db360860d5de6bc246fd024aa9658890f4998d15f2dc624f"
+    },
+    "aws_mert_heads_v1/within_artist_bootstrap.json": {
+      "source": "runs/aws_mert_heads_v1/within_artist_bootstrap.json",
+      "sha256": "d6cead1fdec600c1a2ce13a427363646bdb2fbd62f7e61adf8f208d95ef71478"
+    },
+    "aws_mert_heads_v1/within_artist_ranking.csv": {
+      "source": "runs/aws_mert_heads_v1/within_artist_ranking.csv",
+      "sha256": "4e9f7c218ae4622cebc013d96d436e97d8a9900ad85417386f808c4361a918af"
+    },
+    "cohort.json": {
+      "source": "Derived by scripts/compile_results.py",
+      "sha256": "e77612b6783ff9de254d1bc5d45d2200fec43c44e220387c2a122f26369d3f09"
+    },
+    "content_baselines_v1/audio_only_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/audio_only_config_0_seed_230_learning_curve.csv",
+      "sha256": "8ccc0b85b3b47028c246db976eb2bc761abdace36678f7e20c223f61aec1eb7b"
+    },
+    "content_baselines_v1/audio_only_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/audio_only_config_1_seed_230_learning_curve.csv",
+      "sha256": "f095dbc84a8f9521d39f04083bde438942a091b03430c2982194016819768109"
+    },
+    "content_baselines_v1/audio_only_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/audio_only_config_2_seed_230_learning_curve.csv",
+      "sha256": "09b40c63a2c2490fccad73853fdb9c3c01a4bda1569ce432a8209ae102e602cc"
+    },
+    "content_baselines_v1/content_only_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/content_only_config_0_seed_230_learning_curve.csv",
+      "sha256": "5eb8b345d49829cb06471097446ff8a077588a6995ad6388ce95336bc82483c6"
+    },
+    "content_baselines_v1/content_only_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/content_only_config_1_seed_230_learning_curve.csv",
+      "sha256": "477df3bbf823a617a77b0df3e0242ef75892e0cff33c6eb3275ad04be75cba04"
+    },
+    "content_baselines_v1/content_only_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/content_only_config_2_seed_230_learning_curve.csv",
+      "sha256": "5423b7abffdf049e676c0647aa36315c9ca3f3b147cb0fc9a9b9e7d0055463ea"
+    },
+    "content_baselines_v1/content_only_selected_seed_231_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/content_only_selected_seed_231_learning_curve.csv",
+      "sha256": "5c86f0b372dc2b16d73e95d9ee27bc8c791a76f04561434866ffb1b23c24e474"
+    },
+    "content_baselines_v1/content_only_selected_seed_232_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/content_only_selected_seed_232_learning_curve.csv",
+      "sha256": "c2597b4aad0e56fdde9cb039f990b5bf8c6000c8691e3bfbffdf785d347a1c89"
+    },
+    "content_baselines_v1/experiment_config.json": {
+      "source": "runs/content_baselines_v1/experiment_config.json",
+      "sha256": "e50653a3e110af0d1406ed5eb2a4223c5842d42c90fdd502ddb7ce3cdc7e5c19"
+    },
+    "content_baselines_v1/lyrics_only_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/lyrics_only_config_0_seed_230_learning_curve.csv",
+      "sha256": "da8471a5a186b697ac3b618864c7d3a4731f1517f953ac6bd733d3c66150beb7"
+    },
+    "content_baselines_v1/lyrics_only_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/lyrics_only_config_1_seed_230_learning_curve.csv",
+      "sha256": "e8f7e1807c162e2eef13811b853204439407bdba054c8eff37509a5aa572986f"
+    },
+    "content_baselines_v1/lyrics_only_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/lyrics_only_config_2_seed_230_learning_curve.csv",
+      "sha256": "0ee55faf5638008fce5b3c85f9f62c3cc29683f9018af3f6fa0b069b45639fc6"
+    },
+    "content_baselines_v1/metadata_audio_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_audio_config_0_seed_230_learning_curve.csv",
+      "sha256": "816239b5bb2212815ad7fd62c9d3d3a515040da34963d5f253d5c86e8143c450"
+    },
+    "content_baselines_v1/metadata_audio_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_audio_config_1_seed_230_learning_curve.csv",
+      "sha256": "770d2980978c1f644f826eccca568fb55b43f9da66d6aab8b8d4fccb9570a84d"
+    },
+    "content_baselines_v1/metadata_audio_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_audio_config_2_seed_230_learning_curve.csv",
+      "sha256": "b7976635879c1db30f320d569d6cf8b8b1917a8f0502dbfc2eae04e94fa61e36"
+    },
+    "content_baselines_v1/metadata_audio_selected_seed_231_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_audio_selected_seed_231_learning_curve.csv",
+      "sha256": "4cfedec7766434126f70dbc0900e313a17a2fdf481c66386e79f9cf00e1b1898"
+    },
+    "content_baselines_v1/metadata_audio_selected_seed_232_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_audio_selected_seed_232_learning_curve.csv",
+      "sha256": "8b01b273ceaa1d017f45f325b72d5aa9a0f1e24cc5594489a1eec7223abcc182"
+    },
+    "content_baselines_v1/metadata_availability_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_availability_config_0_seed_230_learning_curve.csv",
+      "sha256": "72940ab6389c05903f4c950842bddcd8f6075b0ac1a2ebe652bb99b7514dd2af"
+    },
+    "content_baselines_v1/metadata_availability_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_availability_config_1_seed_230_learning_curve.csv",
+      "sha256": "3a91e898714cddb5f6ba594e1fdc19d780b83b5cff850b78380bd78dbd70dbb8"
+    },
+    "content_baselines_v1/metadata_availability_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_availability_config_2_seed_230_learning_curve.csv",
+      "sha256": "43106e40c671580389f15ee266bcbf4789b2ff9dd66208362877963a06240e64"
+    },
+    "content_baselines_v1/metadata_availability_selected_seed_231_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_availability_selected_seed_231_learning_curve.csv",
+      "sha256": "ef266fc043877e5f4c6a518346e9d13fd7cfa91acbea2a911f688e67cd2967ea"
+    },
+    "content_baselines_v1/metadata_availability_selected_seed_232_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_availability_selected_seed_232_learning_curve.csv",
+      "sha256": "66bb5d5897c14d7bc63d0e06998205a0139d6c2f1e602a8569c53eab41f667da"
+    },
+    "content_baselines_v1/metadata_content_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_content_config_0_seed_230_learning_curve.csv",
+      "sha256": "53888266c03555c2ad316d20f3cfe1f07e1f4a7221c33baa295ea535137ffd95"
+    },
+    "content_baselines_v1/metadata_content_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_content_config_1_seed_230_learning_curve.csv",
+      "sha256": "cfc4b5a903c8e71ebf8c6b2fe80fd05e930f3b4d6b1bc7a565ff4d2e25d1f2f8"
+    },
+    "content_baselines_v1/metadata_content_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_content_config_2_seed_230_learning_curve.csv",
+      "sha256": "fc3fa7df693c0e2e117f4a8749502dea3b8780ee6a91e9cd0f0c850415889454"
+    },
+    "content_baselines_v1/metadata_content_selected_seed_231_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_content_selected_seed_231_learning_curve.csv",
+      "sha256": "202c50800060d1ed5192adbdadb45be4be42aca12161479f113909ef8320f92d"
+    },
+    "content_baselines_v1/metadata_content_selected_seed_232_learning_curve.csv": {
+      "source": "runs/content_baselines_v1/metadata_content_selected_seed_232_learning_curve.csv",
+      "sha256": "9228ee11a14ffcf7898a0a35da6c438a572937f5570dcb571990b2d0e0bd48fc"
+    },
+    "content_baselines_v1/paired_validation_bootstrap.json": {
+      "source": "runs/content_baselines_v1/paired_validation_bootstrap.json",
+      "sha256": "58f8a6196edfddb3b6f1580a4dc59feb34f138771dff96919cd4baa9b43adc49"
+    },
+    "content_baselines_v1/seed_metrics.csv": {
+      "source": "runs/content_baselines_v1/seed_metrics.csv",
+      "sha256": "f189ea5a821eaa522f31ab8f91bf946610e829daccbf15439fc0f7dcb9974f79"
+    },
+    "content_baselines_v1/selected_configs.json": {
+      "source": "runs/content_baselines_v1/selected_configs.json",
+      "sha256": "8aad8d783021d933572f3ad633badabeb61685a0930eea316668678ed39555ee"
+    },
+    "content_baselines_v1/tuning_results.csv": {
+      "source": "runs/content_baselines_v1/tuning_results.csv",
+      "sha256": "df553248f143a02f5514161eb1fe24f7ad0a14a7b058f2f41c121ad74cf4eb3d"
+    },
+    "content_baselines_v1/validation_metrics.csv": {
+      "source": "runs/content_baselines_v1/validation_metrics.csv",
+      "sha256": "ee7fac905b0847fa355703067f4510781f3f37c79f3a084aa0873130eef8681f"
+    },
+    "content_baselines_v1/validation_subset_metrics.csv": {
+      "source": "runs/content_baselines_v1/validation_subset_metrics.csv",
+      "sha256": "703d992f5de50e6e76fc0e99262e547f851649e7105202a545e3cb907a4a2f0e"
+    },
+    "development_diagnostics_v1/architectures.csv": {
+      "source": "runs/development_diagnostics_v1/architectures.csv",
+      "sha256": "a4164f5d3f4724c3e109df0d79cb18d4cf6fb42c186db6dc0f0a4d63b2b9ed6e"
+    },
+    "development_diagnostics_v1/paired_ranking_bootstrap.json": {
+      "source": "runs/development_diagnostics_v1/paired_ranking_bootstrap.json",
+      "sha256": "a2619f71a6d6b1c02cf0f7f9917798a5d5fa2f1c7f070421fde7fc223f9a9db2"
+    },
+    "development_diagnostics_v1/summary.json": {
+      "source": "runs/development_diagnostics_v1/summary.json",
+      "sha256": "11c4a86d0ae2eb5d4b72dce22ac07ad0bd1a6ce2b75c477b330c71558be35025"
+    },
+    "development_diagnostics_v1/train_validation_metrics.csv": {
+      "source": "runs/development_diagnostics_v1/train_validation_metrics.csv",
+      "sha256": "a93a18846bee1de5be07f0bf0901a9266d76791d63029fab07531bba5ed28452"
+    },
+    "development_diagnostics_v1/validation_calibration_bins.csv": {
+      "source": "runs/development_diagnostics_v1/validation_calibration_bins.csv",
+      "sha256": "986fff4026b416190accc6e5306b87185022d9179e96a7edfa660ce3caaa0c07"
+    },
+    "development_diagnostics_v1/validation_subgroups.csv": {
+      "source": "runs/development_diagnostics_v1/validation_subgroups.csv",
+      "sha256": "b929cbf9c6141f4e9ad6dce575997049ca4a393f463185bf5d130540e2c6f70a"
+    },
+    "development_diagnostics_v1/within_artist_ranking.csv": {
+      "source": "runs/development_diagnostics_v1/within_artist_ranking.csv",
+      "sha256": "a3854b65ff32fe741e4d12abc59ec8ad6549be0a9d27840f88b69201a5a34887"
+    },
+    "follower_ablation_v1/experiment_config.json": {
+      "source": "runs/follower_ablation_v1/experiment_config.json",
+      "sha256": "e48efa26dac03af1bb1105c6ddbcb2584644ab693b651dbc1877deb43255c996"
+    },
+    "follower_ablation_v1/followers_only_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_only_config_0_seed_230_learning_curve.csv",
+      "sha256": "0138c4b74647575d2a1cce31a5f65210208b9ee0866a04fc8d0cd015bf1a3e4f"
+    },
+    "follower_ablation_v1/followers_only_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_only_config_1_seed_230_learning_curve.csv",
+      "sha256": "ae6045ab00a39b2835b9647e1a473013d49e4d8487f5d48471d2582843b219fd"
+    },
+    "follower_ablation_v1/followers_only_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_only_config_2_seed_230_learning_curve.csv",
+      "sha256": "982a434da3c1bef4f605f13ed77b95567d5ee8e65dae46fed02bab33709e8a1e"
+    },
+    "follower_ablation_v1/followers_only_selected_seed_231_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_only_selected_seed_231_learning_curve.csv",
+      "sha256": "28e9f8c21b81decaac24b3aa0099175435ef4360af610b4bd609b045fde996ae"
+    },
+    "follower_ablation_v1/followers_only_selected_seed_232_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_only_selected_seed_232_learning_curve.csv",
+      "sha256": "dfce58cfcb5e73b8ec501f7daac4d6bcb5acb75b85602f784e58514435440efe"
+    },
+    "follower_ablation_v1/followers_release_year_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_release_year_config_0_seed_230_learning_curve.csv",
+      "sha256": "da09be0c443dea76c98b529596b11da1b995b6cbedf2f19f79c6bcda1e34c71e"
+    },
+    "follower_ablation_v1/followers_release_year_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_release_year_config_1_seed_230_learning_curve.csv",
+      "sha256": "bea223cbe05cde3695fb5bc9c9df32ba5785193faa69263a5d2c41481a3ec456"
+    },
+    "follower_ablation_v1/followers_release_year_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_release_year_config_2_seed_230_learning_curve.csv",
+      "sha256": "1761f095e8db00617c1a5edfc70192e30273d3b8f19aefe5625e979858fe0411"
+    },
+    "follower_ablation_v1/followers_release_year_selected_seed_231_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_release_year_selected_seed_231_learning_curve.csv",
+      "sha256": "4e5b889e5fc51b5ff955709fe81bbc3c5e1669da94d9750c2cb3ed30a5b50909"
+    },
+    "follower_ablation_v1/followers_release_year_selected_seed_232_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/followers_release_year_selected_seed_232_learning_curve.csv",
+      "sha256": "916918e856aa1c4a32285e3e88abb01d644df98b2092cc0bb4ad1e13ee3ecf07"
+    },
+    "follower_ablation_v1/metadata_without_followers_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/metadata_without_followers_config_0_seed_230_learning_curve.csv",
+      "sha256": "5db8bf5bf0c9cc19226f28f318d27a328842dd742115adad471450561338b3e9"
+    },
+    "follower_ablation_v1/metadata_without_followers_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/metadata_without_followers_config_1_seed_230_learning_curve.csv",
+      "sha256": "c5364e7f77b4e34e6f2628f56d42a685d2a79f4ddb26a68422c04113dfffa254"
+    },
+    "follower_ablation_v1/metadata_without_followers_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/metadata_without_followers_config_2_seed_230_learning_curve.csv",
+      "sha256": "2ac5d1b6aeb36a76895beb98b5794f802875ecd97b8bf915d5766f4f50840a06"
+    },
+    "follower_ablation_v1/metadata_without_followers_selected_seed_231_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/metadata_without_followers_selected_seed_231_learning_curve.csv",
+      "sha256": "0086ce5edfdd6b69ab7ce171813b481ec8fb41ffd0f4ebd6abfad38f39a426eb"
+    },
+    "follower_ablation_v1/metadata_without_followers_selected_seed_232_learning_curve.csv": {
+      "source": "runs/follower_ablation_v1/metadata_without_followers_selected_seed_232_learning_curve.csv",
+      "sha256": "db09756cdb3a3100f6fe9ffa3a81dce286db6b769f95ff05be3a532bb4ae740c"
+    },
+    "follower_ablation_v1/paired_validation_bootstrap.json": {
+      "source": "runs/follower_ablation_v1/paired_validation_bootstrap.json",
+      "sha256": "911939b82aef6448834e99c208ce829f9cfff245e6e6e8658b9844f1f3f5f685"
+    },
+    "follower_ablation_v1/seed_metrics.csv": {
+      "source": "runs/follower_ablation_v1/seed_metrics.csv",
+      "sha256": "0a0a9137f9cf42a98c2d55d19d7e9221ef0a976ac6f934d60d4166ad5c19c969"
+    },
+    "follower_ablation_v1/selected_configs.json": {
+      "source": "runs/follower_ablation_v1/selected_configs.json",
+      "sha256": "5f17270702c3eb9d95154c895a8e8ff2d3077b280a68c2ae126b320d094cbd52"
+    },
+    "follower_ablation_v1/tuning_results.csv": {
+      "source": "runs/follower_ablation_v1/tuning_results.csv",
+      "sha256": "03fcd7d4fcc1a1ee90e70c1ab8c1b67f61ab21ec515a3ddf9fcbc86a7331824c"
+    },
+    "follower_ablation_v1/validation_metrics.csv": {
+      "source": "runs/follower_ablation_v1/validation_metrics.csv",
+      "sha256": "59f68b49b0224003ece6eafac86e73bf2a5a8fe360fd5b07f68cb543735abdf2"
+    },
+    "mert_coverage.json": {
+      "source": "Derived by scripts/compile_results.py",
+      "sha256": "f986ef8baef8ba154d5f9a1bcfccf3634c094af1181afb1ba0ffca27ac6e0699"
+    },
+    "metadata_baselines_v1/experiment_config.json": {
+      "source": "runs/metadata_baselines_v1/experiment_config.json",
+      "sha256": "8033d4bfd8d458705b015448d7402782cae94db1e0d95c6eb5636da49dd9b360"
+    },
+    "metadata_baselines_v1/mlp_config_0_seed_230_learning_curve.csv": {
+      "source": "runs/metadata_baselines_v1/mlp_config_0_seed_230_learning_curve.csv",
+      "sha256": "1e864cd0568584d8d5f8bc7a30835139c691693598c90db764ca046f56846867"
+    },
+    "metadata_baselines_v1/mlp_config_1_seed_230_learning_curve.csv": {
+      "source": "runs/metadata_baselines_v1/mlp_config_1_seed_230_learning_curve.csv",
+      "sha256": "c9bf0e73b564cac22698fc8e3bad4d6c3fd6bf0ce8f389e752c1b6bbb6b0c5d8"
+    },
+    "metadata_baselines_v1/mlp_config_2_seed_230_learning_curve.csv": {
+      "source": "runs/metadata_baselines_v1/mlp_config_2_seed_230_learning_curve.csv",
+      "sha256": "43de075df3c12f8d77c52dacb06295548172c8e25ea4eecdacffd9dab9b20251"
+    },
+    "metadata_baselines_v1/mlp_seed_metrics.csv": {
+      "source": "runs/metadata_baselines_v1/mlp_seed_metrics.csv",
+      "sha256": "ab7c6048a5bb61ef98c3af1ab81b18fd24e599844d5f2cd6b7f4bef5a655bd8e"
+    },
+    "metadata_baselines_v1/mlp_selected_seed_231_learning_curve.csv": {
+      "source": "runs/metadata_baselines_v1/mlp_selected_seed_231_learning_curve.csv",
+      "sha256": "ffd9047b49b49d83e36088cd58f5de6f1565f80538aa17e31068349ed825e5bc"
+    },
+    "metadata_baselines_v1/mlp_selected_seed_232_learning_curve.csv": {
+      "source": "runs/metadata_baselines_v1/mlp_selected_seed_232_learning_curve.csv",
+      "sha256": "2658582862c8f3aa999c9e7b6b8d5d48a76ba84af4777ed1d90421ceffd8cfd6"
+    },
+    "metadata_baselines_v1/paired_validation_bootstrap.json": {
+      "source": "runs/metadata_baselines_v1/paired_validation_bootstrap.json",
+      "sha256": "8acc45f48af52bad73f8286a0dbca64b1417680411598e98ec980f46b32cd435"
+    },
+    "metadata_baselines_v1/selected_configs.json": {
+      "source": "runs/metadata_baselines_v1/selected_configs.json",
+      "sha256": "0bf96fabcfa1e2b28515d6468555eacfa79af0e6074c7153d0afc339e5207d18"
+    },
+    "metadata_baselines_v1/tuning_results.csv": {
+      "source": "runs/metadata_baselines_v1/tuning_results.csv",
+      "sha256": "b98b5fff0978d8dceb162712fd94ae97f2a6e5bc0bf6ad59fb8d77fdd0977b0c"
+    },
+    "metadata_baselines_v1/validation_metrics.csv": {
+      "source": "runs/metadata_baselines_v1/validation_metrics.csv",
+      "sha256": "284808d706c3090d98c33305d97e004ccd906ac36c2ea9777a170c77d03bef9d"
+    },
+    "quality/content_feasibility/lyric_repetition_summary.json": {
+      "source": "reports/content_feasibility/lyric_repetition_summary.json",
+      "sha256": "330eac2acaa3312573fa054751767829976268c200758a13a1f29c17c09ede28"
+    },
+    "quality/content_feasibility/summary.json": {
+      "source": "reports/content_feasibility/summary.json",
+      "sha256": "ab0b0a2d724f1d6621ea85a5656b6197340084b1a644468e4b45f3e28a6ca08e"
+    },
+    "quality/content_shared_lyric_sensitivity.csv": {
+      "source": "reports/content_shared_lyric_sensitivity.csv",
+      "sha256": "2af4c8ab88195a6928201968022eb71561c987ba5327ecb4a5870bd6ac983e2b"
+    }
+  }
+}

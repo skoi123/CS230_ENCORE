@@ -1,0 +1,27 @@
+{
+  "attempted": 64942,
+  "successful": 64662,
+  "failures": 280,
+  "committed_shards": 4059,
+  "coverage_by_split": {
+    "train": {
+      "failed": 246,
+      "success": 53380
+    },
+    "validation": {
+      "failed": 34,
+      "success": 11282
+    }
+  },
+  "failure_reasons": {
+    "requires_30_second_preview": 273,
+    "invalid_30_second_waveform": 4,
+    "HTTP_404": 3
+  },
+  "duplicate_audio_groups": 66,
+  "duplicate_tracks": 134,
+  "cross_artist_duplicate_groups": 13,
+  "cross_split_duplicate_groups": 0,
+  "validation_stage": "All 4,059 binary shard hashes, contents and membership verified by completed heads job; cache_validation.json imported and checked locally.",
+  "source_archive_sha256": "a0fe5ecdf9d32a442b22937b137f2a2eea4f94c8c0e9e1e24669dab49650ce1b"
+}

@@ -1,0 +1,107 @@
+{
+  "experiment": "metadata_baselines_v1",
+  "seed": 230,
+  "manifest_sha256": "144941b6886cec603ba76304aeafa44b8467931cc8604262c298487e3db394a3",
+  "processed_table_sha256": "bb369a0a601c9670cd501ac05446ee97f6a5a1e7c12c87ccb94a6534c5e6c173",
+  "source_sha256": {
+    "scripts/train_metadata_baselines.py": "c204210e1ec59a20878a6e577fc7bbdcd5f056e1c88f23257ea845716e222f90",
+    "scripts/baseline_utils.py": "da0ac0dd1880684db6cfc5a5e711ac8d6a6a9f69817c6297fcc48c4afd461965"
+  },
+  "versions": {
+    "python": "3.13.11",
+    "numpy": "2.2.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "torch": "2.10.0"
+  },
+  "device": "cpu",
+  "threads": 4,
+  "predictors": [
+    "log1p_followers",
+    "release_year",
+    "genres_json"
+  ],
+  "encoding": "Training-only numeric median imputation and standardization; genre multi-hot vocabulary with >=5 distinct training artists; missing and rare/unseen genre flags.",
+  "selection": "Lowest validation track MAE; ties select the first preset configuration. Same validation tracks for all models.",
+  "prediction_rule": "Clip all predictions to the known target range [0,100] before selection and evaluation.",
+  "ridge_configs": [
+    {
+      "alpha": 1.0
+    },
+    {
+      "alpha": 10.0
+    },
+    {
+      "alpha": 100.0
+    }
+  ],
+  "tree_configs": [
+    {
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 50,
+      "l2_regularization": 10.0
+    },
+    {
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50,
+      "l2_regularization": 10.0
+    },
+    {
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 100,
+      "l2_regularization": 30.0
+    }
+  ],
+  "mlp_configs": [
+    {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001
+    },
+    {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.001
+    },
+    {
+      "hidden": [
+        256,
+        128
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.001
+    }
+  ],
+  "tree_fixed": {
+    "learning_rate": 0.08,
+    "max_iter": 200,
+    "max_features": 0.5,
+    "early_stopping": false,
+    "loss": "squared_error"
+  },
+  "mlp_fixed": {
+    "optimizer": "AdamW",
+    "loss": "MSE on train-standardized targets",
+    "batch_size": 512,
+    "max_epochs": 60,
+    "patience": 8,
+    "patience_min_delta_mae": 0.005,
+    "restore": "Lowest actual validation MAE",
+    "primary_seed": 230,
+    "additional_seeds_for_selected_config": [
+      231,
+      232
+    ]
+  },
+  "test_status": "No fitting, prediction, metric or model selection on test rows."
+}

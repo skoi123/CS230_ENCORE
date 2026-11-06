@@ -1,0 +1,79 @@
+{
+  "scope": "Training only; balanced samples across five popularity and three follower quantile bins; maximum one track per artist in each sample.",
+  "manifest_sha256": "144941b6886cec603ba76304aeafa44b8467931cc8604262c298487e3db394a3",
+  "script_sha256": "72fe7430625863df89962e84d503dc0c5f41a9fca4d062ca9adfe5cd4aa0fc24",
+  "preview_sample_size": 60,
+  "preview_decoded": 60,
+  "preview_http_status_counts": {
+    "200": 60
+  },
+  "preview_cache_hits": 0,
+  "preview_duration_seconds": {
+    "count": 60.0,
+    "mean": 30.000010582010585,
+    "std": 1.1408112212627897e-05,
+    "min": 30.0,
+    "25%": 30.0,
+    "50%": 30.0,
+    "75%": 30.00002267573696,
+    "max": 30.00002267573696
+  },
+  "preview_sample_rate_counts": {
+    "44100": 60
+  },
+  "preview_silent_or_nearly_silent": 0,
+  "preview_duplicate_file_hashes_in_sample": 0,
+  "preview_total_cached_bytes": 21777804,
+  "training_lyric_status_counts": {
+    "text_present": 45838,
+    "sentinel_minus_99": 7262,
+    "blank": 406,
+    "instrumental_marker": 120
+  },
+  "training_lyric_quality_flags": {
+    "short_text_under_20_words": 592,
+    "very_long_text_over_5000_words": 299,
+    "replacement_character": 36,
+    "html_tag": 0,
+    "url_in_text": 2,
+    "genius_boilerplate_marker": 0,
+    "translation_or_romanization_marker": 226,
+    "ends_with_ellipsis": 1868
+  },
+  "training_texts_with_20_or_more_words": 45246,
+  "training_tracks_in_repeated_normalized_lyric_groups": 26084,
+  "language_sample_size": 150,
+  "sample_estimated_language_counts": {
+    "en": 91,
+    "es": 20,
+    "de": 7,
+    "pt": 6,
+    "fr": 5,
+    "fi": 4,
+    "da": 3,
+    "nl": 2,
+    "sw": 2,
+    "id": 2,
+    "ko": 2,
+    "ca": 1,
+    "it": 1,
+    "ar": 1,
+    "et": 1,
+    "so": 1,
+    "no": 1
+  },
+  "sample_detector_score_under_0_8": 7,
+  "limitations": [
+    "Small stratified samples do not establish whole-dataset audio availability or language prevalence.",
+    "Language estimates and detector scores are heuristic and not calibrated probabilities; lyric quality is not certified.",
+    "Quality flags identify review candidates, not confirmed errors; no tracks are excluded by this audit.",
+    "Repeated lyrics can be legitimate covers/versions and do not prove identical audio.",
+    "No complete audio download, MERT extraction, or lyric embedding extraction was performed."
+  ],
+  "dependencies": {
+    "soundfile": "0.14.0",
+    "libsndfile": "1.2.2",
+    "language_detector": "langdetect 1.0.9",
+    "requests": "2.32.5"
+  }
+}

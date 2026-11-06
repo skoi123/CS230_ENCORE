@@ -1,0 +1,8 @@
+model,input_dim,hidden_layers,activation,dropout,trainable_parameters,best_epoch,learning_rate,weight_decay
+metadata_mlp,1374,128 → 64,ReLU,0.2,184321,12,0.0003,0.001
+audio_only,221,256 → 128,ReLU,0.2,89857,9,0.001,0.001
+lyrics_only,7,256 → 128,ReLU,0.2,35073,47,0.001,0.001
+content_only,228,128 → 64,ReLU,0.1,37633,9,0.001,0.0001
+metadata_availability,1376,128 → 64,ReLU,0.2,184577,18,0.0003,0.001
+metadata_audio,1595,128 → 64,ReLU,0.2,212609,7,0.0003,0.001
+metadata_content,1602,128 → 64,ReLU,0.2,213505,7,0.0003,0.001

@@ -1,0 +1,62 @@
+{
+  "followers_only_vs_training_median": {
+    "delta_mae": 2.178176987251236,
+    "delta_mae_95pct": [
+      1.700077194304735,
+      2.604354916277089
+    ],
+    "delta_artist_macro_mae": 1.927612277634003,
+    "delta_artist_macro_mae_95pct": [
+      1.7429641461958578,
+      2.130230361295188
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  },
+  "metadata_mlp_vs_followers_only": {
+    "delta_mae": 2.0237314937897644,
+    "delta_mae_95pct": [
+      1.5076802169732877,
+      2.7571581040724227
+    ],
+    "delta_artist_macro_mae": 1.2846479681267569,
+    "delta_artist_macro_mae_95pct": [
+      1.1307585287360917,
+      1.4361733156664862
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  },
+  "metadata_mlp_vs_metadata_without_followers": {
+    "delta_mae": 0.5529196178925758,
+    "delta_mae_95pct": [
+      0.38230022590209395,
+      0.7255249081245272
+    ],
+    "delta_artist_macro_mae": 0.6857780558420884,
+    "delta_artist_macro_mae_95pct": [
+      0.573841817807571,
+      0.7988150740216031
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  },
+  "followers_release_year_vs_followers_only": {
+    "delta_mae": 0.6490840424746328,
+    "delta_mae_95pct": [
+      0.35150813946007614,
+      0.9952626260215779
+    ],
+    "delta_artist_macro_mae": 0.0004303282371130987,
+    "delta_artist_macro_mae_95pct": [
+      -0.12700309573824886,
+      0.12391527941274928
+    ],
+    "bootstrap_replicates": 2000,
+    "seed": 230,
+    "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+  }
+}

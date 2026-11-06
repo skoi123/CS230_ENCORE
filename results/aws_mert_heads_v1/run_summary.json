@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "families_completed": [
+    "metadata",
+    "metadata_availability",
+    "summaries",
+    "summaries_availability",
+    "mert_fixed",
+    "metadata_mert_fixed",
+    "metadata_mert_learned",
+    "summaries_mert_learned"
+  ],
+  "elapsed_seconds": 235.904674114,
+  "gpu": "Tesla T4",
+  "peak_cuda_allocated_gib": 10.03184461593628,
+  "torch_version": "2.8.0+cu129",
+  "seed": 230,
+  "test_scored": false
+}

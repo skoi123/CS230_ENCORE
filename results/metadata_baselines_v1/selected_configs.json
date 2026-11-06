@@ -1,0 +1,38 @@
+{
+  "training_median": {
+    "constant": 40.0
+  },
+  "training_mean": {
+    "constant": 39.2741767053295
+  },
+  "metadata_ridge": {
+    "config_index": 1,
+    "alpha": 10.0
+  },
+  "metadata_tree": {
+    "config_index": 1,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 50,
+    "l2_regularization": 10.0
+  },
+  "metadata_mlp": {
+    "config_index": 1,
+    "checkpoint": "models/mlp_config_1_seed_230.pt",
+    "input_dim": 1374,
+    "config": {
+      "hidden": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.001
+    },
+    "target_mean": 39.2741767053295,
+    "target_scale": 16.686729555906066,
+    "seed": 230,
+    "best_epoch": 12,
+    "epochs_run": 20,
+    "trainable_parameters": 184321
+  }
+}

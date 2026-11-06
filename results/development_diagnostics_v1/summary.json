@@ -1,0 +1,26 @@
+{
+  "test_evaluated": false,
+  "fitting_performed": false,
+  "manifest_sha256": "144941b6886cec603ba76304aeafa44b8467931cc8604262c298487e3db394a3",
+  "script_sha256": "98743ca826bc920bab541b67ddc34668bcca0d791154228568c5e131d525a5f0",
+  "saved_prediction_checks": {
+    "training_median_saved_prediction_max_abs_difference": 0.0,
+    "training_mean_saved_prediction_max_abs_difference": 0.0,
+    "metadata_ridge_saved_prediction_max_abs_difference": 7.105427357601002e-15,
+    "metadata_tree_saved_prediction_max_abs_difference": 7.105427357601002e-15,
+    "metadata_mlp_saved_prediction_max_abs_difference": 7.105427357601002e-15,
+    "audio_only_saved_prediction_max_abs_difference": 7.105427357601002e-15,
+    "lyrics_only_saved_prediction_max_abs_difference": 7.105427357601002e-15,
+    "content_only_saved_prediction_max_abs_difference": 7.105427357601002e-15,
+    "metadata_availability_saved_prediction_max_abs_difference": 7.105427357601002e-15,
+    "metadata_audio_saved_prediction_max_abs_difference": 7.105427357601002e-15,
+    "metadata_content_saved_prediction_max_abs_difference": 7.105427357601002e-15
+  },
+  "pairwise_rule": "Unordered pairs within held-out artist; exclude target ties; prediction differences <=1e-4 popularity points count as ties with half credit. Same-album sensitivity aggregates pairs by artist for macro metrics and bootstrap.",
+  "limitations": [
+    "Validation has been used for selection; robustness analyses are exploratory.",
+    "Networks have different parameter counts as input groups change.",
+    "Within-artist checks evaluate existing absolute-score regressors; no pairwise-loss model has been trained.",
+    "A moderate training-validation gap does not rule out overfitting or guarantee test generalization."
+  ]
+}

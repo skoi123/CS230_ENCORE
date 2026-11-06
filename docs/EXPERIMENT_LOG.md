@@ -292,3 +292,25 @@ max16 uniformly selected chunks, length-weighted pooled normalized vectors; caps
 are recorded. Results have not been imported/verified at this progress snapshot.
 Semantic predictors, within-artist pairwise-loss models and structured fusion
 comparisons are still pending; no predictive gains are claimed for these parts.
+
+## 19. Semantic/fusion/pairwise implementation — November 6
+
+Implemented frozen semantic concatenation, three-branch gated fusion, and
+artist-uniform matched-pair training with pointwise, difference and joint losses.
+There are11 global-score families and3 matched content-only objective families,
+each planned for three seeds. Main and broad lyric branches share normalization
+fitted on low-risk training lyrics; availability-matched controls retain the same
+flags. Pair-only models have no global MAE because their absolute intercept is
+unidentified. All within-artist rankings use unclipped scores and explicit ties.
+
+Added extraction verification covering all shards and every text/vector mapping,
+and a fitting-result importer that recomputes train/validation and ranking metrics,
+checks checkpoint structures and reference reproduction, and performs paired
+artist bootstraps. Thirteen relevant unit tests and all14 families' finite
+forward/backward checks pass. These are implementation checks, not fitted results.
+
+At3:32 p.m. Pacific, AWS still reports the prerequisite extraction as InProgress /
+Pending, waiting for capacity; no extraction logs or verified embeddings are
+available yet. The fitting builder intentionally requires verified extraction.
+No fitting job has launched. See `reports/multimodal_study_plan.md`; test remains
+untouched and completed-job compute total remains about$4.029 before ancillary costs.

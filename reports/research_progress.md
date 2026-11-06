@@ -10,10 +10,10 @@ The test set remains unscored. Earlier results remain available in the README.
 | Artist-grouped data-size study | Complete: 18 fits, validation metrics independently recomputed | artist_learning_curve_findings.md |
 | Development lyric-quality audit | Complete; heuristic risk flags and training-only manual review | semantic_lyrics_audit/summary.json |
 | Multilingual encoder smoke test | Passed on eight training excerpts; frozen 117.7M encoder, 384-dimensional vectors | ../results/semantic_lyric_pilot_v1/summary.json |
-| Full semantic lyric extraction | Submitted to AWS; output not yet imported/verified at this snapshot | Script and job identity below |
-| Semantic lyric prediction branch | Pending | No predictive benefit claimed |
-| Within-artist pairwise-loss training | Pending | Previous ranking checks evaluated absolute-score models only |
-| Structured multimodal fusion comparison | Pending | No new fusion result claimed |
+| Full semantic lyric extraction | Queued: AWS waiting for capacity, checked at 3:32 p.m. Pacific | No extraction output verified yet |
+| Semantic lyric prediction branch | Implemented and locally checked; GPU fitting pending | No predictive benefit claimed |
+| Within-artist pairwise-loss training | Implemented and locally checked; GPU fitting pending | Previous completed ranking checks evaluated absolute-score models only |
+| Structured multimodal fusion comparison | Implemented and locally checked; GPU fitting pending | No new fusion result claimed |
 | Final model lock, test evaluation, report/poster | Pending | Test remains untouched |
 
 ## New data-size result
@@ -56,7 +56,12 @@ Job `encore-mert-benchmark-semantic-lyrics-v1` was submitted using the existing
 scoped role and one T4, with a one-hour runtime limit. No outcome or semantic
 prediction gain is claimed until result import succeeds. The next training work
 is the semantic branch, matched availability controls, pairwise objectives and
-one structured fusion comparison; these are not yet completed implementations.
+one structured fusion comparison. Implementations, bounded job preparation and
+independent result importers are now written. Thirteen relevant unit tests and
+forward/backward smoke checks for all14 model families pass; GPU fitting has not
+started. The42-fit plan uses three seeds and a90-minute runtime bound. See the
+[fixed study plan](multimodal_study_plan.md) for objectives, controls, selection
+rules and limitations. The builder requires verified extraction before packaging.
 
 Completed-job compute currently totals about **$4.0290**, before credits and
 excluding storage/logs/requests and the not-yet-verified semantic job.

@@ -22,8 +22,8 @@ individual stages and may contain plans that have since been completed. Use the
 | Artist-grouped data-size study | **Complete and verified: 18 fits** |
 | Development lyric audit and conservative availability rule | **Complete; risk flags are heuristic** |
 | Frozen multilingual lyric encoder smoke test | **Passed** |
-| Full semantic lyric extraction | **Submitted to AWS; results not yet imported/verified at this snapshot** |
-| Semantic lyric predictors, pairwise training and structured fusion | **Pending** |
+| Full semantic lyric extraction | **AWS waiting for GPU capacity; no verified output yet (3:32 p.m. Pacific)** |
+| Semantic lyric predictors, pairwise training and structured fusion | **Implemented and locally checked; GPU fitting pending extraction** |
 | Final test evaluation | **Not run** |
 
 | Training songs | Metadata validation MAE | Combined MERT validation MAE |
@@ -39,6 +39,7 @@ within the tested range, without establishing data quantity as the only bottlene
 The training-group draw is fixed and the genre vocabulary grows with data size.
 
 [Current progress and pending work](reports/research_progress.md) ·
+[Semantic/fusion/pairwise study plan](reports/multimodal_study_plan.md) ·
 [Data-size findings and curve](reports/artist_learning_curve_findings.md) ·
 [Exact size-study results](results/artist_learning_curve_v1/size_summary.csv) ·
 [Lyric audit](reports/semantic_lyrics_audit/summary.json)

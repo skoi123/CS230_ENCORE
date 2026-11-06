@@ -311,3 +311,28 @@ not sent to a remote inference API. The job was submitted, but its outputs have
 not yet been imported/verified at this snapshot. Semantic prediction, pairwise-loss
 and structured fusion training have not been completed or claimed. See
 `reports/research_progress.md` for the explicit status of each part.
+
+## Semantic result verification and planned fitting
+
+After AWS extraction completes, download a bundle containing `model.tar.gz` and
+`job_description.json`, then run `scripts/aws/import_semantic_lyrics.py` on it.
+The importer checks reviewed inputs/job identity, every shard hash, every track's
+exact-text vector mapping, frozen model identity, unit norms, missing-text zero
+padding and development membership. It writes private artifacts under
+`runs/semantic_lyrics_v1/`. Do not rerun the original preparation scripts during
+an active job: regenerated archives can change the reviewed input hashes.
+
+`scripts/aws/build_multimodal_job.py` refuses to package fitting inputs before
+that verification succeeds. The planned42-fit study is described in
+`reports/multimodal_study_plan.md`; building a package does not launch it.
+The controller must stage the verified semantic embeddings and summary under the
+existing approved input prefix, preserving their hashes. The execution role is
+not broadened to read output prefixes. `train_multimodal_worker.py` revalidates
+MERT shards and semantic input identity before fitting. `import_multimodal.py`
+independently recomputes global and within-artist metrics, checks train-only
+normalizers and baseline reproduction, and creates aggregate comparisons.
+
+Local checks use `.venv-mert/bin/python -m unittest discover -s tests` with the
+patterns `test_semantic*.py`, `test_multimodal_research.py` and
+`test_mert_models.py`. These checks pass, but GPU training is pending and no
+semantic/fusion/pairwise predictive results are yet claimed.

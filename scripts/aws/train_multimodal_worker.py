@@ -13,12 +13,25 @@ from train_mert_heads_worker import validate_and_assemble,score
 from semantic_artifacts import validate_embeddings
 from mert_models import MertRegressor
 from multimodal_models import MultimodalRegressor
+from residual_fusion_models import ResidualFusionRegressor,follower_buckets,residual_fusion_loss
 from artist_pairs import ArtistPairSampler,all_artist_pairs,pair_metrics,paired_loss
 OUT=Path('/opt/ml/model'); CODE=Path('/opt/ml/input/data/code')
 DATA=Path('/opt/ml/input/data/data'); TEXT=Path('/opt/ml/input/data/lyrics')
 
 
+def residual_spec(family):
+    """residual_<metadata|summaries>[_audio]_<full|noadv|nogate>: proposal model and its ablations."""
+    parts=family.split('_')
+    if len(parts) not in (3,4) or parts[0]!='residual' or parts[1] not in ('metadata','summaries') or parts[-1] not in ('full','noadv','nogate') or (len(parts)==4 and parts[2]!='audio'):
+        raise ValueError('Unknown residual family: '+family)
+    return dict(summaries=parts[1]=='summaries',use_lyrics=len(parts)==3,gated=parts[-1]!='nogate',adversarial=parts[-1]!='noadv')
+
+
 def make_model(family,metadata_dim,summaries_dim):
+    if family.startswith('residual_'):
+        spec=residual_spec(family)
+        return ResidualFusionRegressor(summaries_dim if spec['summaries'] else metadata_dim,
+            use_lyrics=spec['use_lyrics'],gated=spec['gated'],adversarial=spec['adversarial'])
     if family=='metadata_reference':
         return nn.Sequential(nn.Linear(metadata_dim,128),nn.ReLU(),nn.Dropout(.2),nn.Linear(128,64),nn.ReLU(),nn.Dropout(.2),nn.Linear(64,1))
     if family.endswith('_mert_reference'):
@@ -70,6 +83,10 @@ def main():
     target_mean=float(data['y'][train].astype(float).mean());target_scale=float(data['y'][train].astype(float).std())
     target=torch.from_numpy(((data['y']-target_mean)/target_scale).astype(np.float32)).cuda()
     train_ix=torch.as_tensor(train,device='cuda'); val_ix=torch.as_tensor(val,device='cuda')
+    bucket_np,bucket_edges=follower_buckets(data['x_metadata'][:,0],data['split']=='train')
+    buckets_t=torch.from_numpy(bucket_np).cuda()
+    adversarial_weight=float(config.get('adversarial_weight',.1));huber_delta=float(config.get('huber_delta',1.))
+    diagnostics=[];gates={}
     sampler=ArtistPairSampler(data['artist_ids'],data['split']=='train')
     validation_pairs=all_artist_pairs(data['artist_ids'][val]);a,b=validation_pairs
     pairs_same_album=albums['album_ids'][val][a]==albums['album_ids'][val][b]
@@ -87,15 +104,18 @@ def main():
       for seed in config['seeds']:
         if time.perf_counter()-started>config['worker_seconds']-240: break
         run_id=family+'_seed_'+str(seed); paired=family.startswith('pair_'); objective=family.removeprefix('pair_') if paired else None
+        residual=family.startswith('residual_')
         # All three paired objectives start from exactly the same weights per seed.
         torch.manual_seed(seed)
         model=make_model(family,contexts['x_metadata'].shape[1],contexts['x_summaries'].shape[1]).cuda()
-        context=empty if paired else contexts['x_summaries' if family.startswith('summaries') else 'x_metadata']
-        def forward(ix):
+        summaries_context=family.startswith('summaries') or (residual and residual_spec(family)['summaries'])
+        context=empty if paired else contexts['x_summaries' if summaries_context else 'x_metadata']
+        def forward(ix,parts=False):
             if family=='metadata_reference':return model(context[ix]).flatten()
             normalized=((audio[ix].float()-mean_t)/scale_t).clamp(-10,10)
             windows=audio_mask[ix,None].expand(-1,6)
             if family.endswith('_mert_reference'):return model(normalized,windows,context[ix])
+            if parts:return model(normalized,windows,context[ix],lyrics_t[ix],low[ix],broad[ix],return_parts=True)
             return model(normalized,windows,context[ix],lyrics_t[ix],low[ix],broad[ix])
         def predict(ix):
             model.eval()
@@ -106,7 +126,7 @@ def main():
         best=-np.inf if paired else np.inf;reference=best;stale=0;best_state=None
         for epoch in range(1,61):
             if time.perf_counter()-started>config['worker_seconds']-120: raise RuntimeError('Worker runtime bound reached')
-            model.train();loss_sum=0.;examples=0
+            model.train();loss_sum=0.;examples=0;regression_sum=0.;adversarial_sum=0.
             if paired:
                 # Same count/batches, pair RNG and number of forward passes for each loss.
                 left,right=sampler.sample(len(train),pair_rng)
@@ -120,6 +140,9 @@ def main():
                     left=torch.as_tensor(left,device='cuda');right=torch.as_tensor(right,device='cuda')
                     scores=forward(torch.cat([left,right]));l,r=scores.split(len(left))
                     loss=paired_loss(l,r,target[left],target[right],objective)
+                elif residual:
+                    loss,regression,adversarial=residual_fusion_loss(forward(left,parts=True),target[left],buckets_t[left],adversarial_weight,huber_delta)
+                    regression_sum+=regression.item()*len(left);adversarial_sum+=adversarial.item()*len(left)
                 else: loss=nn.functional.mse_loss(forward(left),target[left])
                 loss.backward();optimizer.step();loss_sum+=loss.item()*len(left);examples+=len(left)
             p=predict(val_ix)
@@ -129,7 +152,9 @@ def main():
             significant=metric>reference+.0002 if paired else metric<reference-.005
             if significant:reference=metric;stale=0
             else:stale+=1
-            histories.append(dict(run_id=run_id,epoch=epoch,training_loss=loss_sum/examples,selection_metric=metric))
+            history=dict(run_id=run_id,epoch=epoch,training_loss=loss_sum/examples,selection_metric=metric)
+            if residual:history.update(regression_loss=regression_sum/examples,adversarial_loss=adversarial_sum/examples)
+            histories.append(history)
             if epoch==1 or epoch%10==0: print(json.dumps(dict(run_id=run_id,epoch=epoch,validation_selection=metric)),flush=True)
             if stale>=8:break
         model.load_state_dict(best_state);p_val=predict(val_ix);p_train=predict(train_ix)
@@ -148,6 +173,24 @@ def main():
         torch.save(checkpoint,OUT/(run_id+'.pt'))
         model.load_state_dict(torch.load(OUT/(run_id+'.pt'),map_location='cpu',weights_only=True)['state_dict'])
         np.testing.assert_allclose(predict(val_ix),p_val,rtol=0,atol=1e-5)
+        if residual:
+            model.eval()
+            with torch.inference_mode():
+                outs=[forward(batch,parts=True) for batch in val_ix.split(1024)]
+            gate=torch.cat([o['gate'] for o in outs]).cpu().numpy();correction=torch.cat([o['correction'] for o in outs]).cpu().numpy()*target_scale
+            present=torch.cat([o['present'] for o in outs]).cpu().numpy();vb=bucket_np[val]
+            entry=dict(run_id=run_id,family=family,seed=seed,validation_gate_mean=float(gate.mean()),
+                validation_gate_mean_by_follower_bucket=[float(gate[vb==k].mean()) if (vb==k).any() else None for k in range(model.buckets)],
+                validation_mean_abs_gated_correction_points=float(np.abs(gate*correction).mean()),
+                validation_content_present_fraction=float(present.mean()))
+            if model.adversarial and present.any():
+                guess=torch.cat([o['adversary_logits'].argmax(dim=1) for o in outs]).cpu().numpy()
+                entry.update(validation_adversary_accuracy=float((guess[present]==vb[present]).mean()),
+                    validation_majority_bucket_rate=float(np.bincount(vb[present],minlength=model.buckets).max()/present.sum()))
+            diagnostics.append(entry);gates[run_id+'_gate']=gate.astype(np.float32);gates[run_id+'_correction']=correction.astype(np.float32)
+            np.savez_compressed(OUT/'residual_gates.npz',validation_track_ids=data['track_ids'][val],validation_follower_bucket=bucket_np[val],**gates)
+            (OUT/'residual_diagnostics.json').write_text(json.dumps(diagnostics))
+            for name in ['residual_gates.npz','residual_diagnostics.json']:upload(name)
         completed.append(dict(run_id=run_id,family=family,seed=seed,best_epoch=best_epoch,epochs_run=epoch,parameters=checkpoint['trainable_parameters']))
         common={k:data[k] for k in ['track_ids','artist_ids','split','y']}
         np.savez_compressed(OUT/'predictions.npz',**common,**predictions)
@@ -162,6 +205,7 @@ def main():
         pair_training_rule='Uniform artist, then two distinct songs; len(train) pairs/epoch; identical RNG and initialization across objectives.',
         pair_evaluation='All same-artist validation pairs; target ties excluded from ranking, predicted ties within1e-4 receive half credit; raw unclipped scores.',
         lyric_normalization='Fit on low-risk training text; shared basis for main and broad branches; clip +/-10, then zero missing.',
+        follower_bucket_edges_standardized=bucket_edges.tolist(),adversarial_weight=adversarial_weight,huber_delta=huber_delta,
         gpu_name=torch.cuda.get_device_name(0),torch_version=str(torch.__version__))
     (OUT/'run_summary.json').write_text(json.dumps(result,indent=2));upload('run_summary.json')
 

@@ -1,0 +1,209 @@
+\documentclass{article}
+
+% CS230 project milestone, built on the provided milestone template (NeurIPS 2026 style).
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\newcommand{\pagelimit}{3}
+
+\title{ENCORE: \underline{E}stimating \underline{N}ew-Artist Popularity
+  from \underline{Co}ntent with \underline{Re}sidual Fusion \\[0.4em]
+  \large (Others: Multimodal Learning, Music Information Retrieval)}
+
+\author{%
+  Aliya Alsafa \\
+  \texttt{aalsafa@stanford.edu} \\
+  \And
+  Sahil Koita \\
+  \texttt{skoita@stanford.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+Song-popularity models lean heavily on artist metadata and are usually evaluated on
+random splits in which the same artists appear in training and test
+data~\citep{hitmusicnet,lyricsmatter,gamenet}, so it is unclear how much they learn
+about the song itself. We ask: \textbf{how much do audio and lyrics add beyond artist
+reputation for artists never seen in training?} This is the setting that matters
+for new artists, who must be judged on their songs alone.
+
+The input to our algorithm is a track's 30-second preview clip, its lyrics and
+artist metadata (follower count, release year, genres). We use frozen pretrained
+audio and lyric transformers and a gated residual fusion network to output a
+predicted Spotify popularity score (0--100). Our contributions are a strictly
+artist-disjoint evaluation and a fusion model in which content only corrects a
+metadata prediction, with adversarial debiasing that discourages the content
+representation from encoding artist reputation.
+
+\textbf{Changes since the proposal.} We restrict the main cohort to single-artist
+tracks, since collaborations connect artists and would leak across an artist-disjoint
+split. Instead of filtering to English, we keep all languages and use a multilingual
+sentence encoder, because a language filter would discard a large share of
+lyrics (a 150-text training sample was roughly 60\% English).
+
+\section{Dataset}
+We use the SpotGenTrack Popularity Dataset (SPD)~\citep{spd2019,hitmusicnet}
+(Mendeley Data, CC BY 4.0): 101,939 tracks, 56,129 artists and 75,511 albums, with
+Spotify popularity, Genius lyrics, preview URLs, artist/album metadata, 207 supplied
+low-level audio statistics and six supplied lyric statistics. The target is a single
+popularity snapshot from collection time, not future streams.
+
+\textbf{Cohort and split.} We keep the 77,845 single-artist tracks and collapse 1,547
+duplicate releases (same artist, preview asset, normalized title and duration),
+leaving \textbf{76,298 tracks from 33,591 artists}. Artists connected by a shared
+preview file are grouped, and groups are split about 70/15/15 with a fixed seed:
+53,626 training, 11,316 validation and 11,356 test tracks (23,517 / 5,036 / 5,038
+artists). No artist appears in more than one partition. \textbf{The test partition
+has not been scored}; every number below is on the validation artists.
+
+\textbf{Features.} Metadata has 1,374 dimensions: $\log(1+\text{followers})$, release
+year, 1,368 multi-hot genres (each seen for at least five training artists) and four
+missingness flags. Spotify's \emph{artist popularity} field is excluded because it is
+computed from track popularity and leaks the label. All scaling, imputation and
+vocabularies are fitted on training rows only. For audio, we downloaded the previews,
+resampled them to mono 24\,kHz and split each into six 5-second windows. We then ran
+the frozen MERT-v1-95M~\citep{mert} once and cached frame-averaged hidden states from all
+13 layers ($6 \times 13 \times 768$ per song). Extraction succeeded for
+\textbf{64,662 of 64,942 development songs (99.57\%)}; failures are masked and flagged
+rather than imputed. Raw lyric text is present for 65,066 of 76,298 tracks. A training-only audit found
+8,834 groups of repeated normalized lyrics (33,107 tracks), some of them clearly
+mismatched to the song, so the main lyric branch treats high-risk text as missing
+(keeping 34,468 training and 7,773 validation texts) and an ablation keeps all text.
+Lyrics are encoded with a frozen multilingual Sentence-BERT model~\citep{sbert}
+(paraphrase-multilingual-MiniLM-L12-v2, 384-d, mean-pooled over 128-token chunks).
+
+\section{Approach}
+\textbf{Baselines.} (1) a constant training median; (2) ridge regression and gradient-boosted
+trees on metadata; (3) a metadata-only MLP ($1374\!\to\!128\!\to\!64\!\to\!1$, ReLU,
+dropout 0.2), our primary reference; (4) MLPs on metadata plus the supplied audio and
+lyric statistics; and (5) frozen MERT features concatenated with metadata, pooled
+either by a fixed average or by learned layer weights plus attention over windows.
+Baselines are trained with MSE on standardized popularity using AdamW
+(learning rate $3\!\times\!10^{-4}$, weight decay $10^{-3}$, batch size 512, at most 60
+epochs). We stop early on validation MAE with patience 8, and clip predictions to $[0,100]$.
+
+\textbf{Proposed model (implemented, not yet trained on real data).} With metadata $m$
+(plus availability flags), audio $a$ and lyrics $\ell$, the content representation
+is $h = [\phi_a(\mathrm{AttnPool}(\mathrm{MERT}(a)));\ \phi_\ell(E(\ell))]$, where
+$\phi$ are learned projections and $E$ is the frozen lyric encoder. We use
+\emph{gated residual fusion}:
+\[
+\hat{y} = f_m(m) + g(m)\, f_c(h), \qquad g(m) = \sigma(w^\top \psi(m)) \in (0,1),
+\]
+so the content branch only explains what metadata cannot, and the gate can learn
+when content matters (e.g.\ for low-follower artists). A song with neither modality
+receives exactly $f_m(m)$. An adversarial head $d$ predicts the artist's
+follower quintile $b$ (edges from training artists) from $h$ through a gradient-reversal
+layer~\citep{ganin2015}, pushing $h$ to describe the song rather than the artist:
+\[
+\mathcal{L} = \mathcal{L}_{\text{Huber}}(\hat{y}, y) + \lambda\,
+\mathcal{L}_{\text{CE}}\big(d(\mathrm{GRL}(h)), b\big),
+\]
+optimized with AdamW~\citep{kingma2015adam} in PyTorch~\citep{paszke2019pytorch}.
+During training, each song's audio or lyrics are dropped with probability 0.1
+(modality dropout). The model, loss, ablations (no adversary, no gate, audio only)
+and gate/adversary diagnostics are implemented and unit-tested. On a synthetic task where $h$ deliberately encodes follower count,
+a freshly trained linear probe recovers the follower quintile from $h$ with 67\%
+accuracy without the adversary and 49\% with $\lambda=1$ (chance 20\%), so the
+debiasing works as intended. However, $\lambda=0.1$ barely changes it (64\%).
+
+\textbf{Remaining work.} In order: (1) finish lyric extraction (the AWS job is queued for GPU
+capacity) and verify it; (2) train the residual model and its ablations with three
+seeds, including a small sweep over $\lambda \in \{0.1, 0.3, 1\}$, and compare against
+references trained in the same job; because the references use MSE, we will also
+fit an MSE version of the residual model so that the loss does not confound the comparison; (3) add the
+remaining baselines: a reimplemented HitMusicNet~\citep{hitmusicnet} and the same models on
+a \emph{random} (artist-overlapping) split to measure the leakage gap; (4) evaluate
+low-follower ``cold-start'' artists separately and plot gate values and t-SNE of $h$;
+(5) lock the final model and score the test set once, reporting MAE (primary),
+RMSE and Spearman with paired artist-bootstrap confidence intervals.
+
+\section{Partial Results}
+Table~\ref{tab:results} reports validation results. Intervals are 95\% paired
+bootstrap intervals over validation artists (2,000 resamples). Since we selected models
+on this validation set, they are exploratory.
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    Model & MAE $\downarrow$ & RMSE $\downarrow$ & Spearman $\uparrow$ & Artist-macro MAE $\downarrow$ \\
+    \midrule
+    Constant training median                    & 13.035 & 16.405 & --    & 12.064 \\
+    Metadata ridge                              &  9.497 & 11.947 & 0.660 &  9.257 \\
+    Metadata gradient-boosted trees             &  9.025 & 11.327 & 0.692 &  9.205 \\
+    Metadata MLP (primary baseline)             &  8.826 & 11.227 & 0.699 &  8.856 \\
+    MERT only (fixed average)                   & 11.107 & 13.919 & 0.449 & 11.013 \\
+    Metadata + supplied audio/lyric statistics  &  8.426 & 10.674 & 0.727 &  8.453 \\
+    Metadata + MERT (fixed average)             &  8.450 & 10.692 & 0.728 &  8.367 \\
+    Metadata + statistics + MERT (learned pooling) &\textbf{8.361} & \textbf{10.577} & \textbf{0.732} & \textbf{8.315} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Validation results (11,316 songs from 5,036 artists absent from training; popularity points). MERT
+  rows and their controls are refitted in one GPU experiment; best result in bold.}
+  \label{tab:results}
+\end{table}
+
+\textbf{Content helps beyond metadata for unseen artists.} Adding MERT to metadata
+lowers MAE by 0.376 [0.129, 0.641], so this interval excludes zero. Adding the supplied audio and
+lyric statistics gives a similar gain, 0.408 [0.204, 0.625]. Most of the gain is from
+audio: adding the lyric statistics on top of audio helps by only 0.031
+[$-$0.030, 0.093]. Followers matter most among metadata features. Removing them
+raises metadata MAE by 0.553 [0.382, 0.726], and followers alone recover 52\% of the
+metadata model's improvement over the constant baseline.
+
+\textbf{Where content helps.} The benefit is uneven, matching our cold-start
+motivation. For the lowest-follower quintile (2,346 songs), metadata + supplied content reduces MAE
+from 9.889 to 8.348. For the highest quintile, it is slightly worse (9.310
+to 9.417). Songs with no genre tags improve from 11.064 to 8.910.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.58\linewidth]{artist_learning_curve.png}
+  \caption{Validation MAE versus training-set size (nested artist-grouped subsets,
+  preprocessing refitted per subset; mean $\pm$ SD over three seeds).}
+  \label{fig:curve}
+\end{figure}
+
+\textbf{Results that did not meet our assumptions.} (i) Learned layer/window
+attention over MERT was no better than plain averaging ($-$0.001 [$-$0.081, 0.066]).
+We will keep attention pooling in the residual model, but will report averaging as
+an ablation rather than assume attention helps. (ii) MERT's gain on top of the supplied audio statistics is
+small and uncertain (0.065 [$-$0.066, 0.188]). (iii) Lower global MAE does not translate into
+ranking songs \emph{within} an artist. Across 61,189 same-artist validation pairs, every
+model orders the pair correctly only 53--55\% of the time, so current gains may still
+come partly from artist-level signal. This is the motivation for the adversarial
+term. A pairwise within-artist loss is implemented as a follow-up. (iv) The best model overfits
+(train MAE 6.83 vs.\ validation 8.36). Among 13 depth/regularization variants over three seeds, none
+improved validation MAE significantly (best gain 0.028 [$-$0.008, 0.072]). Instead,
+Figure~\ref{fig:curve} shows both models still improving with more training artists,
+and the content model gains faster (MAE 9.01 $\to$ 8.36 vs.\ 9.31 $\to$ 8.82 from a quarter
+to all of the training data). Prior work reports MAE of roughly 7--9 points on random
+splits~\citep{lyricsmatter,hitmusicnet}. Our planned random-split run will show how
+much of that comes from seeing the same artists in training.
+
+\section*{References}
+\renewcommand{\bibsection}{}
+\medskip
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

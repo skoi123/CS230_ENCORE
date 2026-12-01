@@ -75,6 +75,8 @@ def main(a):
     output.mkdir(parents=True, exist_ok=True)
     if a.device == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA unavailable; refusing CPU fallback')
+    if a.device == 'mps' and not torch.backends.mps.is_available():
+        raise RuntimeError('Apple MPS unavailable; refusing CPU fallback')
     if a.s3_output and a.device != 'cuda':
         raise ValueError('CPU smoke results must remain local')
     s3 = None
@@ -142,7 +144,10 @@ def main(a):
                 t = time.perf_counter()
                 for j in range(0, len(wave), a.batch_size):
                     batch = {k: v[j:j+a.batch_size].to(a.device) for k, v in inputs.items()}
-                    ctx = torch.autocast('cuda', dtype=torch.float16) if a.device == 'cuda' else contextlib.nullcontext()
+                    if a.device == 'cuda' or (a.device == 'mps' and a.half):
+                        ctx = torch.autocast(a.device, dtype=torch.float16)
+                    else:
+                        ctx = contextlib.nullcontext()
                     with torch.inference_mode(), ctx:
                         states = model(**batch, output_hidden_states=True).hidden_states
                         m = torch.stack([h.float().mean(dim=1) for h in states], dim=1)
@@ -190,9 +195,9 @@ def main(a):
         'checkpoint_upload_seconds': checkpoint_seconds,
         'elapsed_seconds': time.perf_counter()-started,
         'batch_size_windows': a.batch_size, 'shard_size_tracks': a.shard_size,
-        'precision': 'cuda_float16_autocast' if a.device == 'cuda' else 'cpu_float32',
+        'precision': 'cuda_float16_autocast' if a.device == 'cuda' else a.device+('_float16_autocast' if a.half else '_float32'),
         'shards': shard_records, 'records': records,
-        'scope': 'Frozen audio extraction; no labels or test tracks supplied.',
+        'scope': manifest.get('scope', 'Frozen audio extraction; no labels or test tracks supplied.'),
     }
     (output/'extraction_summary.json').write_text(json.dumps(summary, indent=2))
     if s3:
@@ -207,10 +212,11 @@ if __name__ == '__main__':
     p.add_argument('--manifest', required=True)
     p.add_argument('--output', required=True)
     p.add_argument('--model-dir', default='/tmp/encore-model')
-    p.add_argument('--device', choices=['cuda','cpu'], default='cuda')
+    p.add_argument('--device', choices=['cuda','mps','cpu'], default='cuda')
     p.add_argument('--limit', type=int, default=0)
     p.add_argument('--batch-size', type=int, default=8)
     p.add_argument('--shard-size', type=int, default=16)
     p.add_argument('--max-seconds', type=int, default=2400)
+    p.add_argument('--half', action='store_true', help='float16 autocast on MPS (CUDA always uses it)')
     p.add_argument('--s3-output')
     main(p.parse_args())

@@ -63,7 +63,7 @@ def follower_buckets(standardized_followers, train_mask, buckets=FOLLOWER_BUCKET
 class ResidualFusionRegressor(nn.Module):
     def __init__(self, context_dim, use_audio=True, use_lyrics=True, gated=True, adversarial=True,
                  buckets=FOLLOWER_BUCKETS, modality_dropout=MODALITY_DROPOUT, layers=13,
-                 audio_dim=768, lyric_dim=384, broad_lyrics=False, hidden=128):
+                 audio_dim=768, lyric_dim=384, broad_lyrics=False, hidden=128, learn_pooling=True):
         super().__init__()
         if context_dim <= 0:
             raise ValueError('Residual fusion requires a metadata context')
@@ -77,7 +77,7 @@ class ResidualFusionRegressor(nn.Module):
         meta_dim = context_dim + 3
         self.metadata = nn.Sequential(nn.Linear(meta_dim,128),nn.ReLU(),nn.Dropout(.2),
             nn.Linear(128,64),nn.ReLU(),nn.Dropout(.2),nn.Linear(64,1))
-        self.pool = MertPool(layers,audio_dim) if use_audio else None
+        self.pool = MertPool(layers,audio_dim,learn_pooling) if use_audio else None
         self.audio_projection = nn.Sequential(nn.Linear(audio_dim,hidden),nn.ReLU()) if use_audio else None
         self.lyric_projection = nn.Sequential(nn.Linear(lyric_dim,hidden),nn.ReLU()) if use_lyrics else None
         content_dim = hidden * (int(use_audio) + int(use_lyrics))

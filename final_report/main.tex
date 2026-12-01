@@ -1,0 +1,278 @@
+\documentclass{article}
+
+% CS230 final report (NeurIPS 2026 style, same template as the milestone).
+% Main text <= 5 pages; references, contributions and appendix excluded.
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+% Placeholders for numbers that come from runs/encore_final_v1 and final_report/analysis.json.
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+% Figure slot that compiles before the figure exists.
+\newcommand{\fig}[2]{\IfFileExists{figures/#1}{\includegraphics[width=#2]{figures/#1}}{\fbox{\parbox[c][3cm][c]{#2}{\centering\tbd{figure: #1}}}}}
+
+\title{ENCORE: \underline{E}stimating \underline{N}ew-Artist Popularity
+  from \underline{Co}ntent with \underline{Re}sidual Fusion \\[0.4em]
+  \large (Others: Multimodal Learning, Music Information Retrieval)}
+
+\author{%
+  Aliya Alsafa \\
+  \texttt{aalsafa@stanford.edu} \\
+  \And
+  Sahil Koita \\
+  \texttt{skoita@stanford.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Song-popularity models are usually evaluated on random splits in which the same
+artists appear in training and test data, so it is unclear how much they learn
+about the song rather than the artist. We study Spotify popularity prediction for
+\emph{artists never seen in training}. On 76,298 single-artist tracks from the
+SpotGenTrack dataset, split so that no artist crosses partitions, we combine frozen
+MERT audio representations and multilingual Sentence-BERT lyric embeddings with
+artist metadata in a \emph{gated residual fusion} network: content only corrects a
+metadata prediction, and a gradient-reversal adversary discourages the content
+representation from encoding artist reputation. \tbd{One sentence: main test result
+with CI vs.\ metadata MLP.} \tbd{One sentence: leakage gap random vs.\ artist split.}
+\tbd{One sentence: where content helps (cold-start quintile) and what the adversary did.}
+\end{abstract}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+Song-popularity models lean heavily on artist metadata and are usually evaluated on
+random splits in which the same artists appear in training and test
+data~\citep{hitmusicnet,lyricsmatter,gamenet}, so it is unclear how much they learn
+about the song itself. We ask: \textbf{how much do audio and lyrics add beyond artist
+reputation for artists never seen in training?} This is the setting that matters
+for new artists, who must be judged on their songs alone.
+
+The input to our algorithm is a track's 30-second preview clip, its lyrics and
+artist metadata (follower count, release year, genres). We use frozen pretrained
+audio and lyric transformers and a gated residual fusion network to output a
+predicted Spotify popularity score (0--100). Our contributions are:
+(i) a strictly artist-disjoint evaluation, with the random-split leakage gap measured
+directly; (ii) a fusion model in which content only corrects a metadata prediction,
+with adversarial debiasing against artist reputation; and (iii) an analysis of
+\emph{where} content helps, by artist follower count and within artists.
+
+% ---------------------------------------------------------------------------
+\section{Related work}
+HitMusicNet~\citep{hitmusicnet} introduced SpotGenTrack and compresses hand-crafted
+audio, lyric and metadata features with an autoencoder before an MLP regressor.
+\citet{lyricsmatter} add LLM lyric embeddings, and GAMENet~\citep{gamenet} gates
+between modality experts with temporal engagement features. All three report MAE of
+roughly 0.07--0.09 on $[0,1]$-scaled popularity, but on splits where artists recur,
+so the contribution of song content is confounded with artist identity. Our gate is
+related to gated multimodal units~\citep{arevalo2017gmu}, but acts on a residual over
+a metadata prediction, in the spirit of residual learning~\citep{he2016resnet}.
+Gradient reversal comes from domain adaptation~\citep{ganin2015} and has been used to
+remove protected attributes from representations~\citep{zhang2018adversarial}; we use
+it to remove artist reputation. For content we use MERT~\citep{mert}, a self-supervised
+music transformer, and multilingual Sentence-BERT~\citep{sbert}.
+
+% ---------------------------------------------------------------------------
+\section{Dataset and features}
+We use the SpotGenTrack Popularity Dataset (SPD)~\citep{spd2019,hitmusicnet}
+(Mendeley Data, CC BY 4.0): 101,939 tracks, 56,129 artists and 75,511 albums, with
+Spotify popularity, Genius lyrics, preview URLs, artist/album metadata, 207 supplied
+low-level audio statistics and six supplied lyric statistics. The target is a single
+popularity snapshot from collection time, not future streams.
+
+\textbf{Cohort and split.} We keep the 77,845 single-artist tracks (collaborations
+link artists and would leak across an artist-disjoint split) and collapse 1,547
+duplicate releases, leaving \textbf{76,298 tracks from 33,591 artists}. Artists
+connected by a shared preview file are grouped, and groups are split 70/15/15 with a
+fixed seed: 53,626 training, 11,316 validation and 11,356 test tracks
+(23,517 / 5,036 / 5,038 artists). No artist appears in more than one partition. All
+model selection used validation artists; the test split was scored once (\S\ref{sec:test}).
+
+\textbf{Features.} Metadata has 1,374 dimensions: $\log(1+\text{followers})$, release
+year, 1,368 multi-hot genres (seen for at least five training artists) and four
+missingness flags. Spotify's \emph{artist popularity} is excluded because it is
+computed from track popularity and leaks the label. All scaling, imputation and
+vocabularies are fitted on training rows only. \emph{Audio:} previews are resampled to
+mono 24\,kHz, split into six 5-second windows and passed once through frozen
+MERT-v1-95M~\citep{mert}; we cache frame-averaged hidden states of all 13 layers
+($6\times13\times768$ per song). Coverage is \tbd{X/76,298 (Y\%)}; failures are masked
+and flagged. \emph{Lyrics:} raw text exists for 65,066 tracks. A training-only audit
+found repeated texts clearly mismatched to their songs, so the main lyric branch
+treats high-risk text as missing (34,468 / 7,773 / 8,158 train/val/test texts kept).
+Lyrics are encoded with frozen paraphrase-multilingual-MiniLM-L12-v2~\citep{sbert}
+(384-d; 128-token chunks, token-weighted mean). \tbd{Footnote on extraction hardware:
+original T4 vs.\ local Apple-GPU float16; cosine agreement on calibration clips.}
+
+% ---------------------------------------------------------------------------
+\section{Methods}
+\label{sec:methods}
+\textbf{Baselines.} A constant training median; ridge and gradient-boosted trees on
+metadata; a metadata-only MLP ($1374\!\to\!128\!\to\!64\!\to\!1$, ReLU, dropout 0.2),
+our primary reference; the same MLP on metadata plus the supplied statistics; a
+HitMusicNet-style model~\citep{hitmusicnet} (autoencoder pretrained for
+reconstruction, frozen, then an MLP on its 64-d code, on the same leakage-free
+inputs); and concatenation models that feed pooled MERT and/or lyric vectors with
+metadata into the same MLP, plus a softmax-gated three-branch fusion.
+
+\textbf{Gated residual fusion (proposed).} With metadata $m$ (plus three
+availability flags), audio $a$ and lyrics $\ell$, the content representation is
+$h = [\phi_a(\mathrm{AttnPool}(\mathrm{MERT}(a)));\ \phi_\ell(E(\ell))] \in \mathbb{R}^{256}$,
+where AttnPool learns softmax weights over the 13 layers and attention over the six
+windows, $\phi$ are learned 128-d projections and $E$ is the frozen lyric encoder.
+The prediction is
+\[
+\hat{y} = f_m(m) + g(m)\, f_c(h), \qquad g(m) = \sigma(w^\top \psi(m)) \in (0,1),
+\]
+so content only explains what metadata cannot, and the gate can learn when content
+matters. A song with neither modality receives exactly $f_m(m)$. An adversarial head
+$d$ predicts the artist's follower quintile $b$ (training edges) from $h$ through a
+gradient-reversal layer (GRL)~\citep{ganin2015}:
+\[
+\mathcal{L} = \mathcal{L}_{\text{Huber}}(\hat{y}, y) + \lambda\,
+\mathcal{L}_{\text{CE}}\big(d(\mathrm{GRL}(h)), b\big).
+\]
+During training each song's audio or lyrics are dropped with probability 0.1.
+
+\textbf{Within-artist objective.} To test whether content ranks songs \emph{within}
+an artist, a content-only network is trained on same-artist pairs with
+$((y_i-y_j)-(s_i-s_j))^2$, which cancels any shared artist intercept, and compared
+with pointwise and joint objectives from identical initializations.
+
+\textbf{Training and evaluation.} All networks use AdamW~\citep{kingma2015adam}
+(lr $3\!\times\!10^{-4}$, weight decay $10^{-3}$, batch 512, $\le$60 epochs) in
+PyTorch~\citep{paszke2019pytorch}, early-stopped on validation MAE (patience 8), with
+seeds 230/231/232. We report MAE (primary), RMSE, Spearman, artist-macro MAE and
+within-artist pair accuracy. Differences use 95\% paired bootstrap intervals that
+resample artists (2,000 replicates).
+
+% ---------------------------------------------------------------------------
+\section{Experiments and results}
+\label{sec:results}
+
+\begin{table}[t]
+  \centering\small\setlength{\tabcolsep}{3.5pt}
+  \caption{Validation results on 11,316 songs from 5,036 unseen artists (mean $\pm$ SD
+  over three seeds). $\Delta$ is the seed-230 MAE gain over the metadata MLP with a
+  95\% artist-bootstrap interval.}
+  \label{tab:val}
+  \begin{tabular}{lccccc}
+    \toprule
+    Model & MAE $\downarrow$ & RMSE $\downarrow$ & Spearman $\uparrow$ & Pair acc.\ $\uparrow$ & $\Delta$ MAE [95\% CI] \\
+    \midrule
+    Constant training median & 13.035 & 16.405 & -- & -- & -- \\
+    Metadata MLP (reference) & \tbd{} & \tbd{} & \tbd{} & \tbd{} & -- \\
+    HitMusicNet-style & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    Metadata + supplied statistics & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    Metadata + MERT & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    Metadata + lyrics & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    Metadata + stats + MERT + lyrics (concat) & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    Softmax-gated fusion & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    \midrule
+    Gated residual fusion ($\lambda$=\tbd{}) & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    \quad no adversary & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    \quad no gate & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    \quad audio only & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    \quad fixed-average pooling & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    \quad MSE instead of Huber & \tbd{} & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Does content help for unseen artists?} \tbd{Content vs.\ metadata gains with
+CIs; audio vs.\ lyrics; MERT beyond supplied statistics.}
+
+\textbf{Residual fusion vs.\ concatenation.} \tbd{Residual vs.\ concat on identical
+inputs; MSE-variant check so the loss is not the confound.}
+
+\textbf{Ablations and $\lambda$.} \tbd{$\lambda \in \{0.1, 0.3, 1\}$ trade-off; gate;
+pooling; audio only.}
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.49\linewidth}\centering\fig{quintile_mae.pdf}{\linewidth}
+    \caption{Validation MAE by artist follower quintile.}\label{fig:quintile}\end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\linewidth}\centering\fig{gates.pdf}{\linewidth}
+    \caption{Mean gate $g(m)$ by follower quintile.}\label{fig:gates}\end{subfigure}
+  \caption{Where content helps. \tbd{One-line takeaway.}}
+  \label{fig:where}
+\end{figure}
+
+\textbf{Where content helps: cold-start artists.} \tbd{Fig.~\ref{fig:quintile}:
+lowest-quintile gain with CI vs.\ top quintile; Fig.~\ref{fig:gates}: does the gate
+open for small artists?}
+
+\textbf{Does the adversary remove artist reputation?} \tbd{Fresh linear probe for
+follower quintile on frozen $h$: no-adversary vs.\ $\lambda$ values (chance 20\%);
+t-SNE in Appendix; cost in MAE.}
+
+\textbf{Within-artist ranking.} \tbd{Pair accuracy of absolute models (53--55\% at
+milestone) vs.\ pairwise objective.}
+
+\textbf{The artist-leakage gap.} \tbd{Same models on a random (artist-overlapping)
+re-split of development data: MAE X vs.\ Y; fraction of random-split validation songs
+whose artist is in training; comparison with prior 7--9 MAE.}
+
+\subsection{Held-out test evaluation}
+\label{sec:test}
+\tbd{Locked before scoring: which models, why (validation rule). Test MAE / RMSE /
+Spearman / artist-macro MAE for reference and final model; paired artist-bootstrap
+$\Delta$ with CI; lowest-quintile result. Success criterion from the proposal: CI
+excludes zero.}
+
+% ---------------------------------------------------------------------------
+\section{Discussion and error analysis}
+\tbd{What the results mean; failure examples (pred vs.\ actual, Appendix); overfitting
+(train vs.\ val); label limits: single snapshot, recency, followers are
+contemporaneous; MERT extracted on two devices.}
+
+\section{Conclusion and future work}
+\tbd{Two to three sentences of answer to the research question; future work: fine-tune
+MERT end-to-end, temporal labels, collaborations via graph split.}
+
+% ---------------------------------------------------------------------------
+\section*{Contributions}
+\tbd{Per-member contributions, written by the team.} Both members discussed the
+research question, model design and results.
+
+\section*{Use of AI tools}
+We used Claude (Anthropic) as a coding and writing assistant: it helped implement and
+test training, evaluation and analysis code, run experiments, and draft and edit text
+of this report. The research question, model design, experimental choices and
+conclusions are our own, and we checked every reported number against saved outputs.
+
+\section*{References}
+\renewcommand{\bibsection}{}
+\medskip
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\appendix
+\section{Additional figures}
+\begin{figure}[h]
+  \centering
+  \begin{subfigure}[t]{0.32\linewidth}\centering\fig{pred_vs_actual.pdf}{\linewidth}\caption{Predicted vs.\ observed (validation).}\end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\linewidth}\centering\fig{learning_curve.pdf}{\linewidth}\caption{Validation MAE vs.\ training-set size.}\end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\linewidth}\centering\fig{tsne.pdf}{\linewidth}\caption{t-SNE of $h$ by follower quintile.}\end{subfigure}
+\end{figure}
+
+\section{Implementation details}
+\tbd{Parameter counts per model, epochs, wall-clock, hardware; data/feature hashes;
+reproduction commands.}
+
+\end{document}

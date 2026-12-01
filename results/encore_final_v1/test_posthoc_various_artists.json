@@ -1,0 +1,50 @@
+{
+ "excluded_artist": "0LyfQWJT6nXafLPZqxe9Of",
+ "tracks": 284,
+ "mae": {
+  "metadata_reference": [
+   9.161,
+   0.026
+  ],
+  "hitmusicnet": [
+   9.243,
+   0.039
+  ],
+  "summaries_reference": [
+   8.42,
+   0.02
+  ],
+  "summaries_mert_reference": [
+   8.402,
+   0.062
+  ],
+  "summaries_multimodal_concat": [
+   8.445,
+   0.019
+  ],
+  "metadata_multimodal_gated": [
+   8.388,
+   0.019
+  ],
+  "residual_metadata_full": [
+   8.427,
+   0.043
+  ],
+  "residual_summaries_full": [
+   8.329,
+   0.003
+  ],
+  "residual_summaries_noadv": [
+   8.309,
+   0.002
+  ]
+ },
+ "delta": [
+  0.09743414156009696,
+  [
+   0.01495177614428125,
+   0.17322460553981361
+  ]
+ ],
+ "note": "Post-hoc sensitivity analysis after the single locked scoring; not used for model selection."
+}

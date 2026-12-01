@@ -1,5 +1,19 @@
 # ENCORE handoff — Mon Nov 30, evening
 
+## Paused state (Mon Nov 30, 8:45 PM PT): pick up here
+
+- **Sahil's dev MERT cache: received and verified.** Summary sha256 `ee425f50…` matches
+  the recorded value, all 4,059 shards pass their hashes, and coverage is 53,380 / 11,282.
+  The bundle is built in `data/encore_bundle/`. T4 vs. Apple-GPU features agree to cosine ≈ 1.00000
+  (median relative error 0.03%) on 48 calibration tracks.
+- **Test MERT:** 5,536 / 11,356 songs done; resumes from its shards.
+- **Validation grid:** 6 fits done in `runs/encore_final_v1/` (metadata MLP 8.830, metadata + stats
+  8.394, both 3-seed means). The pilot fit before the chunked-read fix is kept in
+  `runs/encore_pilot_fullshuffle/` (metadata + stats + MERT: 8.341).
+- **To resume both jobs:** `scripts/resume_all.sh` (plugged in, Low Power Mode off).
+- After that: random-split runs → `encore_analysis.py` → show the validation table → lock →
+  score test once → fill `final_report/main.tex`.
+
 Final report due **Fri Dec 4, 11:59 PM PT** (≤5 pages, course template). Deliverable: report + code.
 Plan of record: [reports/final_plan.md](reports/final_plan.md).
 

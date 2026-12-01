@@ -110,11 +110,42 @@ class Data:
         self.low = torch.from_numpy(low).to(device); self.broad = torch.from_numpy(broad).to(device)
         self.audio_mask = torch.from_numpy(self.audio_available).to(device)
 
+    CHUNK = 2048  # bundle rows per contiguous read (~245 MB of float16 MERT)
+
+    def _raw(self, local):
+        """float16 MERT rows. Batches inside one or two chunks come from a cached
+        contiguous read; scattered batches (pair sampling) fall back to fancy indexing."""
+        rows = self.rows[local]
+        chunks = np.unique(rows//self.CHUNK)
+        if len(chunks) > 2:
+            order = np.argsort(rows)
+            block = np.empty((len(local), 6, 13, 768), dtype=np.float16)
+            block[order] = self.mert[rows[order]]
+            return block
+        cache = getattr(self, '_cache', {})
+        for c in chunks:
+            if c not in cache:
+                cache = {k: v for k, v in cache.items() if k in chunks}
+                cache[c] = np.ascontiguousarray(self.mert[c*self.CHUNK:(c+1)*self.CHUNK])
+        self._cache = cache
+        if len(chunks) == 1:
+            return cache[chunks[0]][rows-chunks[0]*self.CHUNK]
+        block = np.empty((len(local), 6, 13, 768), dtype=np.float16)
+        for c in chunks:
+            sel = rows//self.CHUNK == c
+            block[sel] = cache[c][rows[sel]-c*self.CHUNK]
+        return block
+
+    def chunked_order(self, local, rng):
+        """Shuffle chunk order, then rows within each chunk, so reads stay contiguous.
+        Rows are stored in track-ID order, unrelated to labels or artists."""
+        chunk_of = self.rows[local]//self.CHUNK
+        groups = [local[chunk_of == c] for c in np.unique(chunk_of)]
+        return np.concatenate([rng.permutation(groups[i]) for i in rng.permutation(len(groups))])
+
     def audio(self, local):
         """Normalized MERT block for local row indices (np array)."""
-        order = np.argsort(self.rows[local])
-        block = np.empty((len(local), 6, 13, 768), dtype=np.float16)
-        block[order] = self.mert[self.rows[local][order]]
+        block = self._raw(local)
         values = torch.from_numpy(block).to(self.device).float()
         values = ((values-self.audio_mean)/self.audio_scale).clamp(-10, 10)
         return values.masked_fill(~self.audio_mask[torch.as_tensor(local, device=self.device)][:, None, None, None], 0)
@@ -182,7 +213,7 @@ def fit_one(name, seed, data, y, artists, buckets, out, save_content=False, epoc
             left, right = sampler.sample(len(train), rng)
             batches = list(zip(np.array_split(left, int(np.ceil(len(left)/512))), np.array_split(right, int(np.ceil(len(right)/512)))))
         else:
-            order = train[rng.permutation(len(train))]
+            order = data.chunked_order(train, rng)
             batches = [(order[i:i+512], None) for i in range(0, len(order), 512)]
         for left, right in batches:
             optimizer.zero_grad(set_to_none=True)

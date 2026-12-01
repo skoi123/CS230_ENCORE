@@ -22,6 +22,7 @@ see final_evaluation.py.
 """
 import argparse
 import copy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -86,6 +87,7 @@ class Data:
         self.device = device
         self.rows = rows  # bundle row index for each local row
         self.mert = bundle['mert']
+        self._file = open(self.mert.filename, 'rb', buffering=0) if getattr(self.mert, 'filename', None) else None
         self.audio_available = bundle['mert_available'][rows]
         x_meta = bundle['x_metadata'][rows] if x_meta is None else x_meta
         x_summ = bundle['x_summaries'][rows] if x_summ is None else x_summ
@@ -93,14 +95,20 @@ class Data:
                          'x_summaries': torch.from_numpy(x_summ).to(device)}
         self.train, self.val = train_rows, val_rows
         # MERT normalization: per (layer, dim) over observed training windows.
-        observed = rows[train_rows][self.audio_available[train_rows]]
+        observed = np.sort(rows[train_rows][self.audio_available[train_rows]])
         total = np.zeros((13, 768)); squares = np.zeros((13, 768)); count = 0
-        for start in range(0, len(observed), 256):
-            block = np.asarray(self.mert[np.sort(observed[start:start+256])], dtype=np.float64)
-            total += block.sum(axis=(0, 1)); squares += (block*block).sum(axis=(0, 1)); count += len(block)*6
+        for c in np.unique(observed//self.CHUNK):
+            chunk = self._read_chunk(c)
+            sel = observed[observed//self.CHUNK == c]-c*self.CHUNK
+            for start in range(0, len(sel), 256):
+                block = chunk[sel[start:start+256]].astype(np.float64)
+                total += block.sum(axis=(0, 1)); squares += (block*block).sum(axis=(0, 1)); count += len(block)*6
         mean = total/count; scale = np.sqrt(np.maximum(squares/count-mean**2, 1e-10))
         self.audio_mean = torch.from_numpy(mean.astype(np.float32)).to(device)
         self.audio_scale = torch.from_numpy(scale.astype(np.float32)).to(device)
+        self._prenorm = False
+        if self._file is not None:
+            self._use_normalized_cache(bundle['mert_available'], mean.astype(np.float32), scale.astype(np.float32))
         lyrics = bundle['lyric_vectors'][rows].astype(np.float32)
         low = bundle['lyric_low_risk'][rows]; broad = bundle['lyric_available'][rows]
         fit = train_rows[low[train_rows]]
@@ -111,6 +119,49 @@ class Data:
         self.audio_mask = torch.from_numpy(self.audio_available).to(device)
 
     CHUNK = 2048  # bundle rows per contiguous read (~245 MB of float16 MERT)
+
+    def _use_normalized_cache(self, available, mean, scale):
+        """Normalize every bundle row once (train statistics, clamp to +-10, zero rows
+        without audio) into an fp16 file next to mert.npy, then stream from it.
+        Broadcast normalization on MPS cost ~0.3 s per 512-row batch; this removes it.
+        The cache key covers the statistics and the raw file's size and mtime, so a
+        rebuilt bundle or a different split gets its own cache. Values differ from
+        on-the-fly normalization only by fp16 rounding (relative error <= 2^-11)."""
+        raw = Path(self.mert.filename); st = raw.stat()
+        key = hashlib.sha256(mean.tobytes()+scale.tobytes()+f'{st.st_size}-{st.st_mtime_ns}'.encode()).hexdigest()[:16]
+        path = raw.with_name(f'mert_norm_{key}.npy')
+        if not path.exists():
+            tmp = path.with_suffix('.tmp.npy')
+            out = np.lib.format.open_memmap(tmp, mode='w+', dtype=np.float16, shape=self.mert.shape)
+            m, s = torch.from_numpy(mean), torch.from_numpy(scale)
+            for c in range((len(self.mert)+self.CHUNK-1)//self.CHUNK):
+                lo = c*self.CHUNK
+                block = ((torch.from_numpy(self._read_chunk(c)).float()-m)/s).clamp_(-10, 10)
+                block[~torch.from_numpy(available[lo:lo+len(block)])] = 0
+                out[lo:lo+len(block)] = block.half().numpy()
+            out.flush(); del out
+            os.replace(tmp, path)
+        self._file.close()
+        self.mert = np.load(path, mmap_mode='r')
+        self._file = open(path, 'rb', buffering=0)
+        self._cache = {}
+        self._prenorm = True
+
+    def _read_chunk(self, c):
+        """Rows [c*CHUNK, (c+1)*CHUNK) as an in-RAM array. A direct read is ~12x faster
+        than page-faulting the memmap (3 GB/s vs 230 MB/s on the M3 SSD)."""
+        stop = min((c+1)*self.CHUNK, len(self.mert))
+        if self._file is None:
+            return np.array(self.mert[c*self.CHUNK:stop])
+        buf = np.empty((stop-c*self.CHUNK,)+self.mert.shape[1:], dtype=self.mert.dtype)
+        self._file.seek(self.mert.offset+c*self.CHUNK*self.mert[0].nbytes)
+        view = memoryview(buf).cast('B'); got = 0
+        while got < len(view):
+            n = self._file.readinto(view[got:])
+            if not n:
+                raise IOError('short read from mert.npy')
+            got += n
+        return buf
 
     def _raw(self, local):
         """float16 MERT rows. Batches inside one or two chunks come from a cached
@@ -126,7 +177,7 @@ class Data:
         for c in chunks:
             if c not in cache:
                 cache = {k: v for k, v in cache.items() if k in chunks}
-                cache[c] = np.ascontiguousarray(self.mert[c*self.CHUNK:(c+1)*self.CHUNK])
+                cache[c] = self._read_chunk(c)
         self._cache = cache
         if len(chunks) == 1:
             return cache[chunks[0]][rows-chunks[0]*self.CHUNK]
@@ -147,6 +198,8 @@ class Data:
         """Normalized MERT block for local row indices (np array)."""
         block = self._raw(local)
         values = torch.from_numpy(block).to(self.device).float()
+        if self._prenorm:
+            return values
         values = ((values-self.audio_mean)/self.audio_scale).clamp(-10, 10)
         return values.masked_fill(~self.audio_mask[torch.as_tensor(local, device=self.device)][:, None, None, None], 0)
 
@@ -327,7 +380,8 @@ def main(args):
     if metrics_path.exists():
         done = {(r['run'], r['seed']) for r in map(json.loads, metrics_path.read_text().splitlines())}
     pred_path = out/'predictions.npz'
-    preds_all = dict(np.load(pred_path)) if pred_path.exists() else {}
+    META = ('rows', 'y', 'artists', 'train', 'val', 'buckets')
+    preds_all = {k: v for k, v in np.load(pred_path, allow_pickle=True).items() if k not in META} if pred_path.exists() else {}
     diag_path = out/'diagnostics.npz'
     diag_all = dict(np.load(diag_path)) if diag_path.exists() else {}
     (out/'config.json').write_text(json.dumps(dict(vars(args), follower_bucket_edges_standardized=edges.tolist(),

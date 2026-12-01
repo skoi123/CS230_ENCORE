@@ -1,0 +1,50 @@
+{
+  "runs": [
+    "summaries_reference",
+    "residual_summaries_full",
+    "metadata_reference",
+    "hitmusicnet",
+    "summaries_mert_reference",
+    "summaries_multimodal_concat",
+    "metadata_multimodal_gated",
+    "residual_metadata_full",
+    "residual_summaries_noadv"
+  ],
+  "seeds": [
+    230,
+    231,
+    232
+  ],
+  "reference": "summaries_reference",
+  "primary": "residual_summaries_full",
+  "checkpoints_sha256": {
+    "summaries_reference_seed230": "cc553efa0566b27db3bd88a489cb7eec66de952977f7e9b1c852c43427880db9",
+    "summaries_reference_seed231": "2b2925e876d12d7fec5c6f7ceec3f9288fa53bb0a7721c4cdd7a55307db27b73",
+    "summaries_reference_seed232": "090395f9d169a1c794dcf5cc23060c6c572177a3facfe89f142bd454c2883f7c",
+    "residual_summaries_full_seed230": "70be091d83800f5cc0ba670af937627b9b11d678775c71a12bc5c8f9f25f9028",
+    "residual_summaries_full_seed231": "03e81eb9427838dfd182841019589c4e4edfe1d6e4656a28de3af42a2b486c11",
+    "residual_summaries_full_seed232": "3a325381e29ca1d2cc7eb3e04282fc42305b61cb715a3e271354d0de45a39f31",
+    "metadata_reference_seed230": "d4160e5c99d5e9e0301998d2732d1ef6465d3989ff85da6820e38741fa44127d",
+    "metadata_reference_seed231": "b734ca2be0a81f33b97786d76f7ae8e7e90a66da262f1e16516899ce339fdd64",
+    "metadata_reference_seed232": "9199ec62c6e2dea125f3b55b27c20f60be2d101daa553b595017622475cdeab1",
+    "hitmusicnet_seed230": "3c368aafa11d16f6e0d16a76529507004e69496f707df67797d18f465c5042f9",
+    "hitmusicnet_seed231": "f7f40bac39a17c41cb8c6ab78c08edd364b3e25149cab3fc8d1fc7c4671a580f",
+    "hitmusicnet_seed232": "5a72e1c3896ad886cd1b291362ba9c71aedbfc0ee80af1f0ba6c1d440c3f0be0",
+    "summaries_mert_reference_seed230": "bdebec82097976e2af0091ade27d67de7a27867174da57b90b6a45a198ec63c6",
+    "summaries_mert_reference_seed231": "ca10ab3de281f17cd253e8d4230e455b41cbc9a283a6a2d75eeac1bc8e15599d",
+    "summaries_mert_reference_seed232": "53d1b223c18ee132b4546e318d60ccb8b8045545737d47652f29c013b4bb5866",
+    "summaries_multimodal_concat_seed230": "81505ece3b1a0419f8b87b7086989369ffa2894df67cffbed352a13a1f45d73d",
+    "summaries_multimodal_concat_seed231": "0327ace7e8126c9159c0974972269fbae7cf2a4706bacb0fb5946c0450b2ce0d",
+    "summaries_multimodal_concat_seed232": "27e352b6cd28028aefadd8b76cedfc8676927f1c3476501c2c8db4f9af12b9a1",
+    "metadata_multimodal_gated_seed230": "9d0a4c3d61069393ef60b3d9ff6507fe564f197df85d9df97159191125af84e2",
+    "metadata_multimodal_gated_seed231": "b8a978001cd4898ea695b3dfd8f7ca61c95e89a5ab864f9fc75ba29f8111b57b",
+    "metadata_multimodal_gated_seed232": "02370659ad071dcaf3cf9e40444b0c181dfee87484b9418a80af3076a43fcd59",
+    "residual_metadata_full_seed230": "989ac9e7cd76e2c60a69425e7a4ac113406fa510ce898376bec798f6bf5d2250",
+    "residual_metadata_full_seed231": "06a917f2b6c72a146b66bf946db03e0619b67643d6ae7eede97ee60e0bda06f3",
+    "residual_metadata_full_seed232": "18b7141f6c32b98049b24831ffa4ef79f5662fdc62653c0d3d1ab9f1d9eb304a",
+    "residual_summaries_noadv_seed230": "9f0956134bea725981096689826324570c451ee5eb6491dadd6b95a0046cbc8c",
+    "residual_summaries_noadv_seed231": "b8e10d30d300018f743388008f1a9631645cca434d7f4baba66f451f9f9b4b51",
+    "residual_summaries_noadv_seed232": "8808714dcce047c8b44857456da83b42d508daa34eaf706ed31b3b0f267c67c0"
+  },
+  "rationale": "Chosen on validation only (Tue Dec 1, 2026). Primary: residual_summaries_full, lowest 3-seed validation MAE (8.202) among all 22 families. Reference: summaries_reference, the strongest non-content baseline (8.394). Others are declared comparators/ablation for the test table; no further model selection on test."
+}

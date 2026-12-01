@@ -1,0 +1,28 @@
+{
+  "runs": [
+    "metadata_reference",
+    "summaries_mert_reference",
+    "residual_summaries_full"
+  ],
+  "seeds": [
+    230,
+    231,
+    232
+  ],
+  "split": "random",
+  "random_seed": 230,
+  "device": "mps",
+  "threads": 4,
+  "out": "encore_random_v1",
+  "save_content": false,
+  "follower_bucket_edges_standardized": [
+    -0.9019809365272522,
+    -0.23853148519992828,
+    0.3307625651359558,
+    0.9192043542861938
+  ],
+  "train_rows": 53626,
+  "validation_rows": 11316,
+  "shared_artists": 4755,
+  "validation_tracks_with_seen_artist": 0.6931778013432308
+}

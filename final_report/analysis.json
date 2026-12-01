@@ -1,0 +1,1014 @@
+{
+  "summary": [
+    {
+      "run": "metadata_reference",
+      "seeds": 3,
+      "mae": 8.8299897596,
+      "mae_sd": 0.0088924236,
+      "rmse": 11.2444874718,
+      "spearman": 0.6988915076,
+      "artist_macro_mae": 8.8616018623,
+      "train_mae": 7.6852542247,
+      "pair_acc": 0.5521880294,
+      "params": 184321,
+      "label": "Metadata MLP"
+    },
+    {
+      "run": "summaries_reference",
+      "seeds": 3,
+      "mae": 8.3944501914,
+      "mae_sd": 0.0198385781,
+      "rmse": 10.681330075,
+      "spearman": 0.7269827843,
+      "artist_macro_mae": 8.4248152535,
+      "train_mae": 7.2918624006,
+      "pair_acc": 0.5459369059,
+      "params": 213505,
+      "label": "Metadata + supplied stats MLP"
+    },
+    {
+      "run": "summaries_mert_reference",
+      "seeds": 3,
+      "mae": 8.3555270113,
+      "mae_sd": 0.023787764,
+      "rmse": 10.5942269086,
+      "spearman": 0.731369395,
+      "artist_macro_mae": 8.351410479,
+      "train_mae": 6.7595309314,
+      "pair_acc": 0.5331595548,
+      "params": 410511,
+      "label": "Metadata + stats + MERT"
+    },
+    {
+      "run": "summaries_multimodal_concat",
+      "seeds": 3,
+      "mae": 8.3749498851,
+      "mae_sd": 0.0328854167,
+      "rmse": 10.6195269701,
+      "spearman": 0.727438323,
+      "artist_macro_mae": 8.4264837392,
+      "train_mae": 6.5876613387,
+      "pair_acc": 0.5731286124,
+      "params": 459919,
+      "label": "Metadata + stats + MERT + lyrics (concat)"
+    },
+    {
+      "run": "residual_summaries_full",
+      "seeds": 3,
+      "mae": 8.2022740323,
+      "mae_sd": 0.0207627577,
+      "rmse": 10.4937703982,
+      "spearman": 0.7362983025,
+      "artist_macro_mae": 8.2790651263,
+      "train_mae": 6.961251925,
+      "pair_acc": 0.5843043684,
+      "params": 544886,
+      "label": "Residual fusion [stats ctx]"
+    },
+    {
+      "run": "residual_summaries_noadv",
+      "seeds": 3,
+      "mae": 8.2115414196,
+      "mae_sd": 0.0131411787,
+      "rmse": 10.51306255,
+      "spearman": 0.7354703903,
+      "artist_macro_mae": 8.2731352681,
+      "train_mae": 6.8837883124,
+      "pair_acc": 0.5809377502,
+      "params": 528113,
+      "label": "Residual fusion [stats ctx], no adversary"
+    },
+    {
+      "run": "residual_summaries_full@lam=0.3",
+      "seeds": 3,
+      "mae": 8.234792047,
+      "mae_sd": 0.0031243385,
+      "rmse": 10.5045269716,
+      "spearman": 0.7356416429,
+      "artist_macro_mae": 8.3024550499,
+      "train_mae": 7.1442017431,
+      "pair_acc": 0.5816622813,
+      "params": 544886,
+      "label": "Residual fusion [stats ctx] (lam=0.3)"
+    },
+    {
+      "run": "residual_summaries_full@lam=1",
+      "seeds": 3,
+      "mae": 8.2928017333,
+      "mae_sd": 0.0029492277,
+      "rmse": 10.5660515747,
+      "spearman": 0.7319013333,
+      "artist_macro_mae": 8.3565876769,
+      "train_mae": 7.2730548876,
+      "pair_acc": 0.5780750353,
+      "params": 544886,
+      "label": "Residual fusion [stats ctx] (lam=1)"
+    },
+    {
+      "run": "residual_summaries_nogate",
+      "seeds": 3,
+      "mae": 8.21227954,
+      "mae_sd": 0.0028543993,
+      "rmse": 10.4915916061,
+      "spearman": 0.7364461804,
+      "artist_macro_mae": 8.2849686482,
+      "train_mae": 6.8492221784,
+      "pair_acc": 0.5787859474,
+      "params": 493461,
+      "label": "Residual fusion [stats ctx], no gate"
+    },
+    {
+      "run": "residual_summaries_full@loss=mse",
+      "seeds": 3,
+      "mae": 8.2251414809,
+      "mae_sd": 0.0110861282,
+      "rmse": 10.512148247,
+      "spearman": 0.7356548094,
+      "artist_macro_mae": 8.2798194224,
+      "train_mae": 6.9977199291,
+      "pair_acc": 0.5838331508,
+      "params": 544886,
+      "label": "Residual fusion [stats ctx] (loss=mse)"
+    },
+    {
+      "run": "residual_summaries_audio_full",
+      "seeds": 3,
+      "mae": 8.2490810251,
+      "mae_sd": 0.0109888854,
+      "rmse": 10.5149976385,
+      "spearman": 0.7358583504,
+      "artist_macro_mae": 8.271517483,
+      "train_mae": 7.1063056373,
+      "pair_acc": 0.5822070416,
+      "params": 479222,
+      "label": "Residual fusion [stats ctx], audio only"
+    },
+    {
+      "run": "residual_summaries_full@pool=fixed",
+      "seeds": 3,
+      "mae": 8.2069506243,
+      "mae_sd": 0.0079706738,
+      "rmse": 10.4976091732,
+      "spearman": 0.7360843225,
+      "artist_macro_mae": 8.2742629085,
+      "train_mae": 7.0412838945,
+      "pair_acc": 0.5811910638,
+      "params": 446325,
+      "label": "Residual fusion [stats ctx] (pool=fixed)"
+    },
+    {
+      "run": "hitmusicnet",
+      "seeds": 3,
+      "mae": 9.2387143294,
+      "mae_sd": 0.0368207317,
+      "rmse": 11.5927970239,
+      "spearman": 0.6652349979,
+      "artist_macro_mae": 9.0934501788,
+      "train_mae": 8.8103879175,
+      "pair_acc": 0.5235826701,
+      "params": 871811,
+      "label": "HitMusicNet-style (AE + MLP)"
+    },
+    {
+      "run": "metadata_mert_reference",
+      "seeds": 3,
+      "mae": 8.4449381138,
+      "mae_sd": 0.0106874144,
+      "rmse": 10.670109275,
+      "spearman": 0.7285366891,
+      "artist_macro_mae": 8.3982271855,
+      "train_mae": 6.9320384901,
+      "pair_acc": 0.5278181808,
+      "params": 381327,
+      "label": "Metadata + MERT"
+    },
+    {
+      "run": "metadata_lyrics",
+      "seeds": 3,
+      "mae": 8.7201477733,
+      "mae_sd": 0.0543361445,
+      "rmse": 11.1562441513,
+      "spearman": 0.7004667983,
+      "artist_macro_mae": 8.7453587281,
+      "train_mae": 7.0651812887,
+      "pair_acc": 0.5519183731,
+      "params": 233857,
+      "label": "Metadata + lyrics"
+    },
+    {
+      "run": "metadata_multimodal_concat",
+      "seeds": 3,
+      "mae": 8.4486487743,
+      "mae_sd": 0.0173782929,
+      "rmse": 10.698405578,
+      "spearman": 0.7263518668,
+      "artist_macro_mae": 8.3855155532,
+      "train_mae": 6.4500169271,
+      "pair_acc": 0.53056922,
+      "params": 430735,
+      "label": "Metadata + MERT + lyrics (concat)"
+    },
+    {
+      "run": "metadata_multimodal_gated",
+      "seeds": 3,
+      "mae": 8.2751272037,
+      "mae_sd": 0.0133787706,
+      "rmse": 10.5370513766,
+      "spearman": 0.7373732828,
+      "artist_macro_mae": 8.2666116389,
+      "train_mae": 7.0495175901,
+      "pair_acc": 0.5505891582,
+      "params": 431771,
+      "label": "Metadata + MERT + lyrics (softmax gate)"
+    },
+    {
+      "run": "residual_metadata_full",
+      "seeds": 3,
+      "mae": 8.2379582377,
+      "mae_sd": 0.018489937,
+      "rmse": 10.5286477076,
+      "spearman": 0.7394832677,
+      "artist_macro_mae": 8.2033380781,
+      "train_mae": 7.3131335287,
+      "pair_acc": 0.5649381425,
+      "params": 508406,
+      "label": "Residual fusion"
+    },
+    {
+      "run": "mert_only",
+      "seeds": 3,
+      "mae": 11.1261516643,
+      "mae_sd": 0.0297127661,
+      "rmse": 13.9442881474,
+      "spearman": 0.4464558541,
+      "artist_macro_mae": 11.0578797575,
+      "train_mae": 9.732712045,
+      "pair_acc": 0.5078499948,
+      "params": 205455,
+      "label": "MERT only"
+    },
+    {
+      "run": "pair_pointwise",
+      "seeds": 3,
+      "mae": 11.1287269627,
+      "mae_sd": 0.144296376,
+      "rmse": 13.9981864776,
+      "spearman": 0.4715901716,
+      "artist_macro_mae": 11.2359762895,
+      "train_mae": 9.6290288104,
+      "pair_acc": 0.5482466892,
+      "params": 254863,
+      "label": "pair_pointwise"
+    },
+    {
+      "run": "pair_pairwise",
+      "seeds": 3,
+      "mae": null,
+      "mae_sd": null,
+      "rmse": null,
+      "spearman": null,
+      "artist_macro_mae": null,
+      "train_mae": null,
+      "pair_acc": 0.5287306542,
+      "params": 254863,
+      "label": "pair_pairwise"
+    },
+    {
+      "run": "pair_joint",
+      "seeds": 3,
+      "mae": 11.4268220521,
+      "mae_sd": 0.2002387166,
+      "rmse": 14.17714041,
+      "spearman": 0.4408983951,
+      "artist_macro_mae": 11.2460309059,
+      "train_mae": 10.5435109945,
+      "pair_acc": 0.5413963294,
+      "params": 254863,
+      "label": "pair_joint"
+    }
+  ],
+  "bootstrap": {
+    "summaries_reference vs metadata_reference": {
+      "delta_mae": 0.41342133959935046,
+      "delta_mae_95pct": [
+        0.1865572091980665,
+        0.6457460838480849
+      ],
+      "delta_artist_macro_mae": 0.4080621012052935,
+      "delta_artist_macro_mae_95pct": [
+        0.2767582617695099,
+        0.5332550910457334
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "summaries_mert_reference vs metadata_reference": {
+      "delta_mae": 0.4624903937791843,
+      "delta_mae_95pct": [
+        0.2698373751066228,
+        0.6530768893665128
+      ],
+      "delta_artist_macro_mae": 0.5150881302742332,
+      "delta_artist_macro_mae_95pct": [
+        0.37262278062429555,
+        0.6603277766040847
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "summaries_multimodal_concat vs metadata_reference": {
+      "delta_mae": 0.47403066054634424,
+      "delta_mae_95pct": [
+        0.2771639897182552,
+        0.6632171724502969
+      ],
+      "delta_artist_macro_mae": 0.43188634670877313,
+      "delta_artist_macro_mae_95pct": [
+        0.2746707982475628,
+        0.5846117457982251
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full vs metadata_reference": {
+      "delta_mae": 0.6450825010605101,
+      "delta_mae_95pct": [
+        0.4170130620662534,
+        0.8841271765616078
+      ],
+      "delta_artist_macro_mae": 0.6040252924427073,
+      "delta_artist_macro_mae_95pct": [
+        0.46494706469726543,
+        0.7416983529013693
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_noadv vs metadata_reference": {
+      "delta_mae": 0.6115684214309147,
+      "delta_mae_95pct": [
+        0.39914062951103796,
+        0.8233724190458391
+      ],
+      "delta_artist_macro_mae": 0.6021819931862495,
+      "delta_artist_macro_mae_95pct": [
+        0.46499374393967774,
+        0.7420717299473918
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full@lam=0.3 vs metadata_reference": {
+      "delta_mae": 0.5990168002436379,
+      "delta_mae_95pct": [
+        0.3721910299119096,
+        0.834554948902506
+      ],
+      "delta_artist_macro_mae": 0.5789076039684764,
+      "delta_artist_macro_mae_95pct": [
+        0.445331231026592,
+        0.7135838533625314
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full@lam=1 vs metadata_reference": {
+      "delta_mae": 0.5408508916674843,
+      "delta_mae_95pct": [
+        0.31938639858303625,
+        0.7706249311158185
+      ],
+      "delta_artist_macro_mae": 0.5105254860155701,
+      "delta_artist_macro_mae_95pct": [
+        0.3792306611710441,
+        0.6414617367070324
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_nogate vs metadata_reference": {
+      "delta_mae": 0.6186202776731219,
+      "delta_mae_95pct": [
+        0.3995538511574881,
+        0.8432457566399577
+      ],
+      "delta_artist_macro_mae": 0.5866358154052961,
+      "delta_artist_macro_mae_95pct": [
+        0.4514464995445097,
+        0.7213958075073414
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full@loss=mse vs metadata_reference": {
+      "delta_mae": 0.597620214999628,
+      "delta_mae_95pct": [
+        0.38585636629366266,
+        0.8190189348029784
+      ],
+      "delta_artist_macro_mae": 0.5911562116568684,
+      "delta_artist_macro_mae_95pct": [
+        0.45799308763937235,
+        0.7229894949296047
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_audio_full vs metadata_reference": {
+      "delta_mae": 0.5804826271917425,
+      "delta_mae_95pct": [
+        0.3646581872404212,
+        0.802612303969006
+      ],
+      "delta_artist_macro_mae": 0.5762296156294536,
+      "delta_artist_macro_mae_95pct": [
+        0.4379814936972326,
+        0.7144490509446808
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full@pool=fixed vs metadata_reference": {
+      "delta_mae": 0.6144987052723307,
+      "delta_mae_95pct": [
+        0.38879846665357115,
+        0.8460907576154346
+      ],
+      "delta_artist_macro_mae": 0.6063613653355844,
+      "delta_artist_macro_mae_95pct": [
+        0.47472747285419536,
+        0.7431848281037675
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "hitmusicnet vs metadata_reference": {
+      "delta_mae": -0.3911506973757429,
+      "delta_mae_95pct": [
+        -0.6532901034126986,
+        -0.13331520165860689
+      ],
+      "delta_artist_macro_mae": -0.189715847024123,
+      "delta_artist_macro_mae_95pct": [
+        -0.351918530747534,
+        -0.025946861877309973
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "metadata_mert_reference vs metadata_reference": {
+      "delta_mae": 0.37512102157414784,
+      "delta_mae_95pct": [
+        0.1466696431683392,
+        0.5966308078165374
+      ],
+      "delta_artist_macro_mae": 0.4627663491289215,
+      "delta_artist_macro_mae_95pct": [
+        0.31409008590498677,
+        0.6094108236028372
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "metadata_lyrics vs metadata_reference": {
+      "delta_mae": 0.04861513436493751,
+      "delta_mae_95pct": [
+        -0.1494830282642556,
+        0.25201708674444784
+      ],
+      "delta_artist_macro_mae": 0.11213151170065053,
+      "delta_artist_macro_mae_95pct": [
+        -0.02335579155483123,
+        0.23675176161345424
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "metadata_multimodal_concat vs metadata_reference": {
+      "delta_mae": 0.36336294843687866,
+      "delta_mae_95pct": [
+        0.14636662788131452,
+        0.5839966191041601
+      ],
+      "delta_artist_macro_mae": 0.4724802500176677,
+      "delta_artist_macro_mae_95pct": [
+        0.3214575877832202,
+        0.6252990785310041
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "metadata_multimodal_gated vs metadata_reference": {
+      "delta_mae": 0.5465315220085459,
+      "delta_mae_95pct": [
+        0.3659404176763457,
+        0.7459875460998688
+      ],
+      "delta_artist_macro_mae": 0.6001593259004525,
+      "delta_artist_macro_mae_95pct": [
+        0.46515807569129664,
+        0.7377765742655333
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_metadata_full vs metadata_reference": {
+      "delta_mae": 0.604111145224492,
+      "delta_mae_95pct": [
+        0.45554118461324694,
+        0.7636005912402293
+      ],
+      "delta_artist_macro_mae": 0.6919540018925157,
+      "delta_artist_macro_mae_95pct": [
+        0.5795701282028352,
+        0.8160693439717506
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "mert_only vs metadata_reference": {
+      "delta_mae": -2.261764719192111,
+      "delta_mae_95pct": [
+        -2.6195210962935507,
+        -1.8904213277863788
+      ],
+      "delta_artist_macro_mae": -2.235195996119396,
+      "delta_artist_macro_mae_95pct": [
+        -2.4602181786509503,
+        -2.017163200858987
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "pair_pointwise vs metadata_reference": {
+      "delta_mae": -2.2448891895573313,
+      "delta_mae_95pct": [
+        -2.6342502079548584,
+        -1.8353761432230202
+      ],
+      "delta_artist_macro_mae": -2.1793410407152023,
+      "delta_artist_macro_mae_95pct": [
+        -2.3925542811521026,
+        -1.9560900335234601
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "pair_pairwise vs metadata_reference": {
+      "delta_mae": -4.03601721311551,
+      "delta_mae_95pct": [
+        -4.906995928130592,
+        -3.331167546444341
+      ],
+      "delta_artist_macro_mae": -2.7640156369735847,
+      "delta_artist_macro_mae_95pct": [
+        -2.976223467756101,
+        -2.5623752668223467
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "pair_joint vs metadata_reference": {
+      "delta_mae": -2.583295656624258,
+      "delta_mae_95pct": [
+        -3.040993402102226,
+        -2.122743538729867
+      ],
+      "delta_artist_macro_mae": -2.302787414858627,
+      "delta_artist_macro_mae_95pct": [
+        -2.518143638467439,
+        -2.083746776263573
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "summaries_mert_reference vs summaries_reference": {
+      "delta_mae": 0.04906905417983378,
+      "delta_mae_95pct": [
+        -0.12008372358120067,
+        0.19663096572329247
+      ],
+      "delta_artist_macro_mae": 0.10702602906893977,
+      "delta_artist_macro_mae_95pct": [
+        0.018436083621790906,
+        0.1941704069215497
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "summaries_multimodal_concat vs summaries_reference": {
+      "delta_mae": 0.06060932094699378,
+      "delta_mae_95pct": [
+        -0.06960215177050114,
+        0.1781826485305998
+      ],
+      "delta_artist_macro_mae": 0.023824245503479672,
+      "delta_artist_macro_mae_95pct": [
+        -0.08047266056497535,
+        0.12787349344364016
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full vs summaries_reference": {
+      "delta_mae": 0.23166116146115964,
+      "delta_mae_95pct": [
+        0.16346196701912885,
+        0.298673515124148
+      ],
+      "delta_artist_macro_mae": 0.19596319123741393,
+      "delta_artist_macro_mae_95pct": [
+        0.11999306560594139,
+        0.2695964983211248
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_noadv vs summaries_reference": {
+      "delta_mae": 0.1981470818315643,
+      "delta_mae_95pct": [
+        0.10933566813052077,
+        0.28092640715865214
+      ],
+      "delta_artist_macro_mae": 0.19411989198095617,
+      "delta_artist_macro_mae_95pct": [
+        0.10966535225552886,
+        0.2773171895192414
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full@lam=0.3 vs summaries_reference": {
+      "delta_mae": 0.18559546064428745,
+      "delta_mae_95pct": [
+        0.12786233224041127,
+        0.2430967800736722
+      ],
+      "delta_artist_macro_mae": 0.170845502763183,
+      "delta_artist_macro_mae_95pct": [
+        0.1050870751890924,
+        0.23852748913455638
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full@lam=1 vs summaries_reference": {
+      "delta_mae": 0.12742955206813386,
+      "delta_mae_95pct": [
+        0.07745248007771653,
+        0.17623374545084858
+      ],
+      "delta_artist_macro_mae": 0.10246338481027664,
+      "delta_artist_macro_mae_95pct": [
+        0.0479580951163421,
+        0.1589267174864167
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_nogate vs summaries_reference": {
+      "delta_mae": 0.20519893807377146,
+      "delta_mae_95pct": [
+        0.13989919403501083,
+        0.2753929443857795
+      ],
+      "delta_artist_macro_mae": 0.17857371420000262,
+      "delta_artist_macro_mae_95pct": [
+        0.10407509036778137,
+        0.2522366041676386
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full@loss=mse vs summaries_reference": {
+      "delta_mae": 0.18419887540027757,
+      "delta_mae_95pct": [
+        0.10359818251293086,
+        0.26383937788414746
+      ],
+      "delta_artist_macro_mae": 0.18309411045157495,
+      "delta_artist_macro_mae_95pct": [
+        0.10411139833475223,
+        0.26286524296293506
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_audio_full vs summaries_reference": {
+      "delta_mae": 0.167061287592392,
+      "delta_mae_95pct": [
+        0.10254342002919192,
+        0.23257515907110055
+      ],
+      "delta_artist_macro_mae": 0.1681675144241602,
+      "delta_artist_macro_mae_95pct": [
+        0.09599900059740026,
+        0.23991570361598794
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full@pool=fixed vs summaries_reference": {
+      "delta_mae": 0.20107736567298024,
+      "delta_mae_95pct": [
+        0.1223221856999563,
+        0.2767078512901254
+      ],
+      "delta_artist_macro_mae": 0.19829926413029098,
+      "delta_artist_macro_mae_95pct": [
+        0.11859972900344187,
+        0.2795768767720177
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full vs summaries_multimodal_concat": {
+      "delta_mae": 0.17105184051416586,
+      "delta_mae_95pct": [
+        0.07052453599274754,
+        0.2901770985493188
+      ],
+      "delta_artist_macro_mae": 0.17213894573393423,
+      "delta_artist_macro_mae_95pct": [
+        0.09164189381702624,
+        0.2572597327267705
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full vs metadata_multimodal_concat": {
+      "delta_mae": 0.28171955262363146,
+      "delta_mae_95pct": [
+        0.13668502214597156,
+        0.42715808352746204
+      ],
+      "delta_artist_macro_mae": 0.13154504242503964,
+      "delta_artist_macro_mae_95pct": [
+        0.0355261025365244,
+        0.2227005486555032
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    },
+    "residual_summaries_full vs summaries_mert_reference": {
+      "delta_mae": 0.18259210728132585,
+      "delta_mae_95pct": [
+        0.036687203855719934,
+        0.348773062265325
+      ],
+      "delta_artist_macro_mae": 0.08893716216847412,
+      "delta_artist_macro_mae_95pct": [
+        0.010769371004621017,
+        0.1648602501194619
+      ],
+      "bootstrap_replicates": 2000,
+      "seed": 230,
+      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+    }
+  },
+  "best_residual": "residual_summaries_full",
+  "quintile_mae": {
+    "metadata_reference": [
+      9.893820331045431,
+      8.43366653902311,
+      8.229956293884559,
+      8.317068486100371,
+      9.365940732419233
+    ],
+    "summaries_reference": [
+      8.249761936623539,
+      7.96973624425577,
+      8.122890034650052,
+      8.309493731411129,
+      9.500234804359867
+    ],
+    "summaries_mert_reference": [
+      8.15521175733483,
+      7.975781269479305,
+      8.134183945642972,
+      8.3323234440504,
+      9.336014729289266
+    ],
+    "summaries_multimodal_concat": [
+      8.157729828199972,
+      7.989473968938732,
+      8.264205462809013,
+      8.256897350205929,
+      9.390044349571328
+    ],
+    "residual_summaries_full": [
+      7.9462822951977445,
+      7.862826564869982,
+      8.04498221874615,
+      8.045993465357434,
+      9.310753483627783
+    ]
+  },
+  "quintile_counts": [
+    2343,
+    2350,
+    2103,
+    2595,
+    1925
+  ],
+  "probe": {
+    "residual_summaries_full": {
+      "probe_accuracy": 0.3094226000708466,
+      "majority_rate": 0.2298087141339001,
+      "validation_songs": 11292
+    },
+    "residual_summaries_noadv": {
+      "probe_accuracy": 0.3158873538788523,
+      "majority_rate": 0.2298087141339001,
+      "validation_songs": 11292
+    },
+    "residual_summaries_full@lam=0.3": {
+      "probe_accuracy": 0.2981756996103436,
+      "majority_rate": 0.2298087141339001,
+      "validation_songs": 11292
+    },
+    "residual_summaries_full@lam=1": {
+      "probe_accuracy": 0.29782146652497343,
+      "majority_rate": 0.2298087141339001,
+      "validation_songs": 11292
+    },
+    "residual_summaries_nogate": {
+      "probe_accuracy": 0.30375487070492385,
+      "majority_rate": 0.2298087141339001,
+      "validation_songs": 11292
+    },
+    "residual_summaries_full@loss=mse": {
+      "probe_accuracy": 0.30844845908607865,
+      "majority_rate": 0.2298087141339001,
+      "validation_songs": 11292
+    },
+    "residual_summaries_audio_full": {
+      "probe_accuracy": 0.29595816344619746,
+      "majority_rate": 0.22974649884772202,
+      "validation_songs": 11282
+    },
+    "residual_summaries_full@pool=fixed": {
+      "probe_accuracy": 0.29879560750974143,
+      "majority_rate": 0.2298087141339001,
+      "validation_songs": 11292
+    },
+    "residual_metadata_full": {
+      "probe_accuracy": 0.2960503010981226,
+      "majority_rate": 0.2298087141339001,
+      "validation_songs": 11292
+    }
+  },
+  "gates": {
+    "residual_summaries_full": [
+      0.5682924588521322,
+      0.5356648166974386,
+      0.4813038508097331,
+      0.48344042897224426,
+      0.481659601132075
+    ],
+    "residual_summaries_noadv": [
+      0.5704646110534668,
+      0.5447195867697397,
+      0.5243484675884247,
+      0.5291838645935059,
+      0.5555050770441691
+    ],
+    "residual_summaries_full@lam=0.3": [
+      0.41066447893778485,
+      0.3786483903725942,
+      0.3566538194815318,
+      0.35514846444129944,
+      0.3666546543439229
+    ],
+    "residual_summaries_full@lam=1": [
+      0.280189444621404,
+      0.25704746941725415,
+      0.2556261271238327,
+      0.2561108469963074,
+      0.26961666345596313
+    ],
+    "residual_summaries_nogate": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "residual_summaries_full@loss=mse": [
+      0.6022921999295553,
+      0.5753487745920817,
+      0.5239337583382925,
+      0.5275422135988871,
+      0.5291248758633932
+    ],
+    "residual_summaries_audio_full": [
+      0.5961362520853678,
+      0.5410918494065603,
+      0.47057342529296875,
+      0.4490901231765747,
+      0.40478289127349854
+    ],
+    "residual_summaries_full@pool=fixed": [
+      0.6397961576779684,
+      0.6001349091529846,
+      0.5330137809117635,
+      0.5290175477663676,
+      0.5060595472653707
+    ],
+    "residual_metadata_full": [
+      0.5623768965403239,
+      0.4493883152802785,
+      0.3943905134995778,
+      0.3689231276512146,
+      0.38607675830523175
+    ]
+  },
+  "adversary_accuracy": {
+    "residual_metadata_full": 0.2649958672806707,
+    "residual_summaries_audio_full": 0.2339715180523548,
+    "residual_summaries_full": 0.2742944857716378,
+    "residual_summaries_full@lam=0.3": 0.240110993033416,
+    "residual_summaries_full@lam=1": 0.2339414334632188,
+    "residual_summaries_full@loss=mse": 0.2827370409729602,
+    "residual_summaries_full@pool=fixed": 0.26960089739048293,
+    "residual_summaries_nogate": 0.27089975203684025
+  },
+  "leakage_gap": {
+    "metadata_reference": {
+      "artist_split_mae": 8.829989759607676,
+      "random_split_mae": 8.334812586026885,
+      "gap": 0.4951771735807906
+    },
+    "summaries_mert_reference": {
+      "artist_split_mae": 8.355527011275333,
+      "random_split_mae": 8.042014617892953,
+      "gap": 0.31351239338238024
+    },
+    "residual_summaries_full": {
+      "artist_split_mae": 8.202274032317245,
+      "random_split_mae": 7.914874053021069,
+      "gap": 0.28739997929617633
+    }
+  },
+  "random_split_config": {
+    "runs": [
+      "metadata_reference",
+      "summaries_mert_reference",
+      "residual_summaries_full"
+    ],
+    "seeds": [
+      230,
+      231,
+      232
+    ],
+    "split": "random",
+    "random_seed": 230,
+    "device": "mps",
+    "threads": 4,
+    "out": "encore_random_v1",
+    "save_content": false,
+    "follower_bucket_edges_standardized": [
+      -0.9019809365272522,
+      -0.23853148519992828,
+      0.3307625651359558,
+      0.9192043542861938
+    ],
+    "train_rows": 53626,
+    "validation_rows": 11316,
+    "shared_artists": 4755,
+    "validation_tracks_with_seen_artist": 0.6931778013432308
+  }
+}

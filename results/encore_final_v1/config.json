@@ -1,0 +1,45 @@
+{
+  "runs": [
+    "metadata_reference",
+    "summaries_reference",
+    "summaries_mert_reference",
+    "summaries_multimodal_concat",
+    "residual_summaries_full",
+    "residual_summaries_noadv",
+    "residual_summaries_full@lam=0.3",
+    "residual_summaries_full@lam=1",
+    "residual_summaries_nogate",
+    "residual_summaries_full@loss=mse",
+    "residual_summaries_audio_full",
+    "residual_summaries_full@pool=fixed",
+    "hitmusicnet",
+    "metadata_mert_reference",
+    "metadata_lyrics",
+    "metadata_multimodal_concat",
+    "metadata_multimodal_gated",
+    "residual_metadata_full",
+    "mert_only",
+    "pair_pointwise",
+    "pair_pairwise",
+    "pair_joint"
+  ],
+  "seeds": [
+    230,
+    231,
+    232
+  ],
+  "split": "artist",
+  "random_seed": 230,
+  "device": "mps",
+  "threads": 4,
+  "out": "encore_final_v1",
+  "save_content": true,
+  "follower_bucket_edges_standardized": [
+    -0.9073813557624817,
+    -0.23872019350528717,
+    0.32235899567604065,
+    0.9210500717163086
+  ],
+  "train_rows": 53626,
+  "validation_rows": 11316
+}

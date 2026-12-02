@@ -10,6 +10,22 @@ from baseline_utils import MetadataEncoder, metrics, paired_artist_bootstrap
 
 
 class BaselineTests(unittest.TestCase):
+    def test_final_encoder_setup_uses_training_rows_only(self):
+        from fit_preprocessing import fit_encoders
+        frame = pd.DataFrame({
+            'artist_id': ['a', 'b', 'c'], 'split': ['train', 'train', 'validation'],
+            'log1p_followers': [1., 3., 1000.], 'release_year': [2000., 2002., 9999.],
+            'genres_json': ['[]']*3, 'feature': [1., 2., 1e20],
+        })
+        metadata, content = fit_encoders(frame, ['feature'])
+        np.testing.assert_allclose(metadata.means_, [2., 2001.])
+        np.testing.assert_allclose(content.means_, [np.log1p([1., 2.]).mean()])
+        changed = frame.copy()
+        changed.loc[2, ['log1p_followers', 'release_year', 'feature']] = -999.
+        new_metadata, new_content = fit_encoders(changed, ['feature'])
+        np.testing.assert_array_equal(metadata.means_, new_metadata.means_)
+        np.testing.assert_array_equal(content.means_, new_content.means_)
+
     def test_train_only_preprocessing_and_unseen_genres(self):
         train = pd.DataFrame({'artist_id': ['a', 'a', 'b'], 'split': ['train']*3,
             'log1p_followers': [1., 1., 4.], 'release_year': [2000., 2001., np.nan],

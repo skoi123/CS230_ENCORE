@@ -34,3 +34,18 @@ __pycache__/
 *.flac
 *.tar.gz
 *.zip
+!/deliverables/ENCORE_code_submission.zip
+# Generated build/runner files
+*.log
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Generated, code-only course hand-in folder
+/submission/
+
+# Local-only archive: datasets/outputs, temporary access links and caches
+/archive/local/

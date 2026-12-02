@@ -21,13 +21,13 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT/'scripts')); sys.path.insert(0, str(ROOT/'scripts/aws'))
+sys.path.insert(0, str(ROOT/'scripts'))
 from artist_pairs import pair_metrics  # noqa: E402
 from baseline_utils import paired_artist_bootstrap  # noqa: E402
 from encore_data import load_bundle, load_test_labels  # noqa: E402
 from encore_train import Data, make_forward, make_model, make_predict, parse, safe  # noqa: E402
 from residual_fusion_models import follower_buckets  # noqa: E402
-from train_mert_heads_worker import score  # noqa: E402
+from evaluation_metrics import score  # noqa: E402
 
 
 def sha(path):
@@ -70,7 +70,7 @@ def score_test(args, out):
         path = out/f'{run_id}.pt'
         if sha(path) != digest:
             raise ValueError('Checkpoint changed after lock: '+run_id)
-        ckpt = torch.load(path, map_location='cpu', weights_only=False)
+        ckpt = torch.load(path, map_location='cpu', weights_only=True)
         family, options = parse(ckpt['run'])
         model = make_model(family, options, data.contexts['x_metadata'].shape[1], data.contexts['x_summaries'].shape[1])
         model.load_state_dict(ckpt['state_dict']); model.to(args.device)

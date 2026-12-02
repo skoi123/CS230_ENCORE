@@ -173,7 +173,7 @@ def fig_pred_actual(folder, run, seed, path):
 
 
 def fig_learning_curve(path):
-    size = pd.read_csv(ROOT/'results/artist_learning_curve_v1/size_summary.csv')
+    size = pd.read_csv(ROOT/'configs/learning_curve.csv')
     fig, ax = plt.subplots(figsize=(3.6, 2.6))
     for family, name in (('metadata', 'Metadata MLP'), ('combined_mert', 'Metadata + stats + MERT')):
         part = size[size.family.eq(family)].sort_values('n_training_tracks')
@@ -184,7 +184,8 @@ def fig_learning_curve(path):
 
 def main(args):
     folder = ROOT/'runs'/args.out
-    figs = ROOT/'final_report/figures'; figs.mkdir(parents=True, exist_ok=True)
+    destination = args.output_dir
+    figs = destination/'figures'; figs.mkdir(parents=True, exist_ok=True)
     df = load_runs(folder)
     table = summary_table(df)
     seed = int(df.seed.min())
@@ -221,7 +222,7 @@ def main(args):
         report['random_split_config'] = json.loads((random/'config.json').read_text())
     if (folder/'test_metrics.json').exists():
         report['test'] = json.loads((folder/'test_metrics.json').read_text())
-    (ROOT/'final_report/analysis.json').write_text(json.dumps(report, indent=2, default=float)+'\n')
+    (destination/'analysis.json').write_text(json.dumps(report, indent=2, default=float)+'\n')
     with pd.option_context('display.width', 200, 'display.max_columns', 20):
         print(table.drop(columns=['label']).round(3))
     print(json.dumps({k: report[k] for k in ('best_residual', 'probe', 'adversary_accuracy')}, indent=1, default=float))
@@ -232,4 +233,6 @@ if __name__ == '__main__':
     p.add_argument('--out', default='encore_final_v1')
     p.add_argument('--random-out', default='encore_random_v1')
     p.add_argument('--skip-tsne', action='store_true')
+    p.add_argument('--output-dir', type=Path, default=ROOT/'final_report',
+                   help='Destination for analysis JSON and figures; use a fresh folder for reproduction')
     main(p.parse_args())

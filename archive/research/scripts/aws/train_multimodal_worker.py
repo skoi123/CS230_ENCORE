@@ -13,18 +13,11 @@ from train_mert_heads_worker import validate_and_assemble,score
 from semantic_artifacts import validate_embeddings
 from mert_models import MertRegressor
 from multimodal_models import MultimodalRegressor
-from residual_fusion_models import ResidualFusionRegressor,follower_buckets,residual_fusion_loss
+from residual_fusion_models import ResidualFusionRegressor,follower_buckets,residual_fusion_loss,residual_spec
 from artist_pairs import ArtistPairSampler,all_artist_pairs,pair_metrics,paired_loss
 OUT=Path('/opt/ml/model'); CODE=Path('/opt/ml/input/data/code')
 DATA=Path('/opt/ml/input/data/data'); TEXT=Path('/opt/ml/input/data/lyrics')
 
-
-def residual_spec(family):
-    """residual_<metadata|summaries>[_audio]_<full|noadv|nogate>: proposal model and its ablations."""
-    parts=family.split('_')
-    if len(parts) not in (3,4) or parts[0]!='residual' or parts[1] not in ('metadata','summaries') or parts[-1] not in ('full','noadv','nogate') or (len(parts)==4 and parts[2]!='audio'):
-        raise ValueError('Unknown residual family: '+family)
-    return dict(summaries=parts[1]=='summaries',use_lyrics=len(parts)==3,gated=parts[-1]!='nogate',adversarial=parts[-1]!='noadv')
 
 
 def make_model(family,metadata_dim,summaries_dim):

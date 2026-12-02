@@ -1,3 +1,7 @@
+# Archived development notes (through November 6, 2026)
+
+Historical notes below do not describe the final submission status. See README.md.
+
 # ENCORE — song popularity from audio, lyrics and artist metadata
 
 Stanford CS230 group project. **Results snapshot: November 6, 2026.**

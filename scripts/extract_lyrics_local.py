@@ -57,7 +57,7 @@ def build_frame():
 
 def check_against_audit(frame):
     """The development part must reproduce the recorded audit counts exactly."""
-    audit = json.loads((ROOT/'reports/semantic_lyrics_audit/summary.json').read_text())['by_split']
+    audit = json.loads((ROOT/'configs/lyric_audit.json').read_text())['by_split']
     for split in ('train', 'validation'):
         part = frame[frame.split.eq(split)]
         got = {'tracks': len(part), 'available': int(part.available.sum()), 'low_risk': int(part.low_risk.sum()),

@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts'));sys.path.insert(0,str(ROOT/'scripts/aws'))
+sys.path.insert(0,str(ROOT/'scripts'))
 from residual_fusion_models import ResidualFusionRegressor,follower_buckets,grad_reverse,residual_fusion_loss
 
 
@@ -96,8 +96,11 @@ class ResidualFusionTests(unittest.TestCase):
         self.assertEqual(follower_buckets(values*3+7,train)[0].tolist(),bucket.tolist())
         with self.assertRaises(ValueError):follower_buckets(values,np.zeros(10,bool))
 
-    def test_worker_family_names_build_the_intended_models(self):
-        from train_multimodal_worker import make_model,residual_spec
+    def test_family_names_build_the_intended_models(self):
+        from encore_train import make_model as factory,parse
+        from residual_fusion_models import residual_spec
+        def make_model(family, metadata_dim, summaries_dim):
+            return factory(family,parse(family)[1],metadata_dim,summaries_dim)
         full=make_model('residual_metadata_full',5,9)
         self.assertEqual((full.context_dim,full.use_audio,full.use_lyrics,full.gated,full.adversarial),(5,True,True,True,True))
         self.assertFalse(make_model('residual_metadata_noadv',5,9).adversarial)

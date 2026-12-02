@@ -17,6 +17,7 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{subcaption}
+\usepackage{placeins}
 
 % Placeholders for numbers that come from runs/encore_final_v1 and final_report/analysis.json.
 \newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
@@ -40,23 +41,19 @@
 \maketitle
 
 \begin{abstract}
-Song-popularity models are usually evaluated on random splits in which the same
-artists appear in training and test data, so it is unclear how much they learn
-about the song rather than the artist. We study Spotify popularity prediction for
-\emph{artists never seen in training}. On 76,298 single-artist tracks from the
-SpotGenTrack dataset, split so that no artist crosses partitions, we combine frozen
-MERT audio representations and multilingual Sentence-BERT lyric embeddings with
-artist metadata in a \emph{gated residual fusion} network: content only corrects a
-metadata prediction, and a gradient-reversal adversary discourages the content
-representation from encoding artist reputation. On 11,356 test songs from 5,038 unseen
-artists, scored once after locking the model on validation, residual fusion lowers MAE
-from 8.99 to 8.91 relative to the strongest content-free baseline (paired artist-bootstrap
-$\Delta = 0.09$, 95\% CI $[0.01, 0.17]$), and by 0.34 $[0.17, 0.51]$ for the artists
-with the fewest followers. Simply concatenating the same content features does not help.
-A random, artist-overlapping split flatters the metadata model by 0.50 MAE but residual
-fusion by only 0.29. The adversary did not measurably remove follower information, and a
-within-artist pairwise objective did not beat pointwise training; we report both as
-negative results.
+We study whether richer audio and lyric features improve Spotify popularity
+prediction for artists absent from training. Our baseline uses artist followers,
+genres and release year, together with the dataset's existing audio and lyric
+statistics. Our model adds MERT audio representations and semantic lyric
+embeddings through a gated correction branch, which learns how much to adjust
+a prediction based on those existing features. On held-out artists, average
+absolute prediction error falls from 8.99 to 8.91 popularity points, roughly a
+one-percent reduction. The improvement is statistically significant in the
+prespecified test comparison, but small in practical terms: both models still
+miss the recorded popularity score by about nine points on average. Gains are
+larger for artists with fewer followers. Simply concatenating the richer features
+does not clearly improve on the baseline, while adversarial and within-artist
+pairwise training offer no clear additional benefit.
 \end{abstract}
 
 % ---------------------------------------------------------------------------
@@ -130,7 +127,7 @@ was $>0.99999$ and the median relative error 0.03\%.}
 \label{sec:methods}
 \textbf{Baselines.} A constant training median; a metadata-only MLP
 ($1374\!\to\!128\!\to\!64\!\to\!1$, ReLU, dropout 0.2); the same MLP on metadata plus
-the supplied audio and lyric statistics (228 dimensions with missingness flags; \emph{stats MLP}), the strongest content-free
+the supplied audio and lyric statistics (228 dimensions with missingness flags; \emph{stats MLP}), the strongest baseline without pretrained content embeddings
 model and our reference for the final comparison; a
 HitMusicNet-style model~\citep{hitmusicnet} (autoencoder pretrained for
 reconstruction, frozen, then an MLP on its 64-d code, on the same leakage-free
@@ -146,8 +143,9 @@ The prediction is
 \[
 \hat{y} = f_m(m) + g(m)\, f_c(h), \qquad g(m) = \sigma(w^\top \psi(m)) \in (0,1),
 \]
-so content only explains what metadata cannot, and the gate can learn when content
-matters. A song with neither modality receives exactly $f_m(m)$. Our primary model uses
+so content adds a learned correction, scaled by the gate. The branches are trained
+jointly; this does not isolate information unexplained by metadata.
+A song with neither modality receives exactly $f_m(m)$. Our primary model uses
 metadata plus supplied statistics as $m$; we also report a metadata-only context. An adversarial head
 $d$ predicts the artist's follower quintile $b$ (training edges) from $h$ through a
 gradient-reversal layer (GRL)~\citep{ganin2015}:
@@ -183,6 +181,7 @@ edges. Audio features are normalized per layer and dimension with training stati
   a 95\% paired artist-bootstrap interval; Q1 $\Delta$ is the same for the lowest follower
   quintile.}
   \label{tab:val}
+  \resizebox{\linewidth}{!}{%
   \begin{tabular}{lcccccc}
     \toprule
     Model & MAE $\downarrow$ & RMSE & Spear. & Pair & $\Delta$ MAE [95\% CI] & Q1 $\Delta$ \\
@@ -209,6 +208,7 @@ edges. Audio features are normalized per layer and dimension with training stati
     \qquad MSE instead of Huber & 8.225\scriptsize{$\pm$.011} & 10.512 & .736 & .584 & $+0.18$ [$0.10$, $0.26$] & $+0.30$ \\
     \bottomrule
   \end{tabular}
+  }
 \end{table}
 
 \textbf{Does content help for unseen artists?} Yes, but only with the right fusion
@@ -297,6 +297,7 @@ before labels were loaded, and the test split was scored once.
   \emph{post-hoc} sensitivity analysis that excludes the 284 tracks credited to
   ``Various Artists'' (\S\ref{sec:discussion}).}
   \label{tab:test}
+  \resizebox{\linewidth}{!}{%
   \begin{tabular}{lcccccc}
     \toprule
     Model & MAE $\downarrow$ & RMSE & Spear. & Artist MAE & Q1 MAE & MAE excl.\ VA \\
@@ -312,6 +313,7 @@ before labels were loaded, and the test split was scored once.
     \qquad no adversary & 8.902\scriptsize{$\pm$.021} & 11.743 & .737 & 8.169 & 8.41 & 8.309 \\
     \bottomrule
   \end{tabular}
+  }
 \end{table}
 
 Table~\ref{tab:test} shows the result. Residual fusion improves on the stats MLP by
@@ -368,9 +370,19 @@ time-stamped popularity labels with pre-release follower counts, filtering place
 and compilation artists, and graph-based splits that keep collaborations.
 
 % ---------------------------------------------------------------------------
+\clearpage
 \section*{Contributions}
-\tbd{Per-member contributions, written by the team.} Both members discussed the
-research question, model design and results.
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{Sahil Koita:} Dataset audit and preprocessing; artist-disjoint
+  splits and baseline models; AWS MERT extraction and cache sharing;
+  regularization and learning-curve analyses; research question and experimental
+  design; interpretation of results; report review and revisions.
+  \item \textbf{Aliya Alsafa:} Residual fusion and adversarial models; semantic
+  lyric and test-audio extraction; final experiments and test evaluation;
+  error analysis and figures; research question and experimental design;
+  interpretation of results; milestone and final-report drafting and revisions.
+\end{itemize}
 
 \section*{Use of AI tools}
 We used Claude (Anthropic) as a coding and writing assistant: it helped implement and
@@ -386,16 +398,18 @@ conclusions are our own, and we checked every reported number against saved outp
 \bibliography{references}
 }
 
+\clearpage
 \appendix
 \section{Additional figures}
 \label{app:figs}
 \begin{figure}[h]
   \centering
   \begin{subfigure}[t]{0.32\linewidth}\centering\fig{pred_vs_actual.pdf}{\linewidth}\caption{Predicted vs.\ observed popularity, residual fusion (validation).}\label{fig:pva}\end{subfigure}\hfill
-  \begin{subfigure}[t]{0.32\linewidth}\centering\fig{learning_curve.pdf}{\linewidth}\caption{Validation MAE vs.\ number of training tracks (artist-grouped subsets).}\end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\linewidth}\centering\fig{learning_curve.pdf}{\linewidth}\caption{Historical training-size experiment: validation MAE on artist-grouped subsets, separate from the final grid.}\end{subfigure}\hfill
   \begin{subfigure}[t]{0.32\linewidth}\centering\fig{tsne.pdf}{\linewidth}\caption{t-SNE of content representation $h$, coloured by follower quintile.}\end{subfigure}
 \end{figure}
 
+\FloatBarrier
 \section{Implementation details}
 \begin{table}[h]
   \centering\small
@@ -420,7 +434,7 @@ when the feature bundle is built. MERT features are streamed from a pre-normaliz
 float16 cache (normalization statistics from training rows only). Test labels sit in a
 separate file that only the scoring script opens, after it has written the hash of the
 test predictions; the lock (\texttt{test\_lock.json}) records checkpoint hashes, and the
-scoring script refuses to run twice. Reproduction commands are in the repository README
-and \texttt{HANDOFF.md}.
+scoring script refuses to run twice. Reproduction commands are included in the code
+submission README.
 
 \end{document}

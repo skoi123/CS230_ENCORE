@@ -10,15 +10,16 @@ Experiments are named   <family>[@option=value,...]   e.g.
     residual_summaries_full@loss=mse
     residual_metadata_full@pool=fixed
     hitmusicnet
-Families are those of aws/train_multimodal_worker.make_model plus
-`summaries_reference` (MLP on metadata + supplied statistics) and `hitmusicnet`.
+Families include metadata/statistics MLPs, frozen content heads, residual fusion,
+`hitmusicnet`, and matched within-artist objectives. See README.md for commands.
 
 Splits: `artist` (locked artist-disjoint train/validation) or `random`
 (development rows re-split uniformly at random with the same sizes; encoders
 refitted on the new training rows) to measure the artist-leakage gap.
 
-Test rows are never touched here unless --final is given with a locked config;
-see final_evaluation.py.
+Only development rows are fitted or scored here. A derived audio cache may
+normalize all feature rows with training statistics; no test labels are loaded.
+Locked test scoring is a separate command in final_evaluation.py.
 """
 import argparse
 import copy
@@ -34,18 +35,18 @@ import torch
 from torch import nn
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT/'scripts')); sys.path.insert(0, str(ROOT/'scripts/aws'))
+sys.path.insert(0, str(ROOT/'scripts'))
 from artist_pairs import ArtistPairSampler, all_artist_pairs, pair_metrics, paired_loss  # noqa: E402
 from encore_data import load_bundle  # noqa: E402
 from hitmusicnet import HitMusicNet, pretrain_autoencoder  # noqa: E402
 from mert_models import MertRegressor  # noqa: E402
 from multimodal_models import MultimodalRegressor  # noqa: E402
-from residual_fusion_models import ResidualFusionRegressor, follower_buckets, residual_fusion_loss  # noqa: E402
-from train_mert_heads_worker import score  # noqa: E402
-from train_multimodal_worker import residual_spec  # noqa: E402
+from residual_fusion_models import ResidualFusionRegressor, follower_buckets, residual_fusion_loss, residual_spec  # noqa: E402
+from evaluation_metrics import score  # noqa: E402
 
-MLP = lambda d: nn.Sequential(nn.Linear(d, 128), nn.ReLU(), nn.Dropout(.2), nn.Linear(128, 64), nn.ReLU(),
-                              nn.Dropout(.2), nn.Linear(64, 1))
+def MLP(d):
+    return nn.Sequential(nn.Linear(d, 128), nn.ReLU(), nn.Dropout(.2),
+                         nn.Linear(128, 64), nn.ReLU(), nn.Dropout(.2), nn.Linear(64, 1))
 
 
 def parse(name):
@@ -53,7 +54,13 @@ def parse(name):
     options = dict(lam=0.1, loss='huber', pool='learned')
     for item in filter(None, opts.split(',')):
         key, value = item.split('=')
+        if key not in options:
+            raise ValueError('Unknown model option: ' + key)
         options[key] = float(value) if key == 'lam' else value
+    if not np.isfinite(options['lam']) or options['lam'] < 0:
+        raise ValueError('lam must be finite and nonnegative')
+    if options['loss'] not in ('huber', 'mse') or options['pool'] not in ('learned', 'fixed'):
+        raise ValueError('Expected loss=huber|mse and pool=learned|fixed')
     return family, options
 
 
@@ -119,6 +126,16 @@ class Data:
         self.audio_mask = torch.from_numpy(self.audio_available).to(device)
 
     CHUNK = 2048  # bundle rows per contiguous read (~245 MB of float16 MERT)
+
+    def close(self):
+        """Release the streaming descriptor without deleting any cached features."""
+        handle = getattr(self, '_file', None)
+        if handle is not None:
+            handle.close()
+            self._file = None
+
+    def __del__(self):
+        self.close()
 
     def _use_normalized_cache(self, available, mean, scale):
         """Normalize every bundle row once (train statistics, clamp to +-10, zero rows
@@ -363,6 +380,8 @@ def main(args):
         assert torch.backends.mps.is_available()
     torch.set_num_threads(args.threads)
     out = ROOT/'runs'/args.out; out.mkdir(parents=True, exist_ok=True)
+    if (out/'test_lock.json').exists():
+        raise ValueError('This run is test-locked; choose a fresh --out directory for reproduction.')
     bundle = load_bundle()
     split_info = {}
     if args.split == 'artist':
@@ -381,6 +400,17 @@ def main(args):
         done = {(r['run'], r['seed']) for r in map(json.loads, metrics_path.read_text().splitlines())}
     pred_path = out/'predictions.npz'
     META = ('rows', 'y', 'artists', 'train', 'val', 'buckets')
+    if done and not pred_path.exists():
+        raise ValueError('Completed fits exist without predictions; restore the original artifacts before resuming.')
+    if pred_path.exists():
+        expected = dict(rows=data.rows, y=y, artists=artists, train=train, val=val, buckets=buckets)
+        with np.load(pred_path, allow_pickle=True) as saved:
+            for key, value in expected.items():
+                if key == 'y':
+                    np.testing.assert_allclose(saved[key], value, rtol=0, atol=0, equal_nan=True,
+                                               err_msg='Resume data changed: '+key)
+                else:
+                    np.testing.assert_array_equal(saved[key], value, err_msg='Resume data changed: '+key)
     preds_all = {k: v for k, v in np.load(pred_path, allow_pickle=True).items() if k not in META} if pred_path.exists() else {}
     diag_path = out/'diagnostics.npz'
     diag_all = dict(np.load(diag_path)) if diag_path.exists() else {}

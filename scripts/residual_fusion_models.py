@@ -29,6 +29,18 @@ FOLLOWER_BUCKETS = 5
 MODALITY_DROPOUT = 0.1
 
 
+def residual_spec(family):
+    """Resolve residual_<metadata|summaries>[_audio]_<full|noadv|nogate>."""
+    parts = family.split('_')
+    if (len(parts) not in (3, 4) or parts[0] != 'residual'
+            or parts[1] not in ('metadata', 'summaries')
+            or parts[-1] not in ('full', 'noadv', 'nogate')
+            or (len(parts) == 4 and parts[2] != 'audio')):
+        raise ValueError('Unknown residual family: ' + family)
+    return dict(summaries=parts[1] == 'summaries', use_lyrics=len(parts) == 3,
+                gated=parts[-1] != 'nogate', adversarial=parts[-1] != 'noadv')
+
+
 class _GradientReversal(torch.autograd.Function):
     @staticmethod
     def forward(ctx, values, coefficient):

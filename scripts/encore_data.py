@@ -14,7 +14,11 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
+import shutil
+import tempfile
+import uuid
 
 import joblib
 import numpy as np
@@ -57,8 +61,10 @@ def load_frame():
         part = frame[frame.split.eq(split)]
         if not part.track_id.is_monotonic_increasing:
             raise ValueError('Row order changed')
-    if set(frame.artist_id[frame.split.eq('train')]) & set(frame.artist_id[frame.split.ne('train')]):
-        raise ValueError('Artist overlap between training and held-out rows')
+    for i, left in enumerate(SPLITS):
+        for right in SPLITS[i+1:]:
+            if set(frame.artist_id[frame.split.eq(left)]) & set(frame.artist_id[frame.split.eq(right)]):
+                raise ValueError(f'Artist overlap between {left} and {right}')
     return frame
 
 
@@ -69,19 +75,32 @@ def encode(frame, metadata_encoder, content_encoder):
     return x_meta, np.concatenate([x_meta, x_content, flags], axis=1)
 
 
-def read_shards(folder, lookup, values, available, expect_device=None):
+def read_shards(folder, lookup, values, available, *, split_sha, model_revision, seen=None):
     """Copy verified shards into the memmap. Returns per-track extraction records."""
     folder = Path(folder)
     summary = json.loads((folder/'extraction_summary.json').read_text())
     if summary['status'] != 'completed':
         raise ValueError(f'{folder}: extraction not completed')
-    if expect_device and summary['device'] != expect_device:
-        raise ValueError(f'{folder}: unexpected device {summary["device"]}')
+    if summary.get('split_manifest_sha256') != split_sha:
+        raise ValueError(f'{folder}: split manifest mismatch')
+    if summary.get('model_revision') != model_revision:
+        raise ValueError(f'{folder}: MERT model revision mismatch')
+    seen = set() if seen is None else seen
     records = []
     for shard in summary['shards']:
+        name = Path(shard['shard'])
+        if name.is_absolute() or '..' in name.parts:
+            raise ValueError('Unsafe shard path')
         raw = (folder/shard['shard']).read_bytes()
         if hashlib.sha256(raw).hexdigest() != shard['sha256']:
             raise ValueError('Shard hash mismatch: '+shard['shard'])
+        for record in shard['records']:
+            track = record['track_id']
+            if track not in lookup or track in seen:
+                raise ValueError('Unknown or duplicate extraction record: '+track)
+            if record['status'] not in ('success', 'failed', 'unavailable_url'):
+                raise ValueError('Unknown extraction status: '+record['status'])
+            seen.add(track)
         good = [r['track_id'] for r in shard['records'] if r['status'] == 'success']
         with np.load(io.BytesIO(raw), allow_pickle=False) as d:
             means = d['layer_chunk_means']
@@ -92,13 +111,45 @@ def read_shards(folder, lookup, values, available, expect_device=None):
                 raise ValueError('Track extracted twice')
             values[rows] = means.astype(np.float16)
             available[rows] = True
-        records.extend(dict(r, source=str(folder.relative_to(ROOT)), device=summary['device']) for r in shard['records'])
+        records.extend(dict(r, source=os.path.relpath(folder, ROOT), device=summary['device']) for r in shard['records'])
     return summary, records
 
 
-def build(args):
-    BUNDLE.mkdir(parents=True, exist_ok=True)
+def validate_features(features, mert):
+    """Check alignment and modality masks without reading the entire audio memmap."""
+    n = len(features['track_ids'])
+    for key, value in features.items():
+        if value.ndim == 0 or len(value) != n:
+            raise ValueError('Feature row count mismatch: '+key)
+    if len(set(features['track_ids'])) != n:
+        raise ValueError('Duplicate feature track IDs')
+    if mert.shape != (n, 6, 13, 768) or features['lyric_vectors'].shape != (n, 384):
+        raise ValueError('Invalid audio or lyric shape')
+    for key in ('x_metadata', 'x_summaries', 'lyric_vectors'):
+        if features[key].ndim != 2 or not np.isfinite(features[key]).all():
+            raise ValueError('Invalid feature matrix: '+key)
+    for key in ('mert_available', 'lyric_available', 'lyric_low_risk', 'lyric_shared_with_training'):
+        if features[key].shape != (n,) or features[key].dtype != np.bool_:
+            raise ValueError('Invalid modality mask: '+key)
+    if np.any(features['lyric_low_risk'] & ~features['lyric_available']):
+        raise ValueError('Low-risk lyrics must be available')
+    split = features['split']
+    if not np.isin(split, SPLITS).all() or any(not np.any(split == s) for s in SPLITS):
+        raise ValueError('Invalid or empty split')
+    for i, left in enumerate(SPLITS):
+        for right in SPLITS[i+1:]:
+            if set(features['artist_ids'][split == left]) & set(features['artist_ids'][split == right]):
+                raise ValueError('Artist overlap between '+left+' and '+right)
+    y = features['y_development']
+    if not np.isnan(y[split == 'test']).all() or not np.isfinite(y[split != 'test']).all():
+        raise ValueError('Invalid development labels or exposed test labels')
+
+
+def write_bundle(args, destination):
+    """Write only to a fresh staging directory; publication happens in build()."""
     frame = load_frame()
+    split_sha = sha(ROOT/'data/processed/split_manifest.csv')
+    model_revision = json.loads((ROOT/'configs/mert_model.json').read_text())['model_revision']
     metadata_encoder = joblib.load(ROOT/'runs/metadata_baselines_v1/models/metadata_encoder.joblib')
     content_encoder = joblib.load(ROOT/'runs/content_baselines_v1/models/content_encoder.joblib')
     x_meta, x_summaries = encode(frame, metadata_encoder, content_encoder)
@@ -106,19 +157,35 @@ def build(args):
     lookup = {t: i for i, t in enumerate(ids)}
 
     lyrics = np.load(ROOT/'data/processed/semantic_lyrics_all_v1/embeddings.npz', allow_pickle=False)
+    from download_lyric_model import REVISION
+    lyric_summary = json.loads((ROOT/'data/processed/semantic_lyrics_all_v1/extraction_summary.json').read_text())
+    if (lyric_summary.get('status') != 'completed' or
+            lyric_summary.get('split_manifest_sha256') != split_sha or
+            lyric_summary.get('model_revision') != REVISION or
+            lyric_summary.get('embeddings_sha256') != sha(ROOT/'data/processed/semantic_lyrics_all_v1/embeddings.npz')):
+        raise ValueError('Lyric provenance mismatch')
+    if len(set(lyrics['track_ids'])) != len(ids) or set(lyrics['track_ids']) != set(ids):
+        raise ValueError('Lyric track IDs do not match the cohort')
     order = pd.Series(np.arange(len(lyrics['track_ids'])), index=lyrics['track_ids']).loc[ids].to_numpy()
     np.testing.assert_array_equal(lyrics['track_ids'][order], ids)
+    np.testing.assert_array_equal(lyrics['artist_ids'][order], frame.artist_id.to_numpy())
+    np.testing.assert_array_equal(lyrics['split'][order], frame.split.to_numpy())
 
-    values = np.lib.format.open_memmap(BUNDLE/'mert.npy', mode='w+', dtype=np.float16, shape=(len(ids), 6, 13, 768))
+    values = np.lib.format.open_memmap(destination/'mert.npy', mode='w+', dtype=np.float16, shape=(len(ids), 6, 13, 768))
+    values[:] = 0
     available = np.zeros(len(ids), dtype=bool)
     sources = {}
+    seen = set()
     for folder in args.mert:
-        summary, records = read_shards(ROOT/folder, lookup, values, available)
-        sources[folder] = {k: summary[k] for k in ('device', 'precision', 'model_revision', 'success', 'failed',
+        summary, records = read_shards(ROOT/folder, lookup, values, available,
+                                       split_sha=split_sha, model_revision=model_revision, seen=seen)
+        sources[str(folder)] = {k: summary[k] for k in ('device', 'precision', 'model_revision', 'success', 'failed',
                                                     'input_manifest_sha256', 'split_manifest_sha256') if k in summary}
     values.flush()
+    if seen != set(ids):
+        raise ValueError('MERT extraction records do not cover the full cohort (failed downloads must be recorded)')
     split = frame.split.to_numpy('<U10')
-    np.savez(BUNDLE/'features.npz', track_ids=ids, artist_ids=frame.artist_id.to_numpy('<U22'),
+    np.savez(destination/'features.npz', track_ids=ids, artist_ids=frame.artist_id.to_numpy('<U22'),
              album_ids=frame.album_id.fillna('').to_numpy('<U22'), split=split,
              x_metadata=x_meta.astype(np.float32), x_summaries=x_summaries.astype(np.float32),
              followers=frame.followers.to_numpy(np.float64), release_year=frame.release_year.to_numpy(np.float64),
@@ -129,20 +196,57 @@ def build(args):
              y_development=np.where(split == 'test', np.nan, frame.popularity.to_numpy(np.float32)).astype(np.float32))
     # Test labels live apart so development code cannot read them by accident.
     test = split == 'test'
-    np.savez(BUNDLE/'test_labels.npz', track_ids=ids[test], y=frame.popularity.to_numpy(np.float32)[test])
+    np.savez(destination/'test_labels.npz', track_ids=ids[test], y=frame.popularity.to_numpy(np.float32)[test])
+    with np.load(destination/'features.npz', allow_pickle=False) as features:
+        validate_features(features, values)
+    del values
     manifest = {
         'rows': {s: int((split == s).sum()) for s in SPLITS},
         'mert_available': {s: int(available[split == s].sum()) for s in SPLITS},
         'lyric_low_risk': {s: int(lyrics['low_risk'][order][split == s].sum()) for s in SPLITS},
         'metadata_dim': int(x_meta.shape[1]), 'summaries_dim': int(x_summaries.shape[1]),
         'mert_sources': sources,
-        'features_sha256': sha(BUNDLE/'features.npz'),
+        'features_sha256': sha(destination/'features.npz'),
+        'mert_sha256': sha(destination/'mert.npy'),
+        'split_manifest_sha256': split_sha,
+        'lyric_model_revision': REVISION,
         'metadata_encoder_sha256': sha(ROOT/'runs/metadata_baselines_v1/models/metadata_encoder.joblib'),
         'content_encoder_sha256': sha(ROOT/'runs/content_baselines_v1/models/content_encoder.joblib'),
         'lyrics_sha256': sha(ROOT/'data/processed/semantic_lyrics_all_v1/embeddings.npz'),
     }
-    (BUNDLE/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    (destination/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print(json.dumps(manifest, indent=2))
+
+
+def build(args):
+    if Path(args.output).is_symlink():
+        raise ValueError('Bundle destination must not be a symlink')
+    destination = Path(args.output).resolve()
+    if destination.exists() and not args.replace:
+        raise FileExistsError('Bundle already exists; choose a fresh --output or explicitly use --replace.')
+    if destination.is_symlink() or (destination.exists() and not destination.is_dir()):
+        raise ValueError('Bundle destination must be a directory')
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix='.'+destination.name+'-build-', dir=destination.parent))
+    backup = None
+    try:
+        write_bundle(args, staging)
+        if destination.exists():
+            if not args.replace:
+                raise FileExistsError('Bundle destination appeared while building')
+            backup = destination.with_name(destination.name+'.backup-'+uuid.uuid4().hex[:12])
+            destination.rename(backup)
+        try:
+            staging.rename(destination)
+        except BaseException:
+            if backup is not None:
+                backup.rename(destination)
+            raise
+        if backup is not None:
+            print('Previous bundle preserved at', backup)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
 
 
 def load_bundle():
@@ -161,4 +265,6 @@ def load_test_labels(track_ids):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--mert', nargs='+', required=True, help='Folders with MERT shards + extraction_summary.json')
+    p.add_argument('--output', type=Path, default=BUNDLE, help='Fresh bundle directory')
+    p.add_argument('--replace', action='store_true', help='Replace only after a successful build; retain a backup')
     build(p.parse_args())

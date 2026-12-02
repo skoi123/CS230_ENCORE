@@ -44,6 +44,18 @@ def lock(args, out):
     print('Locked', len(checkpoints), 'checkpoints')
 
 
+TEST_INTERPRETATION = ('Held-out test interval (paired artist bootstrap, seed-230 models), for models locked '
+                       'on validation before scoring; not adjusted for training randomness.')
+
+
+def relabel_test_intervals(results):
+    """paired_artist_bootstrap() labels its output as a validation interval; these are test intervals."""
+    for entry in results.get('bootstrap_vs_reference', {}).values():
+        entry['interpretation'] = TEST_INTERPRETATION
+        if 'lowest_follower_quintile' in entry:
+            entry['lowest_follower_quintile']['interpretation'] = TEST_INTERPRETATION
+
+
 def score_test(args, out):
     locked = json.loads((out/'test_lock.json').read_text())
     if (out/'test_metrics.json').exists():
@@ -99,6 +111,7 @@ def score_test(args, out):
         low = buckets == 0
         results['bootstrap_vs_reference'][run]['lowest_follower_quintile'] = paired_artist_bootstrap(
             y[low], np.clip(predictions[ref], 0, 100)[low], np.clip(predictions[cand], 0, 100)[low], artists[low])
+    relabel_test_intervals(results)
     (out/'test_metrics.json').write_text(json.dumps(results, indent=2)+'\n')
     print(json.dumps(results['families'], indent=1))
 

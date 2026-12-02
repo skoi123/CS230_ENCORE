@@ -89,7 +89,7 @@
       "train_mae": 7.1442017431,
       "pair_acc": 0.5816622813,
       "params": 544886,
-      "label": "Residual fusion [stats ctx] (lam=0.3)"
+      "label": "Residual fusion [stats ctx] ($\\lambda$=0.3)"
     },
     {
       "run": "residual_summaries_full@lam=1",
@@ -102,7 +102,7 @@
       "train_mae": 7.2730548876,
       "pair_acc": 0.5780750353,
       "params": 544886,
-      "label": "Residual fusion [stats ctx] (lam=1)"
+      "label": "Residual fusion [stats ctx] ($\\lambda$=1)"
     },
     {
       "run": "residual_summaries_nogate",
@@ -1010,5 +1010,943 @@
     "validation_rows": 11316,
     "shared_artists": 4755,
     "validation_tracks_with_seen_artist": 0.6931778013432308
+  },
+  "test": {
+    "receipt": {
+      "test_predictions_sha256": "4bc88ce2d16c7ebf97b8add1bd1053b5353e85c49717d8f48d52545f1517b9d8",
+      "lock_sha256": "c6a20e85c5a1516f2d306b748193368de092d1242cb575b27537210240feef02"
+    },
+    "tracks": 11356,
+    "artists": 5038,
+    "per_run": {
+      "summaries_reference_seed230": {
+        "mae": 8.964184504909051,
+        "rmse": 11.711352669412335,
+        "spearman": 0.733648189962835,
+        "artist_macro_mae": 8.315078617912826,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6257802335949948,
+          "artist_macro_ranking_accuracy": 0.5461776704495506,
+          "difference_mae": 9.010658727759935,
+          "difference_rmse": 12.08261335578741
+        },
+        "mae_by_follower_quintile": [
+          8.708788996348167,
+          7.905328860896311,
+          8.140521281020446,
+          8.481003632577774,
+          11.15881905737669
+        ]
+      },
+      "summaries_reference_seed231": {
+        "mae": 9.036464624986047,
+        "rmse": 11.898076258272342,
+        "spearman": 0.7270376335674372,
+        "artist_macro_mae": 8.35140511795622,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6205908579280504,
+          "artist_macro_ranking_accuracy": 0.544796956004688,
+          "difference_mae": 8.874098245024566,
+          "difference_rmse": 11.99116327181938
+        },
+        "mae_by_follower_quintile": [
+          8.758407707705668,
+          7.934820430794942,
+          8.203452934409087,
+          8.445763450292574,
+          11.372147425012765
+        ]
+      },
+      "summaries_reference_seed232": {
+        "mae": 8.982765543582616,
+        "rmse": 11.829516384284517,
+        "spearman": 0.7305768827085509,
+        "artist_macro_mae": 8.301326382593023,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6180692598927042,
+          "artist_macro_ranking_accuracy": 0.5498531287405318,
+          "difference_mae": 9.045932073901369,
+          "difference_rmse": 12.233854753253993
+        },
+        "mae_by_follower_quintile": [
+          8.717706971576483,
+          7.944641439864476,
+          7.989495846410468,
+          8.406886441189526,
+          11.38788546658391
+        ]
+      },
+      "residual_summaries_full_seed230": {
+        "mae": 8.876556400851323,
+        "rmse": 11.646506255414558,
+        "spearman": 0.7396161259235785,
+        "artist_macro_mae": 8.169425849848382,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6305676153722464,
+          "artist_macro_ranking_accuracy": 0.554163797514087,
+          "difference_mae": 9.006122551479422,
+          "difference_rmse": 12.165531711709804
+        },
+        "mae_by_follower_quintile": [
+          8.367790567842007,
+          7.767110604867973,
+          8.189190526678377,
+          8.32414396781981,
+          11.249309540515492
+        ]
+      },
+      "residual_summaries_full_seed231": {
+        "mae": 8.916439253916913,
+        "rmse": 11.727005210615662,
+        "spearman": 0.7360128042515504,
+        "artist_macro_mae": 8.214943688078511,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6115496498998669,
+          "artist_macro_ranking_accuracy": 0.5630316262185487,
+          "difference_mae": 8.45399984693744,
+          "difference_rmse": 11.685925854390051
+        },
+        "mae_by_follower_quintile": [
+          8.521761320442263,
+          7.805937481909683,
+          8.107030099992732,
+          8.286391432674183,
+          11.362628102347587
+        ]
+      },
+      "residual_summaries_full_seed232": {
+        "mae": 8.9378066603757,
+        "rmse": 11.825634909802655,
+        "spearman": 0.7305490826925639,
+        "artist_macro_mae": 8.159223131968139,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.633608150974287,
+          "artist_macro_ranking_accuracy": 0.5555515508814683,
+          "difference_mae": 9.307231602831276,
+          "difference_rmse": 12.583713865691262
+        },
+        "mae_by_follower_quintile": [
+          8.480458100783025,
+          7.684330343932968,
+          8.265411851990898,
+          8.240386233347166,
+          11.481362704200297
+        ]
+      },
+      "metadata_reference_seed230": {
+        "mae": 10.264563808730053,
+        "rmse": 14.317999265039346,
+        "spearman": 0.5964829766885863,
+        "artist_macro_mae": 8.917893478755982,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.5895715476033855,
+          "artist_macro_ranking_accuracy": 0.5171961849330035,
+          "difference_mae": 6.388422638315298,
+          "difference_rmse": 10.88114985061491
+        },
+        "mae_by_follower_quintile": [
+          10.52202606727579,
+          8.593689038367723,
+          8.998482812525591,
+          8.53807803775694,
+          13.853807493295587
+        ]
+      },
+      "metadata_reference_seed231": {
+        "mae": 10.199851274238418,
+        "rmse": 14.202833805576415,
+        "spearman": 0.6025789759208853,
+        "artist_macro_mae": 8.903284113485856,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.5894692218860091,
+          "artist_macro_ranking_accuracy": 0.5071992808340245,
+          "difference_mae": 6.41078601802491,
+          "difference_rmse": 11.014184571193997
+        },
+        "mae_by_follower_quintile": [
+          10.56234214452833,
+          8.50516294652921,
+          8.85293787750308,
+          8.526561842416958,
+          13.757171024139485
+        ]
+      },
+      "metadata_reference_seed232": {
+        "mae": 10.240013842601178,
+        "rmse": 14.302835982580481,
+        "spearman": 0.6007277498431176,
+        "artist_macro_mae": 8.883470464853882,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.5877735385694864,
+          "artist_macro_ranking_accuracy": 0.5064799852464844,
+          "difference_mae": 6.31486335392227,
+          "difference_rmse": 10.919206667969503
+        },
+        "mae_by_follower_quintile": [
+          10.56425437383292,
+          8.556253854707986,
+          8.891171147088585,
+          8.45620997887592,
+          13.90139618539612
+        ]
+      },
+      "hitmusicnet_seed230": {
+        "mae": 9.967329884885524,
+        "rmse": 13.052411506025823,
+        "spearman": 0.6534129190278082,
+        "artist_macro_mae": 9.015029282442358,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.5877150667309857,
+          "artist_macro_ranking_accuracy": 0.544162135579099,
+          "difference_mae": 9.713160064899023,
+          "difference_rmse": 13.227075324804783
+        },
+        "mae_by_follower_quintile": [
+          9.423224428101427,
+          8.686860674862796,
+          9.571966153670656,
+          9.19878753515008,
+          12.406841535319641
+        ]
+      },
+      "hitmusicnet_seed231": {
+        "mae": 9.894005109660009,
+        "rmse": 12.944599671123127,
+        "spearman": 0.6573005508760587,
+        "artist_macro_mae": 8.983693044482148,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.5893230422897572,
+          "artist_macro_ranking_accuracy": 0.5451827832597339,
+          "difference_mae": 9.694238160242868,
+          "difference_rmse": 13.122215012379801
+        },
+        "mae_by_follower_quintile": [
+          9.338169302321841,
+          8.66980424861318,
+          9.418367434647598,
+          9.257120831177966,
+          12.272605771337494
+        ]
+      },
+      "hitmusicnet_seed232": {
+        "mae": 9.902317040568718,
+        "rmse": 12.818512141203334,
+        "spearman": 0.6613546113314921,
+        "artist_macro_mae": 9.081356784144804,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.5857050972825213,
+          "artist_macro_ranking_accuracy": 0.5466153733320099,
+          "difference_mae": 9.828233251971593,
+          "difference_rmse": 13.220178590542842
+        },
+        "mae_by_follower_quintile": [
+          9.42283234074232,
+          8.786786064445465,
+          9.379889427840835,
+          9.277460661824014,
+          12.16005734745223
+        ]
+      },
+      "summaries_mert_reference_seed230": {
+        "mae": 8.886196078024687,
+        "rmse": 11.59048715870931,
+        "spearman": 0.7410023113672337,
+        "artist_macro_mae": 8.289455837826052,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6196041456533498,
+          "artist_macro_ranking_accuracy": 0.5513732301459189,
+          "difference_mae": 8.24547256641758,
+          "difference_rmse": 11.365251684776887
+        },
+        "mae_by_follower_quintile": [
+          8.356427088283901,
+          7.863257294863876,
+          8.206347409934118,
+          8.356337927479865,
+          11.180163238289044
+        ]
+      },
+      "summaries_mert_reference_seed231": {
+        "mae": 8.961870396880459,
+        "rmse": 11.765585416278252,
+        "spearman": 0.7361060404278088,
+        "artist_macro_mae": 8.296478894723787,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6096858600476546,
+          "artist_macro_ranking_accuracy": 0.55615721894534,
+          "difference_mae": 8.265830141874714,
+          "difference_rmse": 11.434224266750535
+        },
+        "mae_by_follower_quintile": [
+          8.423111006658672,
+          8.015612657376867,
+          8.253768739360433,
+          8.341769386915692,
+          11.28947153873249
+        ]
+      },
+      "summaries_mert_reference_seed232": {
+        "mae": 9.028798410698494,
+        "rmse": 11.783236222951018,
+        "spearman": 0.7328432363599244,
+        "artist_macro_mae": 8.295522645589312,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6076466546799397,
+          "artist_macro_ranking_accuracy": 0.5591636715621374,
+          "difference_mae": 8.247425264599828,
+          "difference_rmse": 11.419743466529468
+        },
+        "mae_by_follower_quintile": [
+          8.315114167817931,
+          8.001105385048941,
+          8.56916672328733,
+          8.390774619026443,
+          11.357820667948506
+        ]
+      },
+      "summaries_multimodal_concat_seed230": {
+        "mae": 9.036327970242072,
+        "rmse": 11.93320417788083,
+        "spearman": 0.726986590595661,
+        "artist_macro_mae": 8.332379562159101,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.5815243608297154,
+          "artist_macro_ranking_accuracy": 0.5600168493734955,
+          "difference_mae": 8.870525165148852,
+          "difference_rmse": 12.409218911913769
+        },
+        "mae_by_follower_quintile": [
+          8.370615461712708,
+          8.00938094244683,
+          8.235194279412804,
+          8.509072903607773,
+          11.552717897727169
+        ]
+      },
+      "summaries_multimodal_concat_seed231": {
+        "mae": 9.086770361013167,
+        "rmse": 12.002030445630918,
+        "spearman": 0.7240075880275061,
+        "artist_macro_mae": 8.29626024845374,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6008200675349735,
+          "artist_macro_ranking_accuracy": 0.5523241400286665,
+          "difference_mae": 8.855556938809627,
+          "difference_rmse": 12.241760655602736
+        },
+        "mae_by_follower_quintile": [
+          8.374313610677008,
+          7.967981582156002,
+          8.371002006930626,
+          8.46886241827364,
+          11.707764545926338
+        ]
+      },
+      "summaries_multimodal_concat_seed232": {
+        "mae": 9.120829882358068,
+        "rmse": 12.11003939770953,
+        "spearman": 0.7173220597377756,
+        "artist_macro_mae": 8.3078200296664,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.5880293528629273,
+          "artist_macro_ranking_accuracy": 0.5590069788485146,
+          "difference_mae": 9.186833104661055,
+          "difference_rmse": 12.747888433116712
+        },
+        "mae_by_follower_quintile": [
+          8.477616092538,
+          7.931519199304653,
+          8.477217487519143,
+          8.352266779785792,
+          11.788599836452528
+        ]
+      },
+      "metadata_multimodal_gated_seed230": {
+        "mae": 9.380933711208815,
+        "rmse": 13.285552091650457,
+        "spearman": 0.6666894343064648,
+        "artist_macro_mae": 8.242912553885075,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.45225774386411144,
+          "artist_macro_ranking_accuracy": 0.5540703142123982,
+          "difference_mae": 10.26049908384746,
+          "difference_rmse": 14.993879669748194
+        },
+        "mae_by_follower_quintile": [
+          8.52498831305903,
+          7.878068188710471,
+          8.193664979434864,
+          8.362289341245237,
+          13.158845591644184
+        ]
+      },
+      "metadata_multimodal_gated_seed231": {
+        "mae": 9.358015560104462,
+        "rmse": 13.192108131224124,
+        "spearman": 0.6691132426093283,
+        "artist_macro_mae": 8.176606532567629,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.46888567293777134,
+          "artist_macro_ranking_accuracy": 0.5463351887041653,
+          "difference_mae": 9.610477879525625,
+          "difference_rmse": 14.164268694780395
+        },
+        "mae_by_follower_quintile": [
+          8.617329467626044,
+          7.830566067697755,
+          8.169235673340612,
+          8.307118911305835,
+          13.086728095648017
+        ]
+      },
+      "metadata_multimodal_gated_seed232": {
+        "mae": 9.376462405649194,
+        "rmse": 13.175279649312591,
+        "spearman": 0.6724595283817155,
+        "artist_macro_mae": 8.210800389147417,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.4642371617769592,
+          "artist_macro_ranking_accuracy": 0.541601827292128,
+          "difference_mae": 10.01902476694431,
+          "difference_rmse": 14.715784378572426
+        },
+        "mae_by_follower_quintile": [
+          8.529604459094037,
+          7.842332056850021,
+          8.31223890516493,
+          8.333094360804793,
+          13.0803197198514
+        ]
+      },
+      "residual_metadata_full_seed230": {
+        "mae": 9.401355202410498,
+        "rmse": 13.266813858939965,
+        "spearman": 0.6685438600762065,
+        "artist_macro_mae": 8.126367064919402,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.4875235714598956,
+          "artist_macro_ranking_accuracy": 0.5455751024911646,
+          "difference_mae": 8.839858220910566,
+          "difference_rmse": 13.177462287616308
+        },
+        "mae_by_follower_quintile": [
+          8.486273776092109,
+          7.756046507188634,
+          8.503974759403764,
+          8.252533003711154,
+          13.181072949192233
+        ]
+      },
+      "residual_metadata_full_seed231": {
+        "mae": 9.38571418696367,
+        "rmse": 13.142301288312447,
+        "spearman": 0.6784812348364354,
+        "artist_macro_mae": 8.148091202487661,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.4866099489833209,
+          "artist_macro_ranking_accuracy": 0.5451485680612396,
+          "difference_mae": 8.520523205510845,
+          "difference_rmse": 12.740830812705253
+        },
+        "mae_by_follower_quintile": [
+          8.638228687542561,
+          7.855763746985723,
+          8.355411395186898,
+          8.282912353229374,
+          13.016957777691283
+        ]
+      },
+      "residual_metadata_full_seed232": {
+        "mae": 9.407679162087597,
+        "rmse": 13.056058538774096,
+        "spearman": 0.6791308807663522,
+        "artist_macro_mae": 8.172495043646549,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.48411027788741245,
+          "artist_macro_ranking_accuracy": 0.5402812590342913,
+          "difference_mae": 8.305202641299406,
+          "difference_rmse": 12.518275520640728
+        },
+        "mae_by_follower_quintile": [
+          8.76224091783399,
+          7.789956735314301,
+          8.499488338734368,
+          8.250080592685718,
+          12.958789190617335
+        ]
+      },
+      "residual_summaries_noadv_seed230": {
+        "mae": 8.882687794906063,
+        "rmse": 11.729946333741973,
+        "spearman": 0.7386464110695884,
+        "artist_macro_mae": 8.167366344684845,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6181935125495184,
+          "artist_macro_ranking_accuracy": 0.5538502173429818,
+          "difference_mae": 8.82951849802476,
+          "difference_rmse": 11.992946053837983
+        },
+        "mae_by_follower_quintile": [
+          8.37484994500519,
+          7.7267476709794165,
+          8.264610630411273,
+          8.312548418228921,
+          11.244287116148357
+        ]
+      },
+      "residual_summaries_noadv_seed231": {
+        "mae": 8.899933611771388,
+        "rmse": 11.698709828071111,
+        "spearman": 0.7389152737615625,
+        "artist_macro_mae": 8.180316919228524,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6101755616950986,
+          "artist_macro_ranking_accuracy": 0.5678861201947506,
+          "difference_mae": 8.238246149847946,
+          "difference_rmse": 11.49891141690186
+        },
+        "mae_by_follower_quintile": [
+          8.446921525795524,
+          7.759214228549275,
+          8.18668731033677,
+          8.280536509479564,
+          11.32513523137835
+        ]
+      },
+      "residual_summaries_noadv_seed232": {
+        "mae": 8.923999774283866,
+        "rmse": 11.799153377935014,
+        "spearman": 0.7321669680580669,
+        "artist_macro_mae": 8.160395374101844,
+        "pairs": {
+          "pairs": 96503,
+          "non_tied_pairs": 68409,
+          "tied_targets": 28094,
+          "ranking_accuracy": 0.6285722638834071,
+          "artist_macro_ranking_accuracy": 0.5600411290549632,
+          "difference_mae": 9.19753483724971,
+          "difference_rmse": 12.41515968887894
+        },
+        "mae_by_follower_quintile": [
+          8.409843732593469,
+          7.6846633271645235,
+          8.294131116247277,
+          8.271303773236934,
+          11.431553693280653
+        ]
+      }
+    },
+    "families": {
+      "summaries_reference": {
+        "seed_mae_mean": 8.994471557825905,
+        "seed_mae_sd": 0.03753501054594654,
+        "seed_ensemble": {
+          "mae": 8.941967513835827,
+          "rmse": 11.750550485408045,
+          "spearman": 0.734293548839516,
+          "artist_macro_mae": 8.26438322327681
+        }
+      },
+      "residual_summaries_full": {
+        "seed_mae_mean": 8.910267438381311,
+        "seed_mae_sd": 0.0310880532231432,
+        "seed_ensemble": {
+          "mae": 8.83856458567062,
+          "rmse": 11.647984330201318,
+          "spearman": 0.7403059122783264,
+          "artist_macro_mae": 8.103079627148265
+        }
+      },
+      "metadata_reference": {
+        "seed_mae_mean": 10.23480964185655,
+        "seed_mae_sd": 0.032668651780040706,
+        "seed_ensemble": {
+          "mae": 10.21594272995602,
+          "rmse": 14.255260144921804,
+          "spearman": 0.6009652294595885,
+          "artist_macro_mae": 8.882074713783144
+        }
+      },
+      "hitmusicnet": {
+        "seed_mae_mean": 9.921217345038084,
+        "seed_mae_sd": 0.040150302579733156,
+        "seed_ensemble": {
+          "mae": 9.851018412921784,
+          "rmse": 12.841651297138807,
+          "spearman": 0.6642155212792745,
+          "artist_macro_mae": 8.951732400929261
+        }
+      },
+      "summaries_mert_reference": {
+        "seed_mae_mean": 8.95895496186788,
+        "seed_mae_sd": 0.0713458558150871,
+        "seed_ensemble": {
+          "mae": 8.85089080657965,
+          "rmse": 11.590454251089284,
+          "spearman": 0.7439638776311813,
+          "artist_macro_mae": 8.17155432477726
+        }
+      },
+      "summaries_multimodal_concat": {
+        "seed_mae_mean": 9.08130940453777,
+        "seed_mae_sd": 0.042514818852190155,
+        "seed_ensemble": {
+          "mae": 8.95113400406755,
+          "rmse": 11.865006444101557,
+          "spearman": 0.7322271639929053,
+          "artist_macro_mae": 8.161521160235939
+        }
+      },
+      "metadata_multimodal_gated": {
+        "seed_mae_mean": 9.371803892320825,
+        "seed_mae_sd": 0.012148527578823709,
+        "seed_ensemble": {
+          "mae": 9.30906286967873,
+          "rmse": 13.149638686312946,
+          "spearman": 0.6729473209542262,
+          "artist_macro_mae": 8.137524038082335
+        }
+      },
+      "residual_metadata_full": {
+        "seed_mae_mean": 9.398249517153921,
+        "seed_mae_sd": 0.011307032932355457,
+        "seed_ensemble": {
+          "mae": 9.3495431456665,
+          "rmse": 13.103013476913649,
+          "spearman": 0.678180447982255,
+          "artist_macro_mae": 8.098644442376607
+        }
+      },
+      "residual_summaries_noadv": {
+        "seed_mae_mean": 8.902207060320437,
+        "seed_mae_sd": 0.020749610508558395,
+        "seed_ensemble": {
+          "mae": 8.821798792051322,
+          "rmse": 11.648684727111213,
+          "spearman": 0.7418684881248808,
+          "artist_macro_mae": 8.079989689848635
+        }
+      }
+    },
+    "bootstrap_vs_reference": {
+      "residual_summaries_full": {
+        "delta_mae": 0.08762810405772856,
+        "delta_mae_95pct": [
+          0.009621910611087406,
+          0.16602615944265925
+        ],
+        "delta_artist_macro_mae": 0.14565276806444397,
+        "delta_artist_macro_mae_95pct": [
+          0.07213350539471934,
+          0.2197385702841284
+        ],
+        "bootstrap_replicates": 2000,
+        "seed": 230,
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
+        "lowest_follower_quintile": {
+          "delta_mae": 0.3409984285061581,
+          "delta_mae_95pct": [
+            0.17186504124880608,
+            0.5143432628424648
+          ],
+          "delta_artist_macro_mae": 0.33932675342328955,
+          "delta_artist_macro_mae_95pct": [
+            0.19226064019606184,
+            0.4897060622289602
+          ],
+          "bootstrap_replicates": 2000,
+          "seed": 230,
+          "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
+        }
+      },
+      "metadata_reference": {
+        "delta_mae": -1.3003793038210008,
+        "delta_mae_95pct": [
+          -2.42999670882175,
+          -0.6159300026967025
+        ],
+        "delta_artist_macro_mae": -0.6028148608431557,
+        "delta_artist_macro_mae_95pct": [
+          -0.7351518523659225,
+          -0.4727203673217018
+        ],
+        "bootstrap_replicates": 2000,
+        "seed": 230,
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
+        "lowest_follower_quintile": {
+          "delta_mae": -1.8132370709276244,
+          "delta_mae_95pct": [
+            -2.2887171556386594,
+            -1.3542554311807786
+          ],
+          "delta_artist_macro_mae": -1.1267960957451242,
+          "delta_artist_macro_mae_95pct": [
+            -1.4255947196619876,
+            -0.8343150692690943
+          ],
+          "bootstrap_replicates": 2000,
+          "seed": 230,
+          "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
+        }
+      },
+      "hitmusicnet": {
+        "delta_mae": -1.003145379976472,
+        "delta_mae_95pct": [
+          -1.4304210227523488,
+          -0.6582025536240306
+        ],
+        "delta_artist_macro_mae": -0.6999506645295313,
+        "delta_artist_macro_mae_95pct": [
+          -0.8096360817097508,
+          -0.5876591017910209
+        ],
+        "bootstrap_replicates": 2000,
+        "seed": 230,
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
+        "lowest_follower_quintile": {
+          "delta_mae": -0.7144354317532621,
+          "delta_mae_95pct": [
+            -0.9206563368886197,
+            -0.5086574365735029
+          ],
+          "delta_artist_macro_mae": -0.7053574111241164,
+          "delta_artist_macro_mae_95pct": [
+            -0.9004597362451304,
+            -0.5112860959284
+          ],
+          "bootstrap_replicates": 2000,
+          "seed": 230,
+          "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
+        }
+      },
+      "summaries_mert_reference": {
+        "delta_mae": 0.07798842688436532,
+        "delta_mae_95pct": [
+          -0.01157341079523477,
+          0.17355138572685325
+        ],
+        "delta_artist_macro_mae": 0.02562278008677384,
+        "delta_artist_macro_mae_95pct": [
+          -0.06423733977428472,
+          0.10648816807064275
+        ],
+        "bootstrap_replicates": 2000,
+        "seed": 230,
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
+        "lowest_follower_quintile": {
+          "delta_mae": 0.3523619080642658,
+          "delta_mae_95pct": [
+            0.1456080602433209,
+            0.5579874865893482
+          ],
+          "delta_artist_macro_mae": 0.296602427840388,
+          "delta_artist_macro_mae_95pct": [
+            0.12246776630857757,
+            0.47032638077575284
+          ],
+          "bootstrap_replicates": 2000,
+          "seed": 230,
+          "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
+        }
+      },
+      "summaries_multimodal_concat": {
+        "delta_mae": -0.0721434653330202,
+        "delta_mae_95pct": [
+          -0.2635542303226447,
+          0.08176549555109064
+        ],
+        "delta_artist_macro_mae": -0.017300944246275523,
+        "delta_artist_macro_mae_95pct": [
+          -0.1125877931671624,
+          0.08318929568801087
+        ],
+        "bootstrap_replicates": 2000,
+        "seed": 230,
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
+        "lowest_follower_quintile": {
+          "delta_mae": 0.33817353463545785,
+          "delta_mae_95pct": [
+            0.1053432710616493,
+            0.5682170241372049
+          ],
+          "delta_artist_macro_mae": 0.27014018688709523,
+          "delta_artist_macro_mae_95pct": [
+            0.07284739340191661,
+            0.46677987746864974
+          ],
+          "bootstrap_replicates": 2000,
+          "seed": 230,
+          "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
+        }
+      },
+      "metadata_multimodal_gated": {
+        "delta_mae": -0.4167492062997633,
+        "delta_mae_95pct": [
+          -1.3877548108083049,
+          0.13995950705709478
+        ],
+        "delta_artist_macro_mae": 0.07216606402775066,
+        "delta_artist_macro_mae_95pct": [
+          -0.02875072551610201,
+          0.17244313387186258
+        ],
+        "bootstrap_replicates": 2000,
+        "seed": 230,
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
+        "lowest_follower_quintile": {
+          "delta_mae": 0.1838006832891357,
+          "delta_mae_95pct": [
+            -0.20119299674595173,
+            0.5274193269431067
+          ],
+          "delta_artist_macro_mae": 0.40959685846886196,
+          "delta_artist_macro_mae_95pct": [
+            0.18704890935285196,
+            0.6347717559055607
+          ],
+          "bootstrap_replicates": 2000,
+          "seed": 230,
+          "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
+        }
+      },
+      "residual_metadata_full": {
+        "delta_mae": -0.4371706975014456,
+        "delta_mae_95pct": [
+          -1.4102477413089607,
+          0.145751659623977
+        ],
+        "delta_artist_macro_mae": 0.18871155299342507,
+        "delta_artist_macro_mae_95pct": [
+          0.0871589802540837,
+          0.2931400000507128
+        ],
+        "bootstrap_replicates": 2000,
+        "seed": 230,
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
+        "lowest_follower_quintile": {
+          "delta_mae": 0.2225152202560579,
+          "delta_mae_95pct": [
+            -0.13237694155099308,
+            0.5407693670319383
+          ],
+          "delta_artist_macro_mae": 0.418781133363228,
+          "delta_artist_macro_mae_95pct": [
+            0.19624776520428996,
+            0.6420461901115434
+          ],
+          "bootstrap_replicates": 2000,
+          "seed": 230,
+          "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
+        }
+      },
+      "residual_summaries_noadv": {
+        "delta_mae": 0.08149671000298919,
+        "delta_mae_95pct": [
+          -0.02812739688704661,
+          0.19009794053279072
+        ],
+        "delta_artist_macro_mae": 0.14771227322797942,
+        "delta_artist_macro_mae_95pct": [
+          0.06506855099276722,
+          0.22950653378201546
+        ],
+        "bootstrap_replicates": 2000,
+        "seed": 230,
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
+        "lowest_follower_quintile": {
+          "delta_mae": 0.3339390513429756,
+          "delta_mae_95pct": [
+            0.13693061951894875,
+            0.5260778337655374
+          ],
+          "delta_artist_macro_mae": 0.3656731757715117,
+          "delta_artist_macro_mae_95pct": [
+            0.20065069406432662,
+            0.5362378453679055
+          ],
+          "bootstrap_replicates": 2000,
+          "seed": 230,
+          "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
+        }
+      }
+    }
   }
 }

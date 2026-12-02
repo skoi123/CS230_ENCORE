@@ -707,7 +707,7 @@
       ],
       "bootstrap_replicates": 2000,
       "seed": 230,
-      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness.",
+      "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
       "lowest_follower_quintile": {
         "delta_mae": 0.3409984285061581,
         "delta_mae_95pct": [
@@ -721,7 +721,7 @@
         ],
         "bootstrap_replicates": 2000,
         "seed": 230,
-        "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
       }
     },
     "metadata_reference": {
@@ -737,7 +737,7 @@
       ],
       "bootstrap_replicates": 2000,
       "seed": 230,
-      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness.",
+      "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
       "lowest_follower_quintile": {
         "delta_mae": -1.8132370709276244,
         "delta_mae_95pct": [
@@ -751,7 +751,7 @@
         ],
         "bootstrap_replicates": 2000,
         "seed": 230,
-        "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
       }
     },
     "hitmusicnet": {
@@ -767,7 +767,7 @@
       ],
       "bootstrap_replicates": 2000,
       "seed": 230,
-      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness.",
+      "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
       "lowest_follower_quintile": {
         "delta_mae": -0.7144354317532621,
         "delta_mae_95pct": [
@@ -781,7 +781,7 @@
         ],
         "bootstrap_replicates": 2000,
         "seed": 230,
-        "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
       }
     },
     "summaries_mert_reference": {
@@ -797,7 +797,7 @@
       ],
       "bootstrap_replicates": 2000,
       "seed": 230,
-      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness.",
+      "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
       "lowest_follower_quintile": {
         "delta_mae": 0.3523619080642658,
         "delta_mae_95pct": [
@@ -811,7 +811,7 @@
         ],
         "bootstrap_replicates": 2000,
         "seed": 230,
-        "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
       }
     },
     "summaries_multimodal_concat": {
@@ -827,7 +827,7 @@
       ],
       "bootstrap_replicates": 2000,
       "seed": 230,
-      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness.",
+      "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
       "lowest_follower_quintile": {
         "delta_mae": 0.33817353463545785,
         "delta_mae_95pct": [
@@ -841,7 +841,7 @@
         ],
         "bootstrap_replicates": 2000,
         "seed": 230,
-        "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
       }
     },
     "metadata_multimodal_gated": {
@@ -857,7 +857,7 @@
       ],
       "bootstrap_replicates": 2000,
       "seed": 230,
-      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness.",
+      "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
       "lowest_follower_quintile": {
         "delta_mae": 0.1838006832891357,
         "delta_mae_95pct": [
@@ -871,7 +871,7 @@
         ],
         "bootstrap_replicates": 2000,
         "seed": 230,
-        "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
       }
     },
     "residual_metadata_full": {
@@ -887,7 +887,7 @@
       ],
       "bootstrap_replicates": 2000,
       "seed": 230,
-      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness.",
+      "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
       "lowest_follower_quintile": {
         "delta_mae": 0.2225152202560579,
         "delta_mae_95pct": [
@@ -901,7 +901,7 @@
         ],
         "bootstrap_replicates": 2000,
         "seed": 230,
-        "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
       }
     },
     "residual_summaries_noadv": {
@@ -917,7 +917,7 @@
       ],
       "bootstrap_replicates": 2000,
       "seed": 230,
-      "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness.",
+      "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness.",
       "lowest_follower_quintile": {
         "delta_mae": 0.3339390513429756,
         "delta_mae_95pct": [
@@ -931,7 +931,7 @@
         ],
         "bootstrap_replicates": 2000,
         "seed": 230,
-        "interpretation": "Exploratory validation interval, conditional on fitted/selected models; not adjusted for model selection or training randomness."
+        "interpretation": "Held-out test interval (paired artist bootstrap, seed-230 models), for models locked on validation before scoring; not adjusted for training randomness."
       }
     }
   }

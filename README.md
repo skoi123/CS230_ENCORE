@@ -2,6 +2,29 @@
 
 **Aliya Alsafa and Sahil Koita**
 
+ENCORE predicts the Spotify popularity score (0–100) for songs by **artists never seen in
+training**. It combines frozen MERT audio representations and multilingual Sentence-BERT lyric
+embeddings with artist metadata in a gated residual fusion model, ŷ = f_m(m) + g(m)·f_c(h).
+
+## Final results
+
+These results use the artist-disjoint SpotGenTrack split: 53,626 train / 11,316 validation /
+11,356 test tracks. Models were locked on validation, and the test set was scored once. Values are
+mean MAE over 3 seeds. Δ is the gain over the stats MLP, with a 95% paired artist-bootstrap interval.
+
+| Model | Val MAE | Test MAE | Test Δ [95% CI] | Test Δ, lowest follower quintile |
+|---|---|---|---|---|
+| Metadata MLP | 8.830 | 10.235 | −1.30 [−2.43, −0.62] | −1.81 |
+| HitMusicNet-style (AE + MLP) | 9.239 | 9.921 | −1.00 [−1.43, −0.66] | −0.71 |
+| Stats MLP (metadata + supplied statistics; reference) | 8.394 | 8.994 | — | — |
+| + MERT (concat) | 8.356 | 8.959 | +0.08 [−0.01, 0.17] | +0.35 |
+| + MERT + lyrics (concat) | 8.375 | 9.081 | −0.07 [−0.26, 0.08] | +0.34 |
+| **Gated residual fusion (ours)** | **8.202** | **8.910** | **+0.09 [0.01, 0.17]** | **+0.34 [0.17, 0.51]** |
+| Residual fusion, no adversary | 8.212 | 8.902 | +0.08 [−0.03, 0.19] | +0.33 |
+
+The full grid, ablations, artist-leakage gap and error analysis are in the report. Exact numbers
+are in `results/encore_final_v1/` and `final_report/analysis.json`.
+
 ## Files to submit
 
 - **Code:** [deliverables/ENCORE_code_submission.zip](deliverables/ENCORE_code_submission.zip)

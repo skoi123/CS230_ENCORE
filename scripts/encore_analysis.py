@@ -20,7 +20,7 @@ import matplotlib  # noqa: E402
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 
-plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False, 'figure.dpi': 150})
+plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False, 'figure.dpi': 150})
 LABELS = {
     'metadata_reference': 'Metadata MLP', 'summaries_reference': 'Metadata + supplied stats MLP',
     'hitmusicnet': 'HitMusicNet-style (AE + MLP)', 'mert_only': 'MERT only',
@@ -40,7 +40,7 @@ def label(run):
         tags = {'full': '', 'noadv': ', no adversary', 'nogate': ', no gate'}[family.split('_')[-1]]
         if '_audio_' in family:
             tags += ', audio only'
-        return base + tags + (f' ({opts})' if opts else '')
+        return base + tags + (' (' + opts.replace('lam=', '$\\lambda$=') + ')' if opts else '')
     return run
 
 
@@ -142,7 +142,7 @@ def fig_quintiles(table, counts, path):
         ax.plot(range(5), values, marker='o', label=label(run))
     ax.set_xticks(range(5)); ax.set_xticklabels([f'Q{q+1}\n(n={c})' for q, c in enumerate(counts)])
     ax.set_xlabel('Artist follower quintile (training edges)'); ax.set_ylabel('Validation MAE')
-    ax.legend(fontsize=6.5, frameon=False)
+    ax.legend(fontsize=8, frameon=False, loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=2)
     fig.savefig(path, bbox_inches='tight'); plt.close(fig)
 
 
@@ -154,7 +154,8 @@ def fig_gates(df, runs, path):
             values = np.mean(np.stack(part.gate_by_bucket.to_list()), axis=0)
             ax.plot(range(1, 6), values, marker='o', label=label(run))
     ax.set_xlabel('Artist follower quintile'); ax.set_ylabel('Mean gate g(m)')
-    ax.set_xticks(range(1, 6)); ax.legend(fontsize=6.5, frameon=False)
+    ax.set_xticks(range(1, 6))
+    ax.legend(fontsize=8, frameon=False, loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=2)
     fig.savefig(path, bbox_inches='tight'); plt.close(fig)
 
 

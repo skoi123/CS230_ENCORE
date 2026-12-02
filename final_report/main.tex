@@ -80,8 +80,10 @@ HitMusicNet~\citep{hitmusicnet} introduced SpotGenTrack and compresses hand-craf
 audio, lyric and metadata features with an autoencoder before an MLP regressor.
 \citet{lyricsmatter} add LLM lyric embeddings, and GAMENet~\citep{gamenet} gates
 between modality experts with temporal engagement features. All three report MAE of
-roughly 0.07--0.09 on $[0,1]$-scaled popularity, but on splits where artists recur,
-so the contribution of song content is confounded with artist identity. Our gate is
+roughly 0.07--0.09 on $[0,1]$-scaled popularity: dividing the original scores by 100
+makes these errors equivalent to 7--9 points on our 0--100 scale. Their splits allow
+artists to recur across training and evaluation, so these results are not directly
+comparable to ours and the contribution of content is confounded with artist identity. Our gate is
 related to gated multimodal units~\citep{arevalo2017gmu}, but acts on a residual over
 a metadata prediction, in the spirit of residual learning~\citep{he2016resnet}.
 Gradient reversal comes from domain adaptation~\citep{ganin2015} and has been used to
@@ -125,14 +127,15 @@ was $>0.99999$ and the median relative error 0.03\%.}
 % ---------------------------------------------------------------------------
 \section{Methods}
 \label{sec:methods}
-\textbf{Baselines.} A constant training median; a metadata-only MLP
-($1374\!\to\!128\!\to\!64\!\to\!1$, ReLU, dropout 0.2); the same MLP on metadata plus
-the supplied audio and lyric statistics (228 dimensions with missingness flags; \emph{stats MLP}), the strongest baseline without pretrained content embeddings
-model and our reference for the final comparison; a
-HitMusicNet-style model~\citep{hitmusicnet} (autoencoder pretrained for
-reconstruction, frozen, then an MLP on its 64-d code, on the same leakage-free
-inputs); and concatenation models that feed pooled MERT and/or lyric vectors with
-metadata into the same MLP, plus a softmax-gated three-branch fusion.
+\textbf{Baselines.} An MLP (multilayer perceptron) is a fully connected neural
+network. The \emph{metadata MLP} predicts popularity from followers, genres,
+release year and missingness flags ($1374\!\to\!128\!\to\!64\!\to\!1$, ReLU,
+dropout 0.2). The \emph{stats MLP} adds 228 dimensions of supplied audio and lyric
+statistics and availability flags, retaining the same hidden layers. It uses no
+MERT or semantic lyric embeddings and is our main reference. Other baselines are
+a constant training median; a HitMusicNet-style model~\citep{hitmusicnet}
+(a frozen autoencoder followed by an MLP on its 64-d code); concatenation models
+combining pooled MERT and/or lyric vectors with metadata; and softmax-gated fusion.
 
 \textbf{Gated residual fusion (proposed).} With metadata $m$ (plus three
 availability flags), audio $a$ and lyrics $\ell$, the content representation is
@@ -156,14 +159,19 @@ gradient-reversal layer (GRL)~\citep{ganin2015}:
 During training each song's audio or lyrics are dropped with probability 0.1. We use
 $\lambda=0.1$ and test $\lambda\in\{0, 0.3, 1\}$.
 
-\textbf{Within-artist objective.} To test whether content ranks songs \emph{within}
-an artist, a content-only network is trained on same-artist pairs with
-$((y_i-y_j)-(s_i-s_j))^2$, which cancels any shared artist intercept, and compared
-with pointwise and joint objectives from identical initializations.
+\textbf{Within-artist objective.} Can content explain why one song is more popular
+than another by the same artist? A content-only network predicts scores $s_i,s_j$
+for same-artist songs and minimizes $((y_i-y_j)-(s_i-s_j))^2$. For example, songs
+with popularity 70 and 50 should have a predicted difference of 20. Differencing
+cancels a shared additive artist effect, but not factors such as release timing
+or promotion. We compare identical initializations under three objectives:
+\emph{pointwise} predicts individual scores, \emph{pairwise} predicts their
+differences, and \emph{joint} minimizes both losses. Evaluation uses held-out artists.
 
 \textbf{Training and evaluation.} All networks use AdamW~\citep{kingma2015adam}
 (lr $3\!\times\!10^{-4}$, weight decay $10^{-3}$, batch 512, $\le$60 epochs) in
-PyTorch~\citep{paszke2019pytorch}, early-stopped on validation MAE (patience 8), with
+PyTorch~\citep{paszke2019pytorch}, early-stopped on validation MAE (artist-macro pair
+accuracy for the three within-artist objectives; patience 8), with
 seeds 230/231/232. We report MAE (primary), RMSE, Spearman, artist-macro MAE (each artist
 weighted equally) and within-artist pair accuracy (fraction of same-artist, non-tied
 song pairs ordered correctly). Differences use 95\% paired bootstrap intervals that
@@ -211,15 +219,18 @@ edges. Audio features are normalized per layer and dimension with training stati
   }
 \end{table}
 
-\textbf{Does content help for unseen artists?} Yes, but only with the right fusion
-(Table~\ref{tab:val}). Adding the supplied audio and lyric statistics to metadata lowers
-validation MAE by 0.44, and in the lowest follower quintile by 1.6. Frozen MERT is
-informative on its own (Spearman 0.45 with no artist information), and adding it to
-metadata by concatenation gives a 0.39 gain over the metadata MLP. Once the supplied
-statistics are present, however, concatenating MERT and lyric vectors adds nothing
-($+0.05$ and $+0.06$, intervals spanning zero), and lyrics alone help little.
-Concatenation also fits training data most closely (train MAE 6.59 vs.\ 7.29 for the stats
-MLP) without improving validation.
+\textbf{Does content help for unseen artists?} Yes, but the improvement is modest
+(Table~\ref{tab:val}). These validation artists were absent from training, although
+their follower counts and other metadata were available to the models. Using metadata
+alone, predictions miss the recorded popularity by about 8.83 points on average.
+Adding the dataset's basic audio and lyric statistics reduces that error to 8.39.
+Song features therefore provide useful information beyond the artist metadata.
+The richer MERT and lyric embeddings do not clearly improve on this stronger baseline
+when simply fed into the same predictor. Using them to make a learned correction
+reduces the error further, to 8.20. This is a small improvement, not an accurate forecast
+of whether a song will become a hit: substantial error remains, and our target is
+recorded popularity rather than future success. Simply adding more features also fits
+the training songs more closely without consistently helping on unseen artists.
 
 \textbf{Residual fusion vs.\ concatenation.} With identical inputs, gated residual fusion
 is the only model whose gain over the stats MLP clearly excludes zero: $+0.23$
@@ -258,37 +269,39 @@ without supervision. Its mean falls from 0.57 for Q1 artists to 0.48 for Q3--Q5
 informative. For the largest artists (Q5) all models are worst (MAE $\approx$ 9.3), and
 content does not help there.
 
-\textbf{Does the adversary remove artist reputation?} Not measurably. We froze each
-model's content representation $h$ on validation songs and trained a fresh logistic
-regression probe to predict follower quintile. Probe accuracy is 31.6\% without the
-adversary, 30.9\% at $\lambda=0.1$ and 29.8\% at $\lambda=1$, against a 23.0\% majority
-rate. Even a strong adversary leaves most of the follower information in $h$, which is
-plausible because audio style, genre and production quality correlate with popularity
-itself. The adversary head's own validation accuracy is near chance (27\%), so the GRL
-fools its own head while a fresh probe still finds the signal. t-SNE plots
-(Appendix~\ref{app:figs}) show no clear follower structure with or without it.
+\textbf{Does the adversary remove artist reputation?} We find little evidence that
+it does. The adversary tries to predict an artist's follower group, while the song
+encoder learns to hide that information. We checked this using a separate classifier,
+trained on the fixed song features and evaluated on unseen validation artists.
+It still identified follower groups about 31\% of the time, versus 32\% without
+adversarial training and 23\% for always guessing the most common group.
+Thus, making the original classifier struggle did not stop another classifier
+recovering follower information. This does not demonstrate removal of artist
+reputation, which followers only partially measure.
 
-\textbf{Within-artist ranking.} A content-only network trained on same-artist pairs with
-an intercept-cancelling loss ranks songs within artists \emph{worse} than the same network
-trained pointwise (pair accuracy 52.9\% vs.\ 54.8\%; joint training 54.1\%), and all
-content-only models stay far below residual fusion (58.4\%). Within-artist popularity
-differences are small and noisy (median absolute difference 4 points), and the pairwise loss
-discards the large between-artist variation that helps the shared encoder learn.
+\textbf{Within-artist ranking.} Accuracy here is the fraction of same-artist song
+pairs ordered correctly on unseen validation artists. Our residual model scores 58.4\%.
+Content-only training to predict differences gives 52.9\%, versus 54.8\% for
+predicting individual scores (54.1\% for both objectives). Thus, pairwise training
+does not help, and even the best model ranks an artist's songs only modestly
+better than chance.
 
-\textbf{The artist-leakage gap.} We retrained three models on a random re-split of the
-same development tracks, in which 69\% of validation songs have their artist in training.
-The metadata MLP improves from 8.83 to 8.33 MAE, the stats + MERT concatenation from 8.36
-to 8.04, and residual fusion from 8.20 to 7.91. Random splits therefore reward
-artist memorization most for metadata models (gap 0.50 vs.\ 0.29). Artist-disjoint
-results, ours included, are not comparable to the MAE of 7--9 points reported on random
-splits in prior work~\citep{hitmusicnet,lyricsmatter,gamenet}.
+\textbf{The artist-leakage gap.} To test whether familiar artists make prediction
+easier, we randomly reshuffled the development songs, keeping the original training
+and validation sizes but allowing artists in both sets. We retrained three models;
+the final test set was untouched. The metadata model's average error fell from 8.83
+to 8.33 points, and residual fusion's from 8.20 to 7.91. This suggests artist overlap
+makes evaluation easier. Reshuffling also changes the evaluated songs, so the gap is
+not purely memorization. Prior random-split results~\citep{hitmusicnet,lyricsmatter,gamenet}
+are therefore not directly comparable to ours.
 
 \subsection{Held-out test evaluation}
 \label{sec:test}
-Before reading test labels we locked, based on validation only, the primary model
-(residual fusion, the lowest validation MAE of all 22 families), the reference (the stats
-MLP) and seven comparators (27 checkpoints, all hashed). Test predictions were hashed
-before labels were loaded, and the test split was scored once.
+We used validation results to choose residual fusion as our main model and the stats
+MLP as its baseline, alongside seven comparison models. We fixed these choices and
+saved their test predictions before comparing them with the actual test popularity
+scores. This kept test results from influencing model selection. Each model was
+evaluated across three training seeds, and the test evaluation was performed once.
 
 \begin{table}[t]
   \centering\small\setlength{\tabcolsep}{3.5pt}
@@ -385,10 +398,9 @@ and compilation artists, and graph-based splits that keep collaborations.
 \end{itemize}
 
 \section*{Use of AI tools}
-We used Claude (Anthropic) as a coding and writing assistant: it helped implement and
-test training, evaluation and analysis code, run experiments, and draft and edit text
-of this report. The research question, model design, experimental choices and
-conclusions are our own, and we checked every reported number against saved outputs.
+We used ChatGPT/Codex and Claude for coding, debugging, research assistance and
+drafting and revising passages. We checked reported results against saved outputs
+and remain responsible for the analysis, interpretation and conclusions.
 
 \section*{References}
 \renewcommand{\bibsection}{}

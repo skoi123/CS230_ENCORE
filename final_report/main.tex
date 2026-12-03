@@ -46,9 +46,10 @@ prediction for artists absent from training. Our baseline uses artist followers,
 genres and release year, together with the dataset's existing audio and lyric
 statistics. Our model adds MERT audio representations and semantic lyric
 embeddings through a gated correction branch, which learns how much to adjust
-a prediction based on those existing features. On held-out artists, average
-absolute prediction error falls from 8.99 to 8.91 popularity points, roughly a
-one-percent reduction. The improvement is statistically significant in the
+a prediction based on those existing features. On held-out test artists, the
+baseline (stats MLP) has an average absolute error of 8.99 popularity points;
+our residual-fusion model reduces this to 8.91, roughly a one-percent reduction.
+The improvement is statistically significant in the
 prespecified test comparison, but small in practical terms: both models still
 miss the recorded popularity score by about nine points on average. Gains are
 larger for artists with fewer followers. Simply concatenating the richer features
@@ -58,37 +59,39 @@ pairwise training offer no clear additional benefit.
 
 % ---------------------------------------------------------------------------
 \section{Introduction}
-Song-popularity models lean heavily on artist metadata and are usually evaluated on
-random splits in which the same artists appear in training and test
-data~\citep{hitmusicnet,lyricsmatter,gamenet}, so it is unclear how much they learn
-about the song itself. We ask: \textbf{how much do audio and lyrics add beyond artist
-reputation for artists never seen in training?} This is the setting that matters
-for new artists, who must be judged on their songs alone.
+Spotify's popularity score ranges from 0 to 100 and primarily reflects play counts
+and how recent those plays are. Predicting audience response could help artists
+prioritize releases or compare AI-generated songs, although our study predicts
+recorded popularity rather than song quality or pre-release success.
 
-The input to our algorithm is a track's 30-second preview clip, its lyrics and
-artist metadata (follower count, release year, genres). We use frozen pretrained
-audio and lyric transformers and a gated residual fusion network to output a
-predicted Spotify popularity score (0--100). Our contributions are:
-(i) a strictly artist-disjoint evaluation, with the random-split leakage gap measured
-directly; (ii) a fusion model in which content only corrects a metadata prediction,
-with adversarial debiasing against artist reputation; and (iii) an analysis of
-\emph{where} content helps, by artist follower count and within artists.
+Prior models often use artist metadata and random song splits, allowing artists
+to appear in both training and test data~\citep{hitmusicnet,lyricsmatter,gamenet}.
+This makes it unclear how much they learn about songs themselves. We ask:
+\textbf{how much do audio and lyrics add beyond artist reputation for artists
+never seen in training?}
+
+Our model uses a track's 30-second preview, lyrics and artist metadata (followers,
+release year, genres), with frozen audio and lyric transformers and a gated residual
+network. Our contributions are: (i) artist-disjoint evaluation and measurement of
+the random-split gap; (ii) a content correction model with optional adversarial
+training; and (iii) analysis of where content helps, by follower count and within artists.
 
 % ---------------------------------------------------------------------------
 \section{Related work}
-HitMusicNet~\citep{hitmusicnet} introduced SpotGenTrack and compresses hand-crafted
-audio, lyric and metadata features with an autoencoder before an MLP regressor.
-\citet{lyricsmatter} add LLM lyric embeddings, and GAMENet~\citep{gamenet} gates
-between modality experts with temporal engagement features. All three report MAE of
-roughly 0.07--0.09 on $[0,1]$-scaled popularity: dividing the original scores by 100
-makes these errors equivalent to 7--9 points on our 0--100 scale. Their splits allow
-artists to recur across training and evaluation, so these results are not directly
-comparable to ours and the contribution of content is confounded with artist identity. Our gate is
-related to gated multimodal units~\citep{arevalo2017gmu}, but acts on a residual over
-a metadata prediction, in the spirit of residual learning~\citep{he2016resnet}.
+HitMusicNet~\citep{hitmusicnet} introduced SpotGenTrack and uses an autoencoder to
+compress audio, lyric and metadata features before predicting popularity.
+\citet{lyricsmatter} add LLM lyric embeddings, while GAMENet~\citep{gamenet}
+combines modality experts with temporal engagement features. Their MAE of roughly
+0.07--0.09 uses popularity divided by 100, equivalent to 7--9 points on our scale.
+Their splits allow artists in both training and evaluation, making the results
+not directly comparable to ours.
+Audio and lyrics suggest an adjustment to the metadata/statistics prediction;
+our gate learns how much of it to add. This combines the weighting idea of gated
+multimodal units~\citep{arevalo2017gmu} with the additive corrections of residual
+learning~\citep{he2016resnet}.
 Gradient reversal comes from domain adaptation~\citep{ganin2015} and has been used to
-remove protected attributes from representations~\citep{zhang2018adversarial}; we use
-it to remove artist reputation. For content we use MERT~\citep{mert}, a self-supervised
+remove protected attributes from representations~\citep{zhang2018adversarial}; we test
+it against follower information. For content we use MERT~\citep{mert}, a self-supervised
 music transformer, and multilingual Sentence-BERT~\citep{sbert}.
 
 % ---------------------------------------------------------------------------
@@ -269,15 +272,15 @@ without supervision. Its mean falls from 0.57 for Q1 artists to 0.48 for Q3--Q5
 informative. For the largest artists (Q5) all models are worst (MAE $\approx$ 9.3), and
 content does not help there.
 
-\textbf{Does the adversary remove artist reputation?} We find little evidence that
-it does. The adversary tries to predict an artist's follower group, while the song
-encoder learns to hide that information. We checked this using a separate classifier,
-trained on the fixed song features and evaluated on unseen validation artists.
-It still identified follower groups about 31\% of the time, versus 32\% without
-adversarial training and 23\% for always guessing the most common group.
-Thus, making the original classifier struggle did not stop another classifier
-recovering follower information. This does not demonstrate removal of artist
-reputation, which followers only partially measure.
+\textbf{Can the content branch learn less about artist fame?} This optional
+experiment tries to make the learned audio-and-lyric features reveal less about
+how established an artist is. We approximate this using followers, dividing artists
+into five groups. An extra training network, called the adversary, guesses the group
+from those features; the song encoder learns to make that guess harder. We then keep
+the features fixed and train a new classifier, testing it on unseen validation
+artists. Its accuracy barely changes: 31\% with adversarial
+training versus 32\% without. The method therefore provides little evidence that
+follower information was removed, and cannot establish independence from artist reputation.
 
 \textbf{Within-artist ranking.} Accuracy here is the fraction of same-artist song
 pairs ordered correctly on unseen validation artists. Our residual model scores 58.4\%.

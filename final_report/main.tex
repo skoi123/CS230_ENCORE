@@ -70,11 +70,14 @@ This makes it unclear how much they learn about songs themselves. We ask:
 \textbf{how much do audio and lyrics add beyond artist reputation for artists
 never seen in training?}
 
-Our model uses a track's 30-second preview, lyrics and artist metadata (followers,
-release year, genres), with frozen audio and lyric transformers and a gated residual
-network. Our contributions are: (i) artist-disjoint evaluation and measurement of
-the random-split gap; (ii) a content correction model with optional adversarial
-training; and (iii) analysis of where content helps, by follower count and within artists.
+The input to our algorithm is a track's 30-second audio preview, its lyrics and artist
+metadata (followers, release year, genres). Frozen pretrained transformers (MERT for
+audio, Sentence-BERT for lyrics) encode the content, and a gated residual network
+outputs a predicted popularity score (0--100). Our contributions are: (i) artist-disjoint
+evaluation and measurement of the random-split gap; (ii) a content correction model with
+optional adversarial training; and (iii) analysis of where content helps, by follower
+count and within artists. On unseen test artists, the model beats the strongest baseline
+by a small but significant margin, about four times larger for the least-followed artists.
 
 % ---------------------------------------------------------------------------
 \section{Related work}
@@ -85,9 +88,8 @@ combines modality experts with temporal engagement features. Their MAE of roughl
 0.07--0.09 uses popularity divided by 100, equivalent to 7--9 points on our scale.
 Their splits allow artists in both training and evaluation, making the results
 not directly comparable to ours.
-Audio and lyrics suggest an adjustment to the metadata/statistics prediction;
-our gate learns how much of it to add. This combines the weighting idea of gated
-multimodal units~\citep{arevalo2017gmu} with the additive corrections of residual
+Our gated correction combines the weighting of gated multimodal
+units~\citep{arevalo2017gmu} with the additive corrections of residual
 learning~\citep{he2016resnet}.
 Gradient reversal comes from domain adaptation~\citep{ganin2015} and has been used to
 remove protected attributes from representations~\citep{zhang2018adversarial}; we test
@@ -167,9 +169,8 @@ than another by the same artist? A content-only network predicts scores $s_i,s_j
 for same-artist songs and minimizes $((y_i-y_j)-(s_i-s_j))^2$. For example, songs
 with popularity 70 and 50 should have a predicted difference of 20. Differencing
 cancels a shared additive artist effect, but not factors such as release timing
-or promotion. We compare identical initializations under three objectives:
-\emph{pointwise} predicts individual scores, \emph{pairwise} predicts their
-differences, and \emph{joint} minimizes both losses. Evaluation uses held-out artists.
+or promotion. From identical initializations we compare \emph{pointwise} (individual
+scores), \emph{pairwise} (differences) and \emph{joint} (both losses) training.
 
 \textbf{Training and evaluation.} All networks use AdamW~\citep{kingma2015adam}
 (lr $3\!\times\!10^{-4}$, weight decay $10^{-3}$, batch 512, $\le$60 epochs) in
@@ -178,8 +179,16 @@ accuracy for the three within-artist objectives; patience 8), with
 seeds 230/231/232. We report MAE (primary), RMSE, Spearman, artist-macro MAE (each artist
 weighted equally) and within-artist pair accuracy (fraction of same-artist, non-tied
 song pairs ordered correctly). Differences use 95\% paired bootstrap intervals that
-resample artists (2,000 replicates, seed-230 models). Follower quintiles use training
-edges. Audio features are normalized per layer and dimension with training statistics.
+resample artists (2,000 replicates, seed-230 models).
+
+\textbf{Hyperparameter and architecture search.} All choices were made on validation.
+The MLP setting was selected from three presets (widths 128--64 or 256--128, dropout
+0.1--0.2, learning rate $3\!\times\!10^{-4}$--$10^{-3}$; MAE 8.83--8.87); ridge
+regression ($\alpha\in\{1,10,100\}$; best 9.50) and gradient-boosted trees (three
+settings; best 9.03) were worse. For the MERT head we compared 13 depth, width, dropout
+($\le$0.4) and weight-decay settings over three seeds. All fell within 8.36--8.44 MAE and
+deeper or wider heads did not help, so we use a shallow head. Fusion choices ($\lambda$,
+gate, pooling, loss, modalities) are ablated in Table~\ref{tab:val}.
 
 % ---------------------------------------------------------------------------
 \section{Experiments and results}
@@ -223,25 +232,20 @@ edges. Audio features are normalized per layer and dimension with training stati
 \end{table}
 
 \textbf{Does content help for unseen artists?} Yes, but the improvement is modest
-(Table~\ref{tab:val}). These validation artists were absent from training, although
-their follower counts and other metadata were available to the models. Using metadata
-alone, predictions miss the recorded popularity by about 8.83 points on average.
-Adding the dataset's basic audio and lyric statistics reduces that error to 8.39.
-Song features therefore provide useful information beyond the artist metadata.
-The richer MERT and lyric embeddings do not clearly improve on this stronger baseline
-when simply fed into the same predictor. Using them to make a learned correction
-reduces the error further, to 8.20. This is a small improvement, not an accurate forecast
-of whether a song will become a hit: substantial error remains, and our target is
-recorded popularity rather than future success. Simply adding more features also fits
-the training songs more closely without consistently helping on unseen artists.
+(Table~\ref{tab:val}). For artists absent from training (but with their metadata
+available), metadata alone misses recorded popularity by 8.83 points on average, and the
+dataset's basic audio and lyric statistics reduce this to 8.39, so song features carry
+information beyond the artist. Feeding the richer MERT and lyric embeddings into the same
+predictor does not clearly improve on this baseline; using them for a learned correction
+reduces the error to 8.20. This is a small gain, not a hit forecast: substantial error
+remains, and the target is recorded rather than future popularity.
 
 \textbf{Residual fusion vs.\ concatenation.} With identical inputs, gated residual fusion
 is the only model whose gain over the stats MLP clearly excludes zero: $+0.23$
 $[0.16, 0.30]$ on validation, against $+0.06$ for concatenation. Training with MSE
 instead of Huber keeps most of the gain ($+0.18$), so the gain comes from the residual
 structure rather than the loss. Residual fusion with a metadata-only context ($+0.19$) also
-beats every concatenation model. It improves within-artist pair accuracy from 54.6\% to
-58.4\%, so content is ordering songs within artists, not only shifting artist means.
+beats every concatenation model.
 
 \textbf{Ablations.} The components around the residual matter much less than the residual
 itself. Removing the gate, replacing learned layer/window pooling by a fixed average,
@@ -272,39 +276,33 @@ without supervision. Its mean falls from 0.57 for Q1 artists to 0.48 for Q3--Q5
 informative. For the largest artists (Q5) all models are worst (MAE $\approx$ 9.3), and
 content does not help there.
 
-\textbf{Can the content branch learn less about artist fame?} This optional
-experiment tries to make the learned audio-and-lyric features reveal less about
-how established an artist is. We approximate this using followers, dividing artists
-into five groups. An extra training network, called the adversary, guesses the group
-from those features; the song encoder learns to make that guess harder. We then keep
-the features fixed and train a new classifier, testing it on unseen validation
-artists. Its accuracy barely changes: 31\% with adversarial
-training versus 32\% without. The method therefore provides little evidence that
-follower information was removed, and cannot establish independence from artist reputation.
+\textbf{Can the content branch learn less about artist fame?} The adversary guesses an
+artist's follower quintile from the content features $h$, and the encoder learns to make
+that guess harder. To test whether it worked, we froze $h$, trained a new logistic-regression
+probe on training songs and tested it on unseen validation artists. Probe accuracy barely
+changes: 31\% with the adversary vs.\ 32\% without (majority class 23\%), so follower
+information was not measurably removed; the method cannot establish independence from
+artist reputation.
 
-\textbf{Within-artist ranking.} Accuracy here is the fraction of same-artist song
-pairs ordered correctly on unseen validation artists. Our residual model scores 58.4\%.
-Content-only training to predict differences gives 52.9\%, versus 54.8\% for
-predicting individual scores (54.1\% for both objectives). Thus, pairwise training
-does not help, and even the best model ranks an artist's songs only modestly
-better than chance.
+\textbf{Within-artist ranking.} On unseen validation artists, residual fusion orders
+58.4\% of same-artist pairs correctly (stats MLP 54.6\%), so content orders songs within
+artists rather than only shifting artist means. Content-only pairwise training gives 52.9\%, versus
+54.8\% pointwise and 54.1\% joint, so pairwise training does not help, and even the best
+model ranks an artist's songs only modestly better than chance.
 
-\textbf{The artist-leakage gap.} To test whether familiar artists make prediction
-easier, we randomly reshuffled the development songs, keeping the original training
-and validation sizes but allowing artists in both sets. We retrained three models;
-the final test set was untouched. The metadata model's average error fell from 8.83
-to 8.33 points, and residual fusion's from 8.20 to 7.91. This suggests artist overlap
-makes evaluation easier. Reshuffling also changes the evaluated songs, so the gap is
-not purely memorization. Prior random-split results~\citep{hitmusicnet,lyricsmatter,gamenet}
-are therefore not directly comparable to ours.
+\textbf{The artist-leakage gap.} We randomly reshuffled the development songs (same
+split sizes, artists now shared; test untouched) and retrained three models. The metadata
+model's error fell from 8.83 to 8.33 and residual fusion's from 8.20 to 7.91, so artist
+overlap makes evaluation easier, though reshuffling also changes the evaluated songs.
+Prior random-split results~\citep{hitmusicnet,lyricsmatter,gamenet} are therefore not
+directly comparable to ours.
 
 \subsection{Held-out test evaluation}
 \label{sec:test}
-We used validation results to choose residual fusion as our main model and the stats
-MLP as its baseline, alongside seven comparison models. We fixed these choices and
-saved their test predictions before comparing them with the actual test popularity
-scores. This kept test results from influencing model selection. Each model was
-evaluated across three training seeds, and the test evaluation was performed once.
+Using validation results only, we locked residual fusion as the main model, the stats MLP
+as its baseline and seven comparison models (three seeds each), and saved their test
+predictions before loading test labels, so test results could not influence model
+selection. The test set was evaluated once.
 
 \begin{table}[t]
   \centering\small\setlength{\tabcolsep}{3.5pt}
@@ -346,29 +344,25 @@ than validation for every model; we trace most of this to a single artist below.
 \section{Discussion and error analysis}
 \label{sec:discussion}
 \textbf{One placeholder artist explains most of the test--validation gap.} A third of
-the error in the top test follower quintile comes from one ``artist'': Spotify's
-\emph{Various Artists} placeholder (434k followers, no genres), credited with 284
-compilation tracks whose mean popularity is 2.6. Residual fusion predicts about 34 for
-them, because the metadata says ``very large artist''. These tracks alone contribute
-about 9\% of all test error and 216 of the 297 zero-popularity test tracks (validation
-has 60). Our single-artist filter should have removed this placeholder
-and did not. We keep the locked numbers as the result and report a post-hoc
-sensitivity analysis (last column of Table~\ref{tab:test}). Without these tracks, test
-MAE (8.42 for the stats MLP, 8.33 for residual fusion) matches validation and the gain is
-unchanged ($+0.097$ $[0.015, 0.173]$). The placeholder hurts most the models whose
-context is only metadata (Q5 MAE $\approx$13 vs.\ 11.3), because follower count
-dominates their prediction. This also illustrates the failure mode of artist reputation
-as a feature.
+the error in the top test follower quintile comes from Spotify's \emph{Various Artists}
+placeholder (434k followers, no genres): 284 compilation tracks with mean popularity 2.6,
+which residual fusion predicts at about 34 because the metadata says ``very large
+artist''. They contribute about 9\% of all test error and 216 of the 297 zero-popularity
+test tracks (validation has 60). Our single-artist filter should have removed this
+placeholder. We keep the locked numbers as the result; in a post-hoc sensitivity analysis
+without these tracks (last column of Table~\ref{tab:test}), test MAE (8.42 stats MLP,
+8.33 residual fusion) matches validation and the gain is unchanged ($+0.097$
+$[0.015, 0.173]$). Models with metadata-only context suffer most (Q5 MAE $\approx$13 vs.\
+11.3), illustrating the failure mode of artist reputation as a feature.
 
 \textbf{Other failure modes and overfitting.} The largest remaining errors are songs with
 popularity 0. Popularity is a single snapshot at collection time, so delisted songs,
 regional releases and duplicates score 0 regardless of content, and no audio model can
 predict them (Appendix, Fig.~\ref{fig:pva}). The models regress toward the mean,
-under-predicting hits and over-predicting obscure tracks of followed artists. Training
-MAE (6.96) is well below validation MAE (8.20) for residual fusion, and early stopping
-selects epoch 8--9 of 16--17. Larger content branches overfit more without helping
-(concat: train 6.59), and the grouped learning curve (Appendix) has not plateaued, so more
-artists, not more parameters, is the likely lever.
+under-predicting hits. Residual fusion's training MAE (6.96) is well below validation
+(8.20; early stopping at epoch 8--9), larger content branches overfit more without
+helping (concat: train 6.59), and the grouped learning curve (Appendix) has not plateaued,
+so more artists, not more parameters, is the likely lever.
 
 \textbf{Limitations.} Followers are measured at the same time as popularity and are
 partly caused by it, so the metadata baseline is optimistic for truly new artists. That
@@ -376,14 +370,18 @@ makes our content gains conservative. MERT is frozen and sees only 30\,s preview
 Development and test audio were extracted on different hardware, though we verified that
 the two agree.
 
-\section{Conclusion and future work}
+\section{Conclusion, Future Work and Code}
 For artists never seen in training, song content adds a small but reliable improvement
-over a strong artist-metadata model. It does so only when content is used to correct
-the metadata prediction rather than being concatenated with it, and the gain is about four
-times larger for the least-followed artists. The adversarial debiasing and pairwise
-objectives did not help. Future work: fine-tuning MERT end-to-end on full tracks,
-time-stamped popularity labels with pre-release follower counts, filtering placeholder
-and compilation artists, and graph-based splits that keep collaborations.
+over a strong artist-metadata model. Gated residual fusion was the best model; the gain
+is about four times larger for the least-followed artists. We believe the residual form
+works because it starts from the strong metadata prediction and only learns a small,
+gated correction, whereas concatenation must relearn the metadata signal from a much
+larger input and overfits. The adversarial debiasing and pairwise objectives did not help.
+With more time and compute we would fine-tune MERT end-to-end on full tracks, use
+time-stamped popularity labels with pre-release follower counts, filter placeholder and
+compilation artists, and use graph-based splits that keep collaborations.
+
+Code is available at: \url{https://github.com/skoi123/CS230_ENCORE}.
 
 % ---------------------------------------------------------------------------
 \clearpage
@@ -400,10 +398,14 @@ and compilation artists, and graph-based splits that keep collaborations.
   interpretation of results; milestone and final-report drafting and revisions.
 \end{itemize}
 
-\section*{Use of AI tools}
-We used ChatGPT/Codex and Claude for coding, debugging, research assistance and
-drafting and revising passages. We checked reported results against saved outputs
-and remain responsible for the analysis, interpretation and conclusions.
+\section*{AI Disclosure}
+We used Claude (Anthropic) and ChatGPT/Codex (OpenAI). Claude helped implement, test and
+debug the final training, evaluation and analysis code, ran the experiments we specified,
+and drafted initial text for several report sections from our saved results, which we then
+revised. Codex assisted with earlier data-preparation, baseline and notebook code. Both
+were used for debugging and technical explanations. The research question, model design
+and experimental choices are our own; we checked every reported number against saved
+outputs and are responsible for the analysis, interpretation and conclusions.
 
 \section*{References}
 \renewcommand{\bibsection}{}

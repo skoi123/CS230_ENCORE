@@ -372,15 +372,13 @@ the two agree.
 
 \section{Conclusion, Future Work and Code}
 For artists never seen in training, song content adds a small but reliable improvement
-over a strong artist-metadata model. Gated residual fusion was the best model; the gain
-is about four times larger for the least-followed artists. We believe the residual form
-works because it starts from the strong metadata prediction and only learns a small,
-gated correction, whereas concatenation must relearn the metadata signal from a much
-larger input and overfits. The adversarial debiasing and pairwise objectives did not help.
-With more time and compute we would fine-tune MERT end-to-end on full tracks, use
-time-stamped popularity labels with pre-release follower counts, filter placeholder and
-compilation artists, and use graph-based splits that keep collaborations.
-
+over a strong artist-metadata model. Gated residual fusion performed best, with gains about
+four times larger for the least-followed artists. We believe it works because it starts
+from the strong metadata prediction and learns only a small gated correction, whereas
+concatenation must relearn the metadata signal from a much larger input and overfits.
+Adversarial debiasing and pairwise objectives did not help. With more time and compute we
+would fine-tune MERT end-to-end on full tracks, use time-stamped labels with pre-release
+follower counts, filter placeholder artists and keep collaborations via graph-based splits.
 Code is available at: \url{https://github.com/skoi123/CS230_ENCORE}.
 
 % ---------------------------------------------------------------------------
@@ -399,13 +397,9 @@ Code is available at: \url{https://github.com/skoi123/CS230_ENCORE}.
 \end{itemize}
 
 \section*{AI Disclosure}
-We used Claude (Anthropic) and ChatGPT/Codex (OpenAI). Claude helped implement, test and
-debug the final training, evaluation and analysis code, ran the experiments we specified,
-and drafted initial text for several report sections from our saved results, which we then
-revised. Codex assisted with earlier data-preparation, baseline and notebook code. Both
-were used for debugging and technical explanations. The research question, model design
-and experimental choices are our own; we checked every reported number against saved
-outputs and are responsible for the analysis, interpretation and conclusions.
+We used ChatGPT/Codex and Claude for coding, debugging, research assistance and
+drafting and revising passages. We checked reported results against saved outputs
+and remain responsible for the analysis, interpretation and conclusions.
 
 \section*{References}
 \renewcommand{\bibsection}{}

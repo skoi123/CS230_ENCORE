@@ -21,10 +21,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 
-% Placeholders for numbers that come from runs/encore_final_v1 and final_report/analysis.json.
-\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
-% Figure slot that compiles before the figure exists.
-\newcommand{\fig}[2]{\IfFileExists{figures/#1}{\includegraphics[width=#2]{figures/#1}}{\fbox{\parbox[c][3cm][c]{#2}{\centering\tbd{figure: #1}}}}}
+\newcommand{\fig}[2]{\includegraphics[width=#2]{figures/#1}}
 
 \title{ENCORE: \underline{E}stimating \underline{N}ew-Artist Popularity
   from \underline{Co}ntent with \underline{Re}sidual Fusion \\[0.4em]

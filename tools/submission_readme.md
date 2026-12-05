@@ -137,6 +137,15 @@ This writes `analysis.json` and plots under `figures/`. Omit `--skip-tsne` for
 the representation plot. The random-split comparison requires a separately
 trained random-split run passed through `--random-out`.
 
+The post-hoc test sensitivity analysis (excluding the "Various Artists" placeholder,
+report Section 6) reuses the saved test predictions and checks them against the
+recorded result:
+
+```bash
+python scripts/posthoc_various_artists.py --out reproduction
+```
+
+
 ## Historical learning-curve experiment
 
 `configs/learning_curve.csv` is a saved aggregate from the earlier artist-grouped

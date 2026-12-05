@@ -14,7 +14,7 @@ SCRIPTS=(
     'evaluation_metrics.py','encore_data.py','encore_train.py','hitmusicnet.py',
     'final_evaluation.py','encore_analysis.py','semantic_lyric_encoder.py',
     'download_lyric_model.py','download_mert_model.py','extract_lyrics_local.py',
-    'build_test_mert_manifest.py','extract_audio.py','run_experiments.py','constant_baseline.py',
+    'build_test_mert_manifest.py','extract_audio.py','run_experiments.py','constant_baseline.py','posthoc_various_artists.py',
 )
 TESTS=('test_baselines.py','test_preparation.py','test_residual_fusion.py','test_encore_train.py','test_bundle.py')
 SECRET=re.compile(rb'(?:AKIA|ASIA)[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|[?&]X-Amz-Signature=[0-9a-f]{64}')

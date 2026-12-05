@@ -5,7 +5,7 @@
 /output/
 /tmp/
 /encore_mert_results/
-# Raw audit includes example lyric strings; aggregate counts are in results/cohort.json.
+# Raw audit includes example lyric strings; it is not published.
 /reports/data_audit.json
 # Local environments and caches
 .venv*/

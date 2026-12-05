@@ -62,7 +62,7 @@
     {\fontsize{32}{38}\selectfont Do a song's audio and lyrics predict its Spotify popularity when the model has never seen the artist?};
   \node[anchor=north west,text=white,inner sep=0] at (0.45in,0.72in)
     {\fontsize{26}{30}\selectfont\bfseries Aliya Alsafa \quad\textperiodcentered\quad Sahil Koita
-     \quad{\mdseries\textbar\quad aalsafa@stanford.edu \quad\textperiodcentered\quad SAHIL-EMAIL@stanford.edu
+     \quad{\mdseries\textbar\quad aalsafa@stanford.edu \quad\textperiodcentered\quad skoita@stanford.edu
      \quad\textbar\quad Stanford CS230, Autumn 2026}};
   \node[anchor=east,fill=white,inner sep=0.09in] (qr) at (28.75in,1.375in)
     {\qrcode[height=2.05in]{https://github.com/skoi123/CS230_ENCORE}};
@@ -199,7 +199,7 @@ test set was scored once, after the model list was locked.\par}
 \head{Results}
 \vspace{0.2em}
 \noindent\stat{8.91}{test MAE}{best model\\(stats MLP: 8.99)}\hfill
-\stat{+0.34}{gain, least-followed fifth}{MAE vs.\ stats MLP\\95\% CI [0.17, 0.51]}\hfill
+\stat{+0.34}{gain, least-followed fifth}{vs.\ stats MLP, seed-230 models\\95\% CI [0.17, 0.51]}\hfill
 \stat{0.50}{leakage gap}{metadata MLP MAE, random\\vs.\ artist split}
 
 \vspace{0.6em}
@@ -297,6 +297,7 @@ two baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
 \tikz[baseline=-0.6ex]\draw[stats,line width=3pt](0,0)--(0.45in,0); Stats MLP\quad
 \tikz[baseline=-0.6ex]\draw[meta,line width=3pt](0,0)--(0.45in,0); Metadata MLP\par}
 
+{\tinysize\color{ink2} Lines are 3-seed means (Q1: 8.73 vs.\ 8.46). The +0.34 tile compares the seed-230 models. Q5 is inflated by the ``Various Artists'' placeholder.\par}
 \head{Discussion}
 \begin{itemize}
   \item \textbf{Residual beats concatenation.} It starts from the strong metadata

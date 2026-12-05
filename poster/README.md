@@ -27,6 +27,3 @@ After editing, copy the new PDF to `deliverables/ENCORE_poster.pdf`.
 | Sections | `COLUMN 1` to `COLUMN 4` blocks. Each column is a fixed-height `minipage`, so check that the last line of each column still fits after you edit. |
 | Numbers | They come from `final_report/analysis.json` and the README results table. Train/val/test MAE are means over 3 seeds. The CIs are paired artist-bootstrap intervals. |
 
-## To do
-
-- Sahil's email in the header is still the placeholder `SAHIL-EMAIL@stanford.edu`.

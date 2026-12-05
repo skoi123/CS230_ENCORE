@@ -68,6 +68,39 @@ private prepared bundle; request it from a project owner. Bundle assembly refuse
 overwrites unless explicitly requested and retains the previous bundle as a backup.
 The tests use artificial data and do not score the real test set.
 
+## Reproduce
+
+These commands need the prepared feature bundle (`features.npz`, `mert.npy`,
+`manifest.json`) in `data/encore_bundle/`. Request it from a project owner, or
+rebuild it from the raw dataset with the extraction steps in
+[tools/submission_readme.md](tools/submission_readme.md).
+
+```bash
+# Train the reference and primary model (one seed); use --device mps or cuda if available
+python scripts/encore_train.py --device cpu --out reproduction \
+  --runs summaries_reference residual_summaries_full --seeds 230
+python scripts/constant_baseline.py
+
+# Full recorded grid (22 families, 3 seeds); remove --dry-run to train
+python scripts/run_experiments.py --device cpu --out reproduction_grid --dry-run
+
+# Lock model choices, then score the held-out test set once
+python scripts/final_evaluation.py --out reproduction --lock \
+  --runs summaries_reference residual_summaries_full --seeds 230 \
+  --reference summaries_reference --primary residual_summaries_full \
+  --rationale "Independent reproduction; model choices fixed before test scoring"
+python scripts/final_evaluation.py --out reproduction --score --device cpu
+
+# Analysis tables and figures
+python scripts/encore_analysis.py --out reproduction_grid \
+  --output-dir runs/reproduction_grid/analysis --skip-tsne
+```
+
+Rebuilding the bundle from raw data runs, in order: `prepare_data.py`,
+`fit_preprocessing.py`, lyric and MERT extraction (`extract_lyrics_local.py`,
+`extract_audio.py`), then `encore_data.py`. The full commands are in
+[tools/submission_readme.md](tools/submission_readme.md).
+
 The learning-curve plot uses a saved historical training-size experiment;
 `configs/learning_curve_provenance.json` identifies its archived generators and
 protocol. It is separate from the final experiment grid. The development-only

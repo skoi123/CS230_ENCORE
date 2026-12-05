@@ -38,6 +38,9 @@
 \begin{document}
 
 \maketitle
+\begin{center}
+  \small Code: \url{https://github.com/skoi123/CS230_ENCORE}
+\end{center}
 
 \begin{abstract}
 We study whether richer audio and lyric features improve Spotify popularity
@@ -66,11 +69,10 @@ The input to our algorithm is a track's 30-second audio preview, its lyrics and 
 metadata (followers, release year, genres). Frozen MERT (audio) and Sentence-BERT (lyrics) encode the content, and a gated residual network outputs a popularity score (0--100). Our contributions are: (i) artist-disjoint
 evaluation and measurement of the random-split gap; (ii) a content correction model with
 optional adversarial training; and (iii) analysis of where content helps, by follower
-count and within artists. \textbf{What is new} is (i) with (ii): splitting by artist matches the cold-start case
-where a content model is needed, and a gated correction to the metadata prediction means
-content only has to explain what reputation does not. This is what makes the gain reliable;
-concatenating the same features does not help. On unseen test artists, the model beats the strongest baseline
-by a small but significant margin, about four times larger for the least-followed artists.
+count and within artists. \textbf{What is new} is combining artist-disjoint evaluation
+with a gated content correction to a strong metadata/statistics prediction. The gain
+on unseen test artists is small but significant and about four times larger for the
+least-followed artists; concatenating the same features does not clearly help.
 
 % ---------------------------------------------------------------------------
 \section{Related work}
@@ -343,11 +345,12 @@ helping (concat: train 6.59), and the grouped learning curve (Appendix) has not 
 \textbf{Limitations.} Followers are measured at the same time as popularity and are
 partly caused by it, so the metadata baseline is optimistic for truly new artists, making our content gains conservative. MERT is frozen and sees only 30\,s previews. Development and test audio were extracted on different (verified-equivalent) hardware.
 
-\section{Conclusion, Future Work and Code}
-For unseen artists, song content adds a small but reliable improvement over a strong metadata model. Gated residual fusion performed best, with gains about four times larger for the least-followed artists; we believe it works because it learns only a small gated correction to the strong metadata prediction, whereas concatenation must relearn metadata from a much larger input and overfits.
-Adversarial debiasing and pairwise objectives did not help. With more time we would fine-tune MERT end-to-end on full tracks, use time-stamped labels with pre-release
-follower counts, filter placeholder artists and keep collaborations via graph-based splits.
-Code is available at: \url{https://github.com/skoi123/CS230_ENCORE}.
+\section{Conclusion and Future Work}
+Song content adds a small but reliable improvement for unseen artists, with larger
+gains for those with few followers. A gated correction outperforms concatenation;
+adversarial and pairwise objectives do not help. Future work should fine-tune MERT
+on full tracks, use time-stamped labels and pre-release follower counts, filter
+placeholder artists and retain collaborations through graph-based splits.
 
 % ---------------------------------------------------------------------------
 \clearpage

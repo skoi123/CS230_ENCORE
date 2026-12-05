@@ -87,10 +87,7 @@ by a small but significant margin, about four times larger for the least-followe
 HitMusicNet~\citep{hitmusicnet} introduced SpotGenTrack and uses an autoencoder to
 compress audio, lyric and metadata features before predicting popularity.
 \citet{lyricsmatter} add LLM lyric embeddings, while GAMENet~\citep{gamenet}
-combines modality experts with temporal engagement features. Their MAE of roughly
-0.07--0.09 uses popularity divided by 100, equivalent to 7--9 points on our scale.
-Their splits allow artists in both training and evaluation, making the results
-not directly comparable to ours.
+combines modality experts with temporal engagement features. Their MAE of 0.07--0.09 (7--9 points on our scale) comes from splits that share artists between training and evaluation, so it is not directly comparable to ours.
 Our gated correction combines the weighting of gated multimodal
 units~\citep{arevalo2017gmu} with the additive corrections of residual
 learning~\citep{he2016resnet}.
@@ -122,25 +119,19 @@ computed from track popularity and leaks the label. All scaling, imputation and
 vocabularies are fitted on training rows only. \emph{Audio:} previews are resampled to
 mono 24\,kHz, split into six 5-second windows and passed once through frozen
 MERT-v1-95M~\citep{mert}; we cache frame-averaged hidden states of all 13 layers
-($6\times13\times768$ per song). Coverage is 75,778/76,298 tracks (99.3\%; 99.6\% of
-development and 97.9\% of test tracks); failures are masked and flagged. \emph{Lyrics:} raw text exists for 65,066 tracks. A training-only audit
+($6\times13\times768$ per song). Coverage is 75,778/76,298 tracks (99.3\%); failures are masked and flagged. \emph{Lyrics:} raw text exists for 65,066 tracks. A training-only audit
 found repeated texts clearly mismatched to their songs, so the main lyric branch
 treats high-risk text as missing (34,468 / 7,773 / 8,158 train/val/test texts kept).
 Lyrics are encoded with frozen paraphrase-multilingual-MiniLM-L12-v2~\citep{sbert}
-(384-d; 128-token chunks, token-weighted mean).\footnote{Development-split MERT
-features were extracted on an NVIDIA T4 and test features on an Apple M3 GPU, both with
-float16 autocast. On 48 training clips extracted on both, the minimum cosine similarity
-was $>0.99999$ and the median relative error 0.03\%.}
+(384-d; 128-token chunks, token-weighted mean). Hardware checks are in Appendix~\ref{app:impl}.
 
 % ---------------------------------------------------------------------------
 \section{Methods}
 \label{sec:methods}
-\textbf{Baselines.} An MLP (multilayer perceptron) is a fully connected neural
-network. The \emph{metadata MLP} predicts popularity from followers, genres,
+\textbf{Baselines.} The \emph{metadata MLP} predicts popularity from followers, genres,
 release year and missingness flags ($1374\!\to\!128\!\to\!64\!\to\!1$, ReLU,
 dropout 0.2). The \emph{stats MLP} adds 228 dimensions of supplied audio and lyric
-statistics and availability flags, retaining the same hidden layers. It uses no
-MERT or semantic lyric embeddings and is our main reference. Other baselines are
+statistics and availability flags, with the same hidden layers; it is our main reference. Other baselines are
 a constant training median; a HitMusicNet-style model~\citep{hitmusicnet}
 (a frozen autoencoder followed by an MLP on its 64-d code); concatenation models
 combining pooled MERT and/or lyric vectors with metadata; and softmax-gated fusion.
@@ -204,15 +195,18 @@ gradient-reversal layer (GRL)~\citep{ganin2015}:
 During training each song's audio or lyrics are dropped with probability 0.1. We use
 $\lambda=0.1$ and test $\lambda\in\{0, 0.3, 1\}$.
 
-\textbf{Within-artist objective.} We also train content-only networks on same-artist song
-differences, $((y_i-y_j)-(s_i-s_j))^2$, which cancel a shared artist effect
-(Appendix~\ref{app:pair}).
+
+
+\textbf{Hyperparameter and architecture search.} All choices were made on validation. We
+compared three MLP presets (widths 128--64 or 256--128, dropout 0.1--0.2, lr
+$3\!\times\!10^{-4}$--$10^{-3}$; MAE 8.83--8.87), ridge regression (best 9.50) and
+gradient-boosted trees (best 9.03), and 13 MERT-head settings of depth, width, dropout and
+weight decay (8.36--8.44 MAE), so we use a shallow head. Fusion choices ($\lambda$, gate,
+pooling, loss, modalities) are ablated in Table~\ref{tab:val}.
 
 \textbf{Training and evaluation.} All networks use AdamW~\citep{kingma2015adam}
-(lr $3\!\times\!10^{-4}$, weight decay $10^{-3}$, batch 512, $\le$60 epochs; search in Appendix~\ref{app:impl}) in
-PyTorch~\citep{paszke2019pytorch}, early-stopped on validation MAE (artist-macro pair
-accuracy for the three within-artist objectives; patience 8), with
-seeds 230/231/232. We report MAE (primary), RMSE, Spearman, artist-macro MAE (each artist
+(lr $3\!\times\!10^{-4}$, weight decay $10^{-3}$, batch 512, $\le$60 epochs) in
+PyTorch~\citep{paszke2019pytorch}, early-stopped on validation MAE (patience 8), with seeds 230/231/232. We report MAE (primary), RMSE, Spearman, artist-macro MAE (each artist
 weighted equally) and within-artist pair accuracy (fraction of same-artist, non-tied
 song pairs ordered correctly). Differences use 95\% paired bootstrap intervals that
 resample artists (2,000 replicates, seed-230 models).
@@ -255,8 +249,7 @@ resample artists (2,000 replicates, seed-230 models).
 \end{table}
 
 \textbf{Does content help for unseen artists?} Yes, but the improvement is modest
-(Table~\ref{tab:val}). For artists absent from training (but with their metadata
-available), metadata alone misses recorded popularity by 8.83 points on average, and the
+(Table~\ref{tab:val}). For unseen artists, metadata alone misses recorded popularity by 8.83 points on average, and the
 dataset's basic audio and lyric statistics reduce this to 8.39, so song features carry
 information beyond the artist. Feeding the richer MERT and lyric embeddings into the same
 predictor does not clearly improve on this baseline; using them for a learned correction
@@ -295,6 +288,9 @@ informative. For the largest artists (Q5, MAE $\approx$ 9.3) content does not he
 probe trained on frozen $h$ predicts unseen validation artists' follower quintile with 31\%
 accuracy with the adversary vs.\ 32\% without (majority class 23\%), so the adversary did
 not measurably remove follower information.
+
+\textbf{Within-artist ranking.} Residual fusion orders 58.4\% of same-artist validation
+pairs correctly (stats MLP 54.6\%). A content-only network trained on same-artist differences, $((y_i-y_j)-(s_i-s_j))^2$, which cancel a shared artist effect, reaches 52.9\%, below pointwise training (54.8\%; Appendix~\ref{app:pair}).
 
 \textbf{The artist-leakage gap.} We randomly reshuffled the development songs (same
 split sizes, artists now shared; test untouched) and retrained three models. The metadata
@@ -355,8 +351,7 @@ than validation for every model; we trace most of this to a single artist below.
 the error in the top test follower quintile comes from Spotify's \emph{Various Artists}
 placeholder (434k followers, no genres): 284 compilation tracks with mean popularity 2.6,
 which residual fusion predicts at about 34 because the metadata says ``very large
-artist''. They contribute about 9\% of all test error and 216 of the 297 zero-popularity
-test tracks (validation has 60).  We keep the locked numbers as the result; in a post-hoc sensitivity analysis
+artist''. They contribute about 9\% of all test error and 216 of the 297 zero-popularity test tracks.  We keep the locked numbers as the result; in a post-hoc sensitivity analysis
 without these tracks (last column of Table~\ref{tab:test}), test MAE (8.42 stats MLP,
 8.33 residual fusion) matches validation and the gain is unchanged ($+0.097$
 $[0.015, 0.173]$). Models with metadata-only context suffer most (Q5 MAE $\approx$13 vs.\ 11.3).
@@ -376,14 +371,15 @@ helping (concat: train 6.59), and the grouped learning curve (Appendix) has not 
 so more artists, not more parameters, is the likely lever.
 
 \textbf{Limitations.} Followers are measured at the same time as popularity and are
-partly caused by it, so the metadata baseline is optimistic for truly new artists. That
-makes our content gains conservative. MERT is frozen and sees only 30\,s previews.
+partly caused by it, so the metadata baseline is optimistic for truly new artists and our content gains are conservative. MERT is frozen and sees only 30\,s previews.
 
 \section{Conclusion, Future Work and Code}
-For artists never seen in training, song content adds a small but reliable improvement
-over a strong artist-metadata model. Gated residual fusion performed best, with gains about
-four times larger for the least-followed artists. It starts from the metadata prediction and learns a small gated correction, whereas concatenation must relearn metadata from a larger input and overfits.
-Adversarial and pairwise objectives did not help. Next we would fine-tune MERT end-to-end on full tracks, use time-stamped labels with pre-release follower counts, and keep collaborations via graph-based splits.
+For artists never seen in training, song content adds a small but reliable improvement over
+a strong artist-metadata model, about four times larger for the least-followed artists. Gated
+residual fusion works because it learns a small gated correction to the metadata prediction,
+whereas concatenation must relearn metadata from a larger input and overfits. Adversarial and
+pairwise objectives did not help. Next we would fine-tune MERT on full tracks, use time-stamped
+labels with pre-release follower counts, and keep collaborations via graph-based splits.
 Code is available at: \url{https://github.com/skoi123/CS230_ENCORE}.
 
 % ---------------------------------------------------------------------------
@@ -454,7 +450,8 @@ for same-artist songs and minimizes $((y_i-y_j)-(s_i-s_j))^2$. For example, song
 with popularity 70 and 50 should have a predicted difference of 20. Differencing
 cancels a shared additive artist effect, but not factors such as release timing
 or promotion. From identical initializations we compare \emph{pointwise} (individual
-scores), \emph{pairwise} (differences) and \emph{joint} (both losses) training.
+scores), \emph{pairwise} (differences) and \emph{joint} (both losses) training. These three models are early-stopped on validation
+artist-macro pair accuracy instead of MAE.
 
 
 On unseen validation artists, residual fusion orders
@@ -466,17 +463,6 @@ model ranks an artist's songs only modestly better than chance.
 
 \section{Implementation details}
 \label{app:impl}
-\textbf{Hyperparameter and architecture search.} All choices were made on validation.
-The MLP setting was selected from three presets (widths 128--64 or 256--128, dropout
-0.1--0.2, learning rate $3\!\times\!10^{-4}$--$10^{-3}$; MAE 8.83--8.87); ridge
-regression ($\alpha\in\{1,10,100\}$; best 9.50) and gradient-boosted trees (three
-settings; best 9.03) were worse. For the MERT head we compared 13 depth, width, dropout
-($\le$0.4) and weight-decay settings over three seeds. All fell within 8.36--8.44 MAE and
-deeper or wider heads did not help, so we use a shallow head. Fusion choices ($\lambda$,
-gate, pooling, loss, modalities) are ablated in Table~\ref{tab:val}.
-
-
-
 \begin{table}[h]
   \centering\small
   \caption{Model size and mean wall-clock time per fit (Apple M3, 16\,GB, PyTorch MPS).}
@@ -493,7 +479,9 @@ gate, pooling, loss, modalities) are ablated in Table~\ref{tab:val}.
   \end{tabular}
 \end{table}
 
-MERT-v1-95M (revision \texttt{12af15fe}) and paraphrase-multilingual-MiniLM-L12-v2
+Development-split MERT features were extracted on an NVIDIA T4 and test features on an
+Apple M3 GPU, both with float16 autocast; on 48 training clips extracted on both, the minimum
+cosine similarity was $>0.99999$ and the median relative error 0.03\%. MERT-v1-95M (revision \texttt{12af15fe}) and paraphrase-multilingual-MiniLM-L12-v2
 (revision \texttt{e8f8c211}) are pinned. The split manifest (SHA-256 \texttt{144941b6})
 is identical to the milestone's. Every MERT shard is verified against its recorded hash
 when the feature bundle is built. MERT features are streamed from a pre-normalized

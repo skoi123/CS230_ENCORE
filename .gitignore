@@ -49,3 +49,7 @@ __pycache__/
 
 # Local-only archive: datasets/outputs, temporary access links and caches
 /archive/local/
+
+# Poster is shared outside the repo
+poster/
+deliverables/ENCORE_poster.pdf

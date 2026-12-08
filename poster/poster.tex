@@ -75,24 +75,24 @@
 % ================================================================ COLUMN 1
 \begin{minipage}[t][15.5in][t]{\colw}
 \head{Predicting}
-We predict a track's Spotify popularity (0--100) for \textbf{artists never seen in
-training}. Prior work splits songs at random, so an artist's other songs sit in the
-training set and models can learn reputation instead of content. We encode the 30-second
-audio preview with frozen MERT and the lyrics with multilingual Sentence-BERT, and add them
-to a strong metadata model as a \textbf{gated residual correction}.
+We predict how popular a song will be on Spotify (0--100) when the model has
+\textbf{never seen the artist before}. Prior work splits songs at random, so the same artist
+shows up in training and testing, and a model can learn ``this artist is famous'' instead of
+judging the song. We use the audio and lyrics to \textbf{adjust a prediction made from
+artist info}.
 
 \vspace{0.3em}
 \noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
-{\bfseries\color{cardinal}Novel contributions.} (1) An \textbf{artist-disjoint
-evaluation} that matches the cold-start case where a content model is needed. (2) A
-\textbf{gated residual correction}, so content only has to explain what reputation does
-not; concatenating the same features does not help.
+{\bfseries\color{cardinal}Novel contributions.} (1) We \textbf{test only on new artists},
+where a song's content is all you have. (2) Content makes a \textbf{small adjustment} to the
+artist-based guess, with a learned dial for how much to trust it. Just adding the same
+features to the input does not help.
 \end{minipage}}
 \vspace{0.1em}
 
 \head{Data}
-SpotGenTrack [1]: 101,939 tracks with popularity, audio previews, Genius lyrics and artist
-metadata. We keep single-artist tracks and collapse duplicate releases:
+SpotGenTrack [1]: 101,939 Spotify tracks with popularity scores, 30-second previews,
+lyrics and artist info. We keep single-artist songs and remove duplicate releases:
 \textbf{76,298 tracks from 33,591 artists}, split 70/15/15 \emph{by artist}.
 
 \vspace{0.3em}
@@ -102,25 +102,25 @@ metadata. We keep single-artist tracks and collapse duplicate releases:
 \textbf{Split} & \textbf{Tracks} & \textbf{Artists}\\
 \midrule
 Train & 53,626 & 23,517\\
-Validation (model selection) & 11,316 & 5,036\\
-Test (scored once) & 11,356 & 5,038\\
+Validation (choosing models) & 11,316 & 5,036\\
+Test (used once, at the end) & 11,356 & 5,038\\
 \bottomrule
 \end{tabular}
 \end{center}
-{\smallsize\color{ink2} No artist appears in more than one split.\par}
 
 \head{Features}
 \begin{itemize}
-  \item \textbf{Metadata} (1,374, derived): $\log(1{+}\text{followers})$, release year,
-        1,368 multi-hot genres, 4 missingness flags. Spotify's \emph{artist popularity}
-        is excluded: it is computed from the label.
-  \item \textbf{Supplied statistics} (228, raw): low-level audio and lyric statistics.
-  \item \textbf{Audio}: frozen MERT-v1-95M [2] on six 5-second windows, all 13 layers
-        ($6{\times}13{\times}768$); 99.3\% coverage.
-  \item \textbf{Lyrics}: frozen multilingual MiniLM Sentence-BERT [3] (384-d);
-        texts matched to the wrong song are masked.
+  \item \textbf{Metadata} (artist info, 1,374 values): follower count (log), release
+        year, genres, missing-data flags. We leave out Spotify's own \emph{artist
+        popularity}, because it is calculated from the score we predict.
+  \item \textbf{Basic statistics} (228): simple audio and lyric measurements.
+  \item \textbf{Audio}: MERT-v1-95M [2], a pretrained music model, on six 5-second clips
+        (all 13 layers); 99.3\% of songs.
+  \item \textbf{Lyrics}: multilingual Sentence-BERT [3], which sums up a lyric's meaning
+        in 384 numbers; mismatched lyrics are removed.
 \end{itemize}
-Frozen encoders capture timbre, rhythm and meaning that statistics miss.
+Both stay \textbf{frozen} (not retrained): they already capture sound and meaning that
+simple statistics miss.
 \end{minipage}%
 \hfill
 % ================================================================ COLUMN 2
@@ -186,32 +186,35 @@ Content adds a correction to the metadata prediction, scaled by a learned gate:
 \mathcal{L} = \mathcal{L}_{\text{Huber}}(\hat y,y) + \lambda\,
 \mathcal{L}_{\text{CE}}\!\big(d(\mathrm{GRL}(h)),\,b\big).
 \]
-AttnPool learns softmax weights over MERT's 13 layers and attention over the six windows.
-A gradient-reversal adversary ($\lambda=0.1$) [4] pushes follower information out of $h$, and
-each modality is dropped with probability 0.1. A song with no audio or lyrics gets exactly $f_m(m)$.
+\textbf{In words:} the artist model $f_m$ makes a guess and the song content nudges it up or
+down. The gate $g$ (0 to 1) sets how big the nudge is, based on the artist. AttnPool learns
+which MERT layers and clips matter most. In training, an \emph{adversary} [4] ($\lambda=0.1$)
+tries to guess the artist's follower count from $h$, and the model is penalized when it can,
+so $h$ describes the song, not the artist's fame. A song with no audio or lyrics gets exactly
+the artist guess $f_m(m)$.
 
-\textbf{Baselines.} Metadata MLP ($1374\!\to\!128\!\to\!64\!\to\!1$); \textbf{stats MLP}
-(adds the 228 statistics; our reference); HitMusicNet-style autoencoder + MLP [5];
-concatenation of pooled MERT and lyrics with metadata.
+\textbf{Baselines.} Metadata MLP (artist info only); \textbf{stats MLP} (artist info +
+basic statistics; our main comparison); a HitMusicNet-style model from prior work [5]; and
+simply concatenating the audio and lyric features onto the input.
 
 {\smallsize\textbf{Training.} AdamW, lr $3{\times}10^{-4}$, weight decay $10^{-3}$, batch
-512, early stopping on validation MAE, 3 seeds. Every choice was made on validation; the
-test set was scored once, after the model list was locked.\par}
+512, early stopping, 3 random seeds. Every choice was made on validation; we looked at the
+test set only once, at the end.\par}
 \end{minipage}%
 \hfill
 % ================================================================ COLUMN 3
 \begin{minipage}[t][15.5in][t]{\colw}
 \head{Results}
 \vspace{0.2em}
-\vspace{-0.2em}\noindent\stat{8.91}{test MAE}{best model\\(stats MLP: 8.99)}\hfill
-\stat{+0.34}{gain, least-followed fifth}{95\% CI [0.17, 0.51]}\hfill
-\stat{0.50}{leakage gap}{metadata MLP MAE, random\\vs.\ artist split}
+\vspace{-0.2em}\noindent\stat{8.91}{average test error}{points off, best model\\(stats MLP: 8.99)}\hfill
+\stat{+0.34}{less error, smallest artists}{fewest-followed fifth\\95\% CI [0.17, 0.51]}\hfill
+\stat{0.50}{random-split boost}{metadata MLP error,\\random vs.\ artist split}
 
 \vspace{0.6em}
 {\setlength{\tabcolsep}{5pt}
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
 \toprule
-\textbf{MAE} (mean of 3 seeds) & \textbf{Train} & \textbf{Val} & \textbf{Test}\\
+\textbf{Average error (MAE)}, 3 seeds & \textbf{Train} & \textbf{Val} & \textbf{Test}\\
 \midrule
 Metadata MLP & 7.69 & 8.83 & 10.24\\
 HitMusicNet-style [5] & 8.81 & 9.24 & 9.92\\
@@ -222,10 +225,10 @@ Stats MLP (reference) & 7.29 & 8.39 & 8.99\\
 \qquad no adversary & 6.88 & 8.21 & 8.90\\
 \bottomrule
 \end{tabularx}}
-{\smallsize\color{ink2} Popularity is 0--100; lower MAE is better.\par}
+{\smallsize\color{ink2} MAE = average points off on the 0--100 scale; lower is better.\par}
 
 \vspace{0.5em}
-{\bfseries Test gain over the stats MLP} {\smallsize\color{ink2}(MAE points; right of 0 is better; 95\% paired artist-bootstrap CI)\par}
+{\bfseries Error saved vs.\ the stats MLP, on test} {\smallsize\color{ink2}(points; right of 0 is better; bars are 95\% confidence intervals)\par}
 \vspace{0.1em}
 \begin{tikzpicture}
 \begin{axis}[
@@ -233,7 +236,7 @@ Stats MLP (reference) & 7.29 & 8.39 & 8.99\\
   xmin=-0.32, xmax=0.56,
   ymin=0.5, ymax=6.5,
   ytick={1,2,3,4,5,6},
-  yticklabels={{Residual, least-followed fifth},{Residual, artist-macro},{\textbf{Residual fusion (ours)}},{Residual, no adversary},{+ MERT (concat)},{+ MERT + lyrics (concat)}},
+  yticklabels={{Ours, smallest artists},{Ours, each artist equal},{\textbf{Residual fusion (ours)}},{Ours, no adversary},{+ MERT (concat)},{+ MERT + lyrics (concat)}},
   y dir=reverse,
   xtick={-0.2,0,0.2,0.4}, xticklabels={$-0.2$,0,$+0.2$,$+0.4$},
   xticklabel style={font=\smallsize},
@@ -256,10 +259,10 @@ Stats MLP (reference) & 7.29 & 8.39 & 8.99\\
 \node[anchor=west,font=\smallsize\bfseries,xshift=4pt] at (axis cs:0.166,3) {+0.09};
 \end{axis}
 \end{tikzpicture}\par
-\textbf{Small but reliable:} the overall gain is about 1\%, but 1.7$\times$ larger when
-every new artist counts equally (artist-macro) and about 4$\times$ for the least-followed fifth.
-{\smallsize\color{ink2} Only residual fusion's overall interval excludes zero; the two
-baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
+\textbf{Small but reliable:} about 1\% less error overall, but 1.7$\times$ more when every new
+artist counts equally and about 4$\times$ more for the smallest artists.
+{\smallsize\color{ink2} Only our overall bar clears zero; the two models without audio or
+lyrics (not shown) are far worse ($-1.30$, $-1.00$).\par}
 \vspace{0.3em}
 \head{References}
 {\tinysize
@@ -276,7 +279,7 @@ baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
 % ================================================================ COLUMN 4
 \begin{minipage}[t][15.5in][t]{\colw}
 \head{Where content helps}
-{\bfseries Test MAE by artist follower quintile}\par
+{\bfseries Test error by artist size (follower fifths)}\par
 \begin{tikzpicture}
 \begin{axis}[
   width=0.80\linewidth, height=2.9in,
@@ -304,34 +307,34 @@ baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
 \tikz[baseline=-0.6ex]\draw[stats,line width=3pt](0,0)--(0.45in,0); Stats MLP\quad
 \tikz[baseline=-0.6ex]\draw[meta,line width=3pt](0,0)--(0.45in,0); Metadata MLP\par}
 
-{\tinysize\color{ink2} Lines are 3-seed means (Q1: 8.73 vs.\ 8.46). The +0.34 tile compares the seed-230 models. Q5 is inflated by the ``Various Artists'' placeholder.\par}
+{\tinysize\color{ink2} Lines average 3 runs (Q1: 8.73 vs.\ 8.46); the +0.34 tile compares one run of each. Q5 error is high because of the ``Various Artists'' placeholder.\par}
 \head{Discussion}
 \begin{itemize}
-  \item \textbf{Residual beats concatenation.} It starts from the strong metadata
-        prediction and learns a small gated correction; concatenation must relearn
-        metadata from a larger input and overfits (train MAE 6.59).
-  \item \textbf{Content helps most where reputation is weakest:} the gate opens wider
-        for small artists (0.57 vs.\ 0.48).
-  \item The gain is small: popularity is one snapshot, driven by promotion and
-        delisting that audio cannot see.
+  \item \textbf{Adjusting beats stacking.} A small nudge on the artist guess beats one
+        bigger model fed everything, which memorizes training songs (train error 6.59).
+  \item \textbf{Content helps most when we know least about the artist:} the gate trusts
+        content more for small artists (0.57 vs.\ 0.48).
+  \item The gain is small: popularity also depends on marketing, timing and takedowns,
+        which audio cannot hear.
 \end{itemize}
 
-\head{From analysis to experiments}
+\head{How findings led to new tests}
 {\smallsize
 \begin{itemize}[itemsep=0.2em]
-  \item \textbf{Suspected leakage} $\to$ artist-disjoint split and a reshuffled-split
-        control: a random split flatters MAE by 0.50.
-  \item \textbf{Poor Q1 error} $\to$ quintile and gate analyses (chart above).
-  \item \textbf{Same gain without the adversary} $\to$ frozen probe: it barely removed
-        follower information (31\% vs.\ 32\%, chance 23\%).
-  \item \textbf{Test error above validation} $\to$ per-artist audit: 284 ``Various
-        Artists'' tracks, 9\% of test error. Excluding them (post hoc): MAE 8.33 vs.\
-        8.42, gain +0.10 [0.02, 0.17].
+  \item \textbf{Worried about artist leakage} $\to$ split by artist, plus a random-split
+        comparison: random splits flatter error by 0.50.
+  \item \textbf{Artist model struggles on small artists} $\to$ broke results down by
+        artist size and checked the gate (chart above).
+  \item \textbf{Same gain without the adversary} $\to$ checked it: it barely hid follower
+        counts (guessed 31\% vs.\ 32\% of the time; chance 23\%).
+  \item \textbf{Test error above validation} $\to$ per-artist check: 284 ``Various
+        Artists'' tracks cause 9\% of test error. Without them (checked afterward),
+        ours still wins: 8.33 vs.\ 8.42.
 \end{itemize}\par}
 
 \head{Future}
-Fine-tune MERT on full tracks; time-stamped labels with pre-release followers; remove
-placeholder artists before splitting; graph-based splits for collaborations.
+Retrain MERT on full songs; use popularity and follower counts recorded at release;
+remove placeholder artists before splitting; include songs with several artists.
 
 \end{minipage}
 \end{document}

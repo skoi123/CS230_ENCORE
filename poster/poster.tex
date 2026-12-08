@@ -79,9 +79,16 @@ We predict a track's Spotify popularity (0--100) for \textbf{artists never seen 
 training}. Prior work splits songs at random, so an artist's other songs sit in the
 training set and models can learn reputation instead of content. We encode the 30-second
 audio preview with frozen MERT and the lyrics with multilingual Sentence-BERT, and add them
-to a strong metadata model as a \textbf{gated residual correction}. On a test set locked and
-scored once, it beats the best baseline significantly, and the gain is about
-\textbf{4$\times$ larger for the least-followed artists}.
+to a strong metadata model as a \textbf{gated residual correction}.
+
+\vspace{0.3em}
+\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+{\bfseries\color{cardinal}What is new.} An \textbf{artist-disjoint split}, which matches the
+cold-start case where a content model is needed, combined with a \textbf{gated residual
+correction}, so content only has to explain what reputation does not. Concatenating the
+same features does not help.
+\end{minipage}}
+\vspace{0.1em}
 
 \head{Data}
 SpotGenTrack [1]: 101,939 tracks with popularity, audio previews, Genius lyrics and artist
@@ -103,7 +110,6 @@ Test (scored once) & 11,356 & 5,038\\
 {\smallsize\color{ink2} No artist appears in more than one split.\par}
 
 \head{Features}
-Four inputs:
 \begin{itemize}
   \item \textbf{Metadata} (1,374, derived): $\log(1{+}\text{followers})$, release year,
         1,368 multi-hot genres, 4 missingness flags. Spotify's \emph{artist popularity}
@@ -114,8 +120,7 @@ Four inputs:
   \item \textbf{Lyrics}: frozen multilingual MiniLM Sentence-BERT [3] (384-d);
         texts matched to the wrong song are masked.
 \end{itemize}
-Pretrained encoders capture timbre, rhythm and meaning that hand-made statistics miss.
-Keeping them frozen makes 53k songs enough to fit the small heads on top.
+Frozen encoders capture timbre, rhythm and meaning that statistics miss.
 \end{minipage}%
 \hfill
 % ================================================================ COLUMN 2
@@ -198,8 +203,8 @@ test set was scored once, after the model list was locked.\par}
 \begin{minipage}[t][15.5in][t]{\colw}
 \head{Results}
 \vspace{0.2em}
-\noindent\stat{8.91}{test MAE}{best model\\(stats MLP: 8.99)}\hfill
-\stat{+0.34}{gain, least-followed fifth}{vs.\ stats MLP, seed-230 models\\95\% CI [0.17, 0.51]}\hfill
+\vspace{-0.2em}\noindent\stat{8.91}{test MAE}{best model\\(stats MLP: 8.99)}\hfill
+\stat{+0.34}{gain, least-followed fifth}{95\% CI [0.17, 0.51]}\hfill
 \stat{0.50}{leakage gap}{metadata MLP MAE, random\\vs.\ artist split}
 
 \vspace{0.6em}
@@ -217,19 +222,18 @@ Stats MLP (reference) & 7.29 & 8.39 & 8.99\\
 \qquad no adversary & 6.88 & 8.21 & 8.90\\
 \bottomrule
 \end{tabularx}}
-{\smallsize\color{ink2} 53,626 train / 11,316 validation / 11,356 test tracks.
-Popularity is 0--100; lower is better.\par}
+{\smallsize\color{ink2} Popularity is 0--100; lower MAE is better.\par}
 
 \vspace{0.5em}
 {\bfseries Test gain over the stats MLP} {\smallsize\color{ink2}(MAE points; right of 0 is better; 95\% paired artist-bootstrap CI)\par}
 \vspace{0.1em}
 \begin{tikzpicture}
 \begin{axis}[
-  scale only axis, width=3.45in, height=2.85in,
+  scale only axis, width=3.45in, height=2.6in,
   xmin=-0.32, xmax=0.56,
-  ymin=0.5, ymax=5.5,
-  ytick={1,2,3,4,5},
-  yticklabels={{Residual, least-followed fifth},{\textbf{Residual fusion (ours)}},{Residual, no adversary},{+ MERT (concat)},{+ MERT + lyrics (concat)}},
+  ymin=0.5, ymax=6.5,
+  ytick={1,2,3,4,5,6},
+  yticklabels={{Residual, least-followed fifth},{Residual, artist-macro},{\textbf{Residual fusion (ours)}},{Residual, no adversary},{+ MERT (concat)},{+ MERT + lyrics (concat)}},
   y dir=reverse,
   xtick={-0.2,0,0.2,0.4}, xticklabels={$-0.2$,0,$+0.2$,$+0.4$},
   xticklabel style={font=\smallsize},
@@ -238,22 +242,24 @@ Popularity is 0--100; lower is better.\par}
   xmajorgrids, major grid style={draw=rule,line width=1pt},
   clip=false,
 ]
-\draw[ink2,line width=1.6pt] (axis cs:0,0.5) -- (axis cs:0,5.5);
+\draw[ink2,line width=1.6pt] (axis cs:0,0.5) -- (axis cs:0,6.5);
 % neutral rows
 \addplot[only marks, mark=*, mark size=7pt, color=ink2,
   error bars/.cd, x dir=both, x explicit, error bar style={line width=3pt,color=ink2}, error mark=none]
-  coordinates {(0.08,3) +- (0.11,0)   (0.08,4) +- (0.09,0)   (-0.07,5) += (0.15,0) -= (0.19,0)};
+  coordinates {(0.08,4) +- (0.11,0)   (0.08,5) +- (0.09,0)   (-0.07,6) += (0.15,0) -= (0.19,0)};
 % highlighted rows
 \addplot[only marks, mark=*, mark size=8pt, color=ours, mark options={draw=white,line width=2pt},
   error bars/.cd, x dir=both, x explicit, error bar style={line width=3.5pt,color=ours}, error mark=none]
-  coordinates {(0.34,1) +- (0.17,0)   (0.088,2) +- (0.078,0)};
+  coordinates {(0.34,1) +- (0.17,0)   (0.15,2) += (0.07,0) -= (0.08,0)   (0.088,3) +- (0.078,0)};
 \node[anchor=south,font=\smallsize\bfseries,yshift=6pt] at (axis cs:0.34,1) {+0.34};
-\node[anchor=south,font=\smallsize\bfseries,yshift=6pt] at (axis cs:0.088,2) {+0.09};
+\node[anchor=west,font=\smallsize\bfseries,xshift=4pt] at (axis cs:0.22,2) {+0.15};
+\node[anchor=west,font=\smallsize\bfseries,xshift=4pt] at (axis cs:0.166,3) {+0.09};
 \end{axis}
 \end{tikzpicture}\par
-{\smallsize\color{ink2} Only residual fusion's interval excludes zero. Intervals for the
-two baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
-
+\textbf{Small but reliable:} the overall gain is about 1\%, but 1.7$\times$ larger when
+every new artist counts equally (artist-macro) and about 4$\times$ for the least-followed fifth.
+{\smallsize\color{ink2} Only residual fusion's overall interval excludes zero; the two
+baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
 \vspace{0.3em}
 \head{References}
 {\tinysize
@@ -264,6 +270,7 @@ two baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
 \item Y. Ganin and V. Lempitsky, ``Unsupervised domain adaptation by backpropagation,'' in \emph{Proc.\ ICML}, 2015.
 \item D. Mart\'in-Guti\'errez \emph{et al.}, ``A multimodal end-to-end deep learning architecture for music popularity prediction,'' \emph{IEEE Access}, vol.~8, pp.~39361--39374, 2020.
 \end{enumerate}}
+
 \end{minipage}%
 \hfill
 % ================================================================ COLUMN 4
@@ -272,7 +279,7 @@ two baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
 {\bfseries Test MAE by artist follower quintile}\par
 \begin{tikzpicture}
 \begin{axis}[
-  width=0.80\linewidth, height=3.6in,
+  width=0.80\linewidth, height=2.9in,
   xmin=0.7, xmax=5.3, ymin=7.4, ymax=14.2,
   xtick={1,2,3,4,5}, xticklabels={Q1,Q2,Q3,Q4,Q5},
   ytick={8,10,12,14},
@@ -287,8 +294,8 @@ two baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
 \addplot[color=stats] coordinates {(1,8.73) (2,7.93) (3,8.11) (4,8.44) (5,11.31)};
 \addplot[color=ours]  coordinates {(1,8.46) (2,7.75) (3,8.19) (4,8.28) (5,11.36)};
 \node[anchor=west,font=\tinysize,align=left] at (axis cs:5.12,13.84) {Metadata\\MLP};
-\node[anchor=west,font=\tinysize,align=left] at (axis cs:5.12,11.95) {Stats MLP};
-\node[anchor=west,font=\tinysize,align=left] at (axis cs:5.12,10.95) {Residual\\(ours)};
+\node[anchor=west,font=\tinysize,align=left] at (axis cs:5.12,12.35) {Stats MLP};
+\node[anchor=west,font=\tinysize,align=left] at (axis cs:5.12,10.6) {Residual\\(ours)};
 \end{axis}
 \end{tikzpicture}
 
@@ -305,20 +312,26 @@ two baselines without content (not shown) are $-1.30$ and $-1.00$.\par}
         metadata from a larger input and overfits (train MAE 6.59).
   \item \textbf{Content helps most where reputation is weakest:} the gate opens wider
         for small artists (0.57 vs.\ 0.48).
-  \item The gain is smaller than we expected. Popularity is one snapshot, driven by
-        promotion, timing and delisting that 30 seconds of audio cannot see.
-  \item \textbf{Negative results:} the adversary barely changed follower leakage
-        (probe 31\% vs.\ 32\%, chance 23\%); pairwise within-artist training did
-        not beat pointwise (52.9\% vs.\ 54.8\% pair accuracy).
-  \item Test error exceeds validation mostly because of 284 ``Various Artists''
-        compilation tracks (9\% of test error); without them the gain is unchanged.
+  \item The gain is small: popularity is one snapshot, driven by promotion and
+        delisting that audio cannot see.
 \end{itemize}
 
-\head{Future}
-Fine-tune MERT end to end on full tracks rather than previews. Use time-stamped labels
-with pre-release follower counts, filter placeholder artists, and keep collaborations
-with graph-based splits.
+\head{From analysis to experiments}
+{\smallsize
+\begin{itemize}[itemsep=0.2em]
+  \item \textbf{Suspected leakage} $\to$ artist-disjoint split and a reshuffled-split
+        control: a random split flatters MAE by 0.50.
+  \item \textbf{Poor Q1 error} $\to$ quintile and gate analyses (chart above).
+  \item \textbf{Same gain without the adversary} $\to$ frozen probe: it barely removed
+        follower information (31\% vs.\ 32\%, chance 23\%).
+  \item \textbf{Test error above validation} $\to$ per-artist audit: 284 ``Various
+        Artists'' tracks, 9\% of test error. Excluding them (post hoc): MAE 8.33 vs.\
+        8.42, gain +0.10 [0.02, 0.17].
+\end{itemize}\par}
 
+\head{Future}
+Fine-tune MERT on full tracks; time-stamped labels with pre-release followers; remove
+placeholder artists before splitting; graph-based splits for collaborations.
 
 \end{minipage}
 \end{document}
